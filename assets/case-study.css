@@ -29,7 +29,7 @@
 .container-wide>div,.container-wide>ul,.row.container-wide{max-width:1280px;margin-inline:auto}
 .container-fluid>.row+.row{margin-top:40px}
 .container-fluid img,.container-fluid video{width:100%;height:auto;display:block;border-radius:var(--r-img)}
-.container-fluid img.device-screenshot{border-radius:0}
+.container-fluid img.device-screenshot,.container-fluid img[src$=".svg"]{border-radius:0}
 
 /* type */
 main h1{font-size:var(--fs-d)}
