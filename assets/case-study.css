@@ -86,7 +86,12 @@ main li+li{margin-top:10px}
 hr{border:0;border-top:1px solid var(--line);margin-block:48px}
 
 /* back link above the footer */
-.back{margin-top:var(--gap)}
+.back{max-width:calc(720px + 2 * var(--gutter));margin:80px auto 0}
+.back .pill{min-height:48px;padding:0 24px;font-size:16px}
+.back{text-align:center}
+.end{margin-top:0}
+.end .close{min-height:0}
+.end .close-in{padding-block:120px 160px}
 
 /* link list: one row per destination, title over a short description */
 .links{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--line)}

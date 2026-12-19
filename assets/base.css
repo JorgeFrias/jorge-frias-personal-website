@@ -66,8 +66,8 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .end::before,.end::after{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-events:none}
 .end::before{background:radial-gradient(35% 55% at 20% 100%,var(--b1),transparent 75%),radial-gradient(40% 70% at 82% 100%,var(--b3),transparent 75%)}
 .end::after{background:radial-gradient(45% 65% at 50% 106%,var(--b2),transparent 75%);mix-blend-mode:screen}
-.close{min-height:min(72vh,640px);display:flex;align-items:center;text-align:center}
-.close-in{padding-block:96px}
+.close{min-height:min(56vh,520px);display:flex;align-items:center;text-align:center}
+.close-in{padding-block:64px}
 .close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;margin-inline:auto}
 .close h2 span{color:rgb(255 255 255/.6)}
 .end .foot,.end .foot nav a{color:rgb(255 255 255/.85)}
