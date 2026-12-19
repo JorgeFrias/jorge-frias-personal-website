@@ -1,0 +1,56 @@
+/* Home page only. Shared rules live in base.css. */
+
+/* hero */
+.hero{margin-top:32px}
+@media(min-width:900px){.hero{margin-top:64px}}
+.hero-media{margin-top:32px;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-img);background:var(--surface)}
+.hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:900px){.hero-media{margin-top:48px;aspect-ratio:21/9}}
+
+/* about */
+.about p{max-width:60ch;color:var(--text-dim);margin-top:16px}
+.about p:first-of-type{margin-top:24px}
+.about p a{color:var(--text)}
+
+/* work: one block per product */
+.works{list-style:none;display:grid;gap:64px;margin-top:48px}
+.work{display:grid;gap:24px;align-items:center}
+.work-shot{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-img);background:radial-gradient(120% 90% at 50% 110%,var(--surface-2),var(--surface) 70%);display:flex;align-items:flex-end;justify-content:center;padding-top:32px}
+.work-shot img{width:auto;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work-shot:hover img{transform:translateY(-6px)}
+.work-head{display:flex;align-items:center;gap:12px}
+.work-head img{width:44px;height:44px;border-radius:10px}
+.work-head .logo-wide{width:auto;height:32px;border-radius:0}
+.work h3{font-size:24px}
+.work .sub{margin-top:16px;font-weight:500}
+.work .desc{margin-top:8px;color:var(--text-dim);max-width:52ch}
+.work .desc a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+.work .desc a:hover{border-color:var(--text)}
+.work .tags{margin-top:16px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
+@media(min-width:900px){
+  .works{gap:96px;margin-top:64px}
+  .work{grid-template-columns:7fr 5fr;column-gap:64px}
+  .work:nth-child(even){grid-template-columns:5fr 7fr}
+  .work:nth-child(even) .work-shot{order:2}
+  .work h3{font-size:28px}
+}
+
+/* photography: masonry by columns, keeps each photo's own shape */
+.photos{columns:2;column-gap:12px;margin-top:48px}
+.photos figure{break-inside:avoid;margin-bottom:12px;border-radius:var(--r-img);overflow:hidden;background:var(--surface)}
+.photos img{width:100%;display:block}
+@media(min-width:900px){.photos{columns:3;column-gap:16px}.photos figure{margin-bottom:16px}}
+
+/* close: brand gradient from the personal logo, rising behind the closing line and footer */
+.end{position:relative;margin-top:var(--gap);overflow:hidden;isolation:isolate}
+.end::before{content:"";position:absolute;inset:0 -20%;z-index:-1;background:radial-gradient(40% 55% at 18% 100%,var(--b1),transparent 75%),radial-gradient(50% 65% at 50% 105%,var(--b2),transparent 75%),radial-gradient(45% 70% at 85% 100%,var(--b3),transparent 75%)}
+.close{min-height:min(72vh,640px);display:flex;align-items:center;text-align:center}
+.close-in{padding-block:96px}
+.close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;margin-inline:auto}
+.close h2 span{color:rgb(255 255 255/.6)}
+.end .foot,.end .foot nav a{color:rgb(255 255 255/.85)}
+.end .foot nav a:hover{color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .end::before{animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translateX(6%) scaleY(1.08)}}
+}
