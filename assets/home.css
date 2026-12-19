@@ -19,8 +19,7 @@
 .work.reliby{--c:#8524f9;--on:#fff;--c-text:#b083ff}
 .work.ppm{--c:#ffd527}
 .work-shot{display:flex;align-items:flex-end;justify-content:center;height:280px;padding-top:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#222,var(--surface-2) 70%)}
-.work-shot img{width:auto;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.work:hover .work-shot img{transform:translateY(-8px)}
+.work-shot img{width:auto;height:100%;display:block}
 .work-text{flex:1;display:flex;flex-direction:column;padding:24px}
 .status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:16px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim)}
 .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text-faint)}
@@ -35,7 +34,7 @@
 .work .pill:not(.primary){color:var(--c-text,var(--c));border-color:color-mix(in srgb,var(--c-text,var(--c)) 55%,transparent)}
 .work .pill:not(.primary):hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 .work .primary{background:var(--c);border-color:var(--c);color:var(--on)}
-.work .primary:hover{background:var(--c);filter:brightness(1.08)}
+.work .primary:hover{background:color-mix(in srgb,var(--c) 78%,#fff);border-color:color-mix(in srgb,var(--c) 78%,#fff)}
 .work .tags{margin-top:16px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
 .work .cta{margin-top:auto;padding-top:20px;gap:8px}
 .work .pill{min-height:40px;padding:0 16px}
@@ -57,7 +56,9 @@
 
 /* close: brand gradient from the personal logo, rising behind the closing line and footer */
 .end{position:relative;margin-top:var(--gap);overflow:hidden;isolation:isolate}
-.end::before{content:"";position:absolute;inset:0 -20%;z-index:-1;background:radial-gradient(40% 55% at 18% 100%,var(--b1),transparent 75%),radial-gradient(50% 65% at 50% 105%,var(--b2),transparent 75%),radial-gradient(45% 70% at 85% 100%,var(--b3),transparent 75%)}
+.end::before,.end::after{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-events:none}
+.end::before{background:radial-gradient(35% 55% at 20% 100%,var(--b1),transparent 75%),radial-gradient(40% 70% at 82% 100%,var(--b3),transparent 75%)}
+.end::after{background:radial-gradient(45% 65% at 50% 106%,var(--b2),transparent 75%);mix-blend-mode:screen}
 .close{min-height:min(72vh,640px);display:flex;align-items:center;text-align:center}
 .close-in{padding-block:96px}
 .close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;margin-inline:auto}
@@ -65,6 +66,9 @@
 .end .foot,.end .foot nav a{color:rgb(255 255 255/.85)}
 .end .foot nav a:hover{color:#fff}
 @media (prefers-reduced-motion:no-preference){
-  .end::before{animation:drift 18s ease-in-out infinite alternate}
-  @keyframes drift{to{transform:translateX(6%) scaleY(1.08)}}
+  /* two layers drifting against each other, slowly */
+  .end::before{animation:drift-a 16s ease-in-out infinite alternate}
+  .end::after{animation:drift-b 22s ease-in-out infinite alternate}
+  @keyframes drift-a{from{transform:translateX(-10%)}to{transform:translateX(10%) scaleY(1.12)}}
+  @keyframes drift-b{from{transform:translateX(12%) scaleY(1.1);opacity:.7}to{transform:translateX(-12%);opacity:1}}
 }

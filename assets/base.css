@@ -45,11 +45,10 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 @media(min-width:900px){.bar{height:64px}.bar nav{gap:24px}}
 
 /* pills */
-.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font:500 var(--fs-small)/1 var(--sans);text-decoration:none;color:var(--text);background:transparent;cursor:pointer;transition:background var(--ease),transform var(--ease)}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font:500 var(--fs-small)/1 var(--sans);text-decoration:none;color:var(--text);background:transparent;cursor:pointer;transition:background var(--ease),color var(--ease),border-color var(--ease)}
 .pill:hover{background:var(--surface-2)}
 .primary{background:var(--text);color:var(--bg);border-color:var(--text)}
-.primary:hover{background:#fff;transform:translateY(-1px)}
-.primary:active{transform:none}
+.primary:hover{background:#c8c8c8;border-color:#c8c8c8}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
 .ico{flex:none;margin-right:8px;margin-left:-2px}
 @media(min-width:900px){.pill{min-height:40px}}
@@ -69,6 +68,5 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
   .hero .readout{animation-delay:.12s}.hero .lede{animation-delay:.2s}.hero .cta{animation-delay:.28s}.hero-media{animation-delay:.36s}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}}
   @keyframes fade{from{opacity:0}}
-  .pill:active{transform:scale(.97)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
