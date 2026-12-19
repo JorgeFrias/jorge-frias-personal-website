@@ -12,11 +12,11 @@
 .about p:first-of-type{margin-top:24px}
 .about p a{color:var(--text)}
 
-/* work: dark cards; each app's colour lives only in the panel behind its phone */
+/* work: dark cards; each app's colour shows only on its primary button */
 .works{list-style:none;display:grid;gap:16px;margin-top:48px}
-.work{--c:var(--surface-2);display:grid;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line)}
+.work{--c:var(--text);--on:#000;display:grid;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line)}
 .work.trm{--c:#7ac959}
-.work.reliby{--c:#8524f9}
+.work.reliby{--c:#8524f9;--on:#fff}
 .work.ppm{--c:#ffd527}
 .work-text{padding:32px 24px 0}
 .work-head{display:flex;align-items:center;gap:12px}
@@ -25,8 +25,10 @@
 .work .sub{margin-top:16px;font-weight:500;font-size:clamp(20px,2vw,26px);line-height:1.2;letter-spacing:-.02em;max-width:22ch}
 .work .desc{margin-top:12px;color:var(--text-dim);max-width:48ch;font-size:var(--fs-small)}
 .work .desc a{color:var(--text);text-decoration:underline;text-underline-offset:.15em}
+.work .primary{background:var(--c);border-color:var(--c);color:var(--on)}
+.work .primary:hover{background:var(--c);filter:brightness(1.08)}
 .work .tags{margin-top:16px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
-.work-shot{display:flex;align-items:flex-end;justify-content:center;height:340px;margin:32px 8px 8px;padding-top:28px;border-radius:var(--r-img);background:var(--c)}
+.work-shot{display:flex;align-items:flex-end;justify-content:center;height:340px;margin:32px 8px 8px;padding-top:28px;border-radius:var(--r-img);background:radial-gradient(120% 90% at 50% 110%,#222,var(--surface-2) 70%)}
 .work-shot img{width:auto;height:100%;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .work:hover .work-shot img{transform:translateY(-8px)}
 @media(min-width:900px){
