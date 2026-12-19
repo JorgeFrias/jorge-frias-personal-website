@@ -53,22 +53,3 @@
 .car-strip figure img{height:100%;width:auto;display:block}
 @media(min-width:900px){.car-strip{gap:16px}.car-strip figure{height:min(70vh,520px)}}
 @media (prefers-reduced-motion:no-preference){.car-strip{scroll-behavior:smooth}}
-
-/* close: brand gradient from the personal logo, rising behind the closing line and footer */
-.end{position:relative;margin-top:var(--gap);overflow:hidden;isolation:isolate}
-.end::before,.end::after{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-events:none}
-.end::before{background:radial-gradient(35% 55% at 20% 100%,var(--b1),transparent 75%),radial-gradient(40% 70% at 82% 100%,var(--b3),transparent 75%)}
-.end::after{background:radial-gradient(45% 65% at 50% 106%,var(--b2),transparent 75%);mix-blend-mode:screen}
-.close{min-height:min(72vh,640px);display:flex;align-items:center;text-align:center}
-.close-in{padding-block:96px}
-.close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;margin-inline:auto}
-.close h2 span{color:rgb(255 255 255/.6)}
-.end .foot,.end .foot nav a{color:rgb(255 255 255/.85)}
-.end .foot nav a:hover{color:#fff}
-@media (prefers-reduced-motion:no-preference){
-  /* two layers drifting against each other, slowly */
-  .end::before{animation:drift-a 16s ease-in-out infinite alternate}
-  .end::after{animation:drift-b 22s ease-in-out infinite alternate}
-  @keyframes drift-a{from{transform:translateX(-10%)}to{transform:translateX(10%) scaleY(1.12)}}
-  @keyframes drift-b{from{transform:translateX(12%) scaleY(1.1);opacity:.7}to{transform:translateX(-12%);opacity:1}}
-}
