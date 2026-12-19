@@ -1,0 +1,102 @@
+/* Case study pages. Shared rules live in base.css.
+   The pages keep their original markup, so this file also carries the few
+   Bootstrap layout classes they use (row, col-*, d-flex, order-*...). */
+
+/* layout shim for the Bootstrap classes in the markup */
+.row{display:flex;flex-wrap:wrap}
+.row>*{flex:0 0 100%;max-width:100%}
+.d-flex{display:flex}
+.align-items-center{align-items:center}
+.align-items-end{align-items:flex-end}
+.justify-content-center{justify-content:center}
+.text-center{text-align:center}
+.my-auto{margin-block:auto}
+.m-0{margin:0}
+.mt-3{margin-top:16px}
+.order-0{order:0}.order-1{order:1}
+@media(min-width:768px){
+  .row{column-gap:24px}
+  .col-md-4{flex-basis:calc(33.333% - 16px);max-width:calc(33.333% - 16px)}
+  .col-md-6{flex-basis:calc(50% - 12px);max-width:calc(50% - 12px)}
+  .col-md-8{flex-basis:calc(66.667% - 8px);max-width:calc(66.667% - 8px)}
+  .order-md-0{order:0}.order-md-1{order:1}
+  .mt-md-0{margin-top:0}
+}
+
+/* page rhythm: each old container is a section */
+.container-fluid{width:100%;padding-inline:var(--gutter);margin-top:96px}
+@media(min-width:900px){.container-fluid{margin-top:128px}}
+.container-narrow>div,.container-narrow>ul,.container-narrow.row,.row.container-narrow{max-width:720px;margin-inline:auto}
+.container-wide>div,.container-wide>ul,.row.container-wide{max-width:1280px;margin-inline:auto}
+.container-fluid>.row+.row{margin-top:40px}
+.container-fluid img,.container-fluid video{width:100%;height:auto;display:block;border-radius:var(--r-img)}
+.container-fluid img.device-screenshot,.container-fluid img[src$=".svg"]{border-radius:0}
+
+/* type */
+main h1{font-size:var(--fs-d)}
+main h2{font-size:var(--fs-h2);margin-bottom:20px}
+main h3{font-size:24px;margin:8px 0 12px}
+main h4,main h5{font-weight:500;letter-spacing:-.02em;margin:0}
+main p,main li{color:var(--text-dim)}
+main p+p{margin-top:16px}
+main strong,main b{color:var(--text);font-weight:500}
+main a{color:var(--text);text-underline-offset:.15em}
+main ol,main ul{padding-left:1.4em;margin-top:16px}
+main li+li{margin-top:10px}
+.bold-numbers>li::marker{color:var(--text);font-weight:500}
+.annotation{font-size:var(--fs-small);color:var(--text-faint)}
+
+/* hero: the old full-height header photo becomes a rounded cover under the title */
+.case-hero{margin-top:32px}
+.case-hero>:not(.case-cover){max-width:720px;margin-inline:auto}
+.case-hero h1{font-size:clamp(36px,5vw,56px)}
+.case-hero .lede{font-size:clamp(18px,1.6vw,22px)}
+.case-cover{margin-top:32px;aspect-ratio:21/9;border-radius:var(--r-img);overflow:hidden;background:var(--surface) center/cover no-repeat}
+@media(min-width:900px){.case-hero{margin-top:64px}.case-cover{margin-top:48px}}
+@media(max-width:899px){.case-cover{aspect-ratio:4/3}}
+
+/* numbered statements */
+.large-list{list-style:none;padding:0;gap:16px;margin-inline:auto}
+.large-list>li{margin:0}
+.large-list>li>div{height:100%;padding:24px;border-radius:var(--r-img);background:var(--surface);border:1px solid var(--line)}
+.large-list>li>div>p:first-child{font:400 var(--fs-mono)/1.4 var(--mono);color:var(--text-dim);margin-bottom:12px}
+.large-list h4{font-size:22px;line-height:1.2;color:var(--text)}
+.large-list h4+p{margin-top:8px}
+@media(min-width:768px){.large-list{column-gap:16px}.large-list>li{flex-basis:calc(50% - 8px);max-width:calc(50% - 8px)}}
+
+/* full-bleed photo with a statement */
+.image-with-text{min-height:420px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-img);background-size:cover;background-position:center;position:relative;overflow:hidden}
+.image-with-text::before{content:"";position:absolute;inset:0;background:rgb(0 0 0/.45)}
+.image-with-text .large-text{position:relative;margin:0;padding:0 10%;color:#fff;font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em}
+
+/* app screens */
+.device-screenshot{max-width:min(60vw,340px);margin-inline:auto}
+.device-corner{border-radius:28px}
+.app-screens h4{font-size:var(--fs-h2);text-align:center;color:var(--text)}
+.app-screens h5{font-size:clamp(24px,3vw,36px);line-height:1.1;color:var(--text)}
+.centered-screenshot{display:flex;flex-direction:column;align-items:center;gap:24px;margin-bottom:48px}
+.clinical-information{padding-block:48px;background:var(--surface)}
+.clinical-information img{max-width:500px;margin-inline:auto}
+.clinical-information-text{padding-block:32px}
+
+/* callouts, links list, closing line */
+.note{margin-block:32px;padding:24px;border-radius:var(--r-img);background:var(--surface);border:1px solid var(--line)}
+.note p{margin:0}
+.note p+p,.note div+div{margin-top:10px}
+.closing-remark{font-size:clamp(24px,3vw,36px);line-height:1.15;letter-spacing:-.02em;color:var(--text)!important;font-weight:500}
+hr{border:0;border-top:1px solid var(--line);margin-block:48px}
+
+/* back link above the footer */
+.back{max-width:calc(720px + 2 * var(--gutter));margin:80px auto 0;text-align:center}
+.end{margin-top:0}
+.end .close{min-height:0}
+.end .close-in{padding-block:120px 160px}
+
+/* link list: one row per destination, title over a short description */
+.links{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--line)}
+.links li{margin:0;border-bottom:1px solid var(--line)}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 4px;text-decoration:none;color:var(--text-dim);font-size:var(--fs-small);transition:color var(--ease)}
+.links strong{display:block;color:var(--text);font-size:var(--fs-body);margin-bottom:2px}
+.links .go{flex:none;color:var(--text-faint);font-size:18px;transition:color var(--ease)}
+.links a:hover .go,.links a:hover strong{color:#fff}
+.links a:hover{color:var(--text)}

@@ -1,0 +1,94 @@
+/* Shared base: tokens, type, header, pills, footer, motion.
+   Taken from the Film Simulations Layered site so both can share one stylesheet. */
+@font-face{font-family:"Inter Tight";font-weight:400 600;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format("woff2")}
+:root{
+  --bg:#000;--surface:#0e0e0e;--surface-2:#181818;--line:#262626;--text:#f2f2f2;--text-dim:#8c8c8c;--text-faint:#5e5e5e;--focus:#fff;
+  /* brand gradient, from the personal logo */
+  --b1:#00d7ff;--b2:#0096ff;--b3:#0035d6;
+  --sans:"Inter Tight",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --gutter:20px;--gap:96px;--r-img:14px;--curve:cubic-bezier(.2,.7,.2,1);--ease:200ms var(--curve);
+  --fs-body:16px;--fs-small:14px;--fs-mono:11px;--fs-h2:28px;--fs-d:36px
+}
+@media(min-width:900px){:root{--gutter:48px;--gap:160px;--r-img:20px;--fs-body:18px;--fs-small:15px;--fs-mono:12px;--fs-h2:44px;--fs-d:64px}}
+*,::before,::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.5 var(--sans);letter-spacing:-.005em;overflow-x:hidden}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+img{max-width:100%;height:auto}
+a{color:inherit}
+p a{text-decoration:underline;text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:20;background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px}
+.skip:focus{top:8px}
+.mono{font-family:var(--mono);font-size:var(--fs-mono);line-height:1.4;letter-spacing:0}
+.wrap{width:100%;max-width:1376px;margin:0 auto;padding-inline:var(--gutter)}
+.sec{margin-top:var(--gap)}
+h1,h2{font-weight:500;color:var(--text)}
+h1{font-size:var(--fs-d);line-height:1.02;letter-spacing:-.035em;max-width:14em}
+h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.02em;max-width:18em}
+h1 span,h2 span{color:var(--text-dim)}
+h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
+.lede{max-width:60ch;color:var(--text-dim);margin-top:16px}
+.eyebrow{color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px}
+.readout{color:var(--text-dim);margin-top:16px;letter-spacing:.04em;text-transform:uppercase}
+
+/* header */
+.bar{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:var(--gutter);background:rgb(0 0 0/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bar nav{display:flex;align-items:center;gap:20px}
+.wordmark{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:var(--fs-small);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.wordmark .mark{width:auto;height:24px;margin-right:4px}
+.wordmark span{color:var(--text-dim)}
+@media(max-width:420px){.wordmark span{display:none}}
+.navlink{text-decoration:none;font-size:var(--fs-small)}
+.navlink:hover{text-decoration:underline}
+@media(max-width:560px){.navlink.opt{display:none}}
+@media(min-width:900px){.bar{height:64px}.bar nav{gap:24px}}
+
+/* pills */
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font:500 var(--fs-small)/1 var(--sans);text-decoration:none;color:var(--text);background:transparent;cursor:pointer;transition:background var(--ease),color var(--ease),border-color var(--ease)}
+.pill:hover{background:var(--surface-2)}
+.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.primary:hover{background:#c8c8c8;border-color:#c8c8c8}
+.pill-lg{min-height:48px;padding:0 24px;font-size:16px}
+.pill-lg .ico{width:18px;height:18px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.ico{flex:none;margin-right:8px;margin-left:-2px}
+@media(min-width:900px){.pill:not(.pill-lg){min-height:40px}}
+
+/* footer */
+.foot{padding-block:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:var(--fs-small)}
+.foot nav{display:flex;gap:24px}
+.foot nav a{text-decoration:none;color:var(--text-dim)}
+.foot nav a:hover{color:var(--text)}
+
+/* close: brand gradient from the personal logo, rising behind the closing line and footer */
+.end{position:relative;margin-top:var(--gap);overflow:hidden;isolation:isolate}
+.end::before,.end::after{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-events:none}
+.end::before{background:radial-gradient(35% 55% at 20% 100%,var(--b1),transparent 75%),radial-gradient(40% 70% at 82% 100%,var(--b3),transparent 75%)}
+.end::after{background:radial-gradient(45% 65% at 50% 106%,var(--b2),transparent 75%);mix-blend-mode:screen}
+.close{min-height:min(56vh,520px);display:flex;align-items:center;text-align:center}
+.close-in{padding-block:64px}
+.close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;margin-inline:auto}
+.close h2 span{color:rgb(255 255 255/.6)}
+.end .foot,.end .foot nav a{color:rgb(255 255 255/.85)}
+.end .foot nav a:hover{color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  /* two layers drifting against each other, slowly */
+  .end::before{animation:drift-a 16s ease-in-out infinite alternate}
+  .end::after{animation:drift-b 22s ease-in-out infinite alternate}
+  @keyframes drift-a{from{transform:translateX(-10%)}to{transform:translateX(10%) scaleY(1.12)}}
+  @keyframes drift-b{from{transform:translateX(12%) scaleY(1.1);opacity:.7}to{transform:translateX(-12%);opacity:1}}
+}
+
+/* motion: quiet, only when the user allows it */
+@media (prefers-reduced-motion:no-preference){
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .9s var(--curve) var(--d,0s),transform .9s var(--curve) var(--d,0s)}
+  .rv.in{opacity:1;transform:none}
+  .hero h1,.hero .lede,.hero .readout,.hero .cta,.hero-media{animation:rise .9s var(--curve) both}
+  .hero h1 span{animation:fade 1.4s .35s ease both}
+  .hero .readout{animation-delay:.12s}.hero .lede{animation-delay:.2s}.hero .cta{animation-delay:.28s}.hero-media{animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}}
+  @keyframes fade{from{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
