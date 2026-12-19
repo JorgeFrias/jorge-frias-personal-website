@@ -17,7 +17,7 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.sec > *, .works > li, .close-in').forEach(function (n) {
+  document.querySelectorAll('.sec > *, .close-in').forEach(function (n) {
     if (n.getBoundingClientRect().top < innerHeight) return; // already visible: never hide it
     n.classList.add('rv');
     io.observe(n);

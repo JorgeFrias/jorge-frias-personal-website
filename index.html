@@ -116,9 +116,18 @@
       <section id="work" class="sec wrap">
         <p class="mono eyebrow">02 · Work</p>
         <h2>Product design portfolio. <span>A lot of care, thought, and coffee.</span></h2>
-        <ul class="works" role="list">
+        <div class="carousel">
+          <div class="car-nav">
+            <button type="button" class="car-prev" aria-label="Previous projects">&larr;</button>
+            <button type="button" class="car-next" aria-label="Next projects">&rarr;</button>
+          </div>
+          <ul class="works car-strip" role="list" tabindex="0" aria-label="Projects">
           <li class="work trm">
+            <a class="work-shot" href="https://theresume.monster/en" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="/img/portfolio-trm-heading.png" width="734" height="976" alt="" loading="lazy" decoding="async" />
+            </a>
             <div class="work-text">
+              <p class="mono status on">Active</p>
               <div class="work-head">
                 <h3>The Resume Monster</h3>
               </div>
@@ -139,13 +148,13 @@
                 <a class="pill" href="https://theresume.monster/en/ats" target="_blank" rel="noopener">Free ATS scanner</a>
               </p>
             </div>
-
-            <a class="work-shot" href="https://theresume.monster/en" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src="/img/portfolio-trm-heading.png" width="734" height="976" alt="" loading="lazy" decoding="async" />
-            </a>
           </li>
           <li class="work reliby">
+            <div class="work-shot">
+              <img src="/img/portfolio-reliby-heading.png" width="734" height="976" alt="Reliby app screenshot. Woman virtually trying on some glasses." loading="lazy" decoding="async" />
+            </div>
             <div class="work-text">
+              <p class="mono status off">Closed</p>
               <div class="work-head">
                 <img src="/img/reliby-icon.png" width="44" height="44" alt="" loading="lazy" />
                 <h3>Reliby</h3>
@@ -163,13 +172,13 @@
                 <a class="pill" href="https://apps.apple.com/app/reliby-glasses-try-on/id1499175958" target="_blank" rel="noopener">Download the app</a>
               </p>
             </div>
-
-            <div class="work-shot">
-              <img src="/img/portfolio-reliby-heading.png" width="734" height="976" alt="Reliby app screenshot. Woman virtually trying on some glasses." loading="lazy" decoding="async" />
-            </div>
           </li>
           <li class="work ppm">
+            <div class="work-shot">
+              <img src="/img/portfolio-ppm-heading.png" width="734" height="976" alt="Pocket Pass Manager app screenshot, list of credentials." loading="lazy" decoding="async" />
+            </div>
             <div class="work-text">
+              <p class="mono status on">Active</p>
               <div class="work-head">
                 <img src="/img/pocket-pass-manager-icon.png" width="44" height="44" alt="" loading="lazy" />
                 <h3>Pocket Pass Manager</h3>
@@ -189,12 +198,9 @@
                 <a class="pill primary" href="https://apps.apple.com/app/pocket-pass-manager/id1563839314" target="_blank" rel="noopener">Download the app</a>
               </p>
             </div>
-
-            <div class="work-shot">
-              <img src="/img/portfolio-ppm-heading.png" width="734" height="976" alt="Pocket Pass Manager app screenshot, list of credentials." loading="lazy" decoding="async" />
-            </div>
           </li>
-        </ul>
+          </ul>
+        </div>
       </section>
 
       <section id="engineering" class="sec wrap">
