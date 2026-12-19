@@ -6,7 +6,7 @@
   /* brand gradient, from the personal logo */
   --b1:#00d7ff;--b2:#0096ff;--b3:#0035d6;
   --sans:"Inter Tight",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --gutter:20px;--gap:96px;--r-img:14px;--ease:200ms cubic-bezier(.2,.7,.2,1);
+  --gutter:20px;--gap:96px;--r-img:14px;--curve:cubic-bezier(.2,.7,.2,1);--ease:200ms var(--curve);
   --fs-body:16px;--fs-small:14px;--fs-mono:11px;--fs-h2:28px;--fs-d:36px
 }
 @media(min-width:900px){:root{--gutter:48px;--gap:160px;--r-img:20px;--fs-body:18px;--fs-small:15px;--fs-mono:12px;--fs-h2:44px;--fs-d:64px}}
@@ -36,8 +36,7 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 /* header */
 .bar{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:var(--gutter);background:rgb(0 0 0/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .bar nav{display:flex;align-items:center;gap:20px}
-.wordmark{text-decoration:none;font-weight:500;font-size:var(--fs-small);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
-.wordmark{display:inline-flex;align-items:center;gap:6px}
+.wordmark{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:var(--fs-small);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
 .wordmark .mark{width:auto;height:24px;margin-right:4px}
 .wordmark span{color:var(--text-dim)}
 @media(max-width:420px){.wordmark span{display:none}}
@@ -51,9 +50,11 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .pill:hover{background:var(--surface-2)}
 .primary{background:var(--text);color:var(--bg);border-color:var(--text)}
 .primary:hover{background:#c8c8c8;border-color:#c8c8c8}
+.pill-lg{min-height:48px;padding:0 24px;font-size:16px}
+.pill-lg .ico{width:18px;height:18px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
 .ico{flex:none;margin-right:8px;margin-left:-2px}
-@media(min-width:900px){.pill{min-height:40px}}
+@media(min-width:900px){.pill:not(.pill-lg){min-height:40px}}
 
 /* footer */
 .foot{padding-block:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:var(--fs-small)}
@@ -82,9 +83,9 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 
 /* motion: quiet, only when the user allows it */
 @media (prefers-reduced-motion:no-preference){
-  .rv{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .9s var(--curve) var(--d,0s),transform .9s var(--curve) var(--d,0s)}
   .rv.in{opacity:1;transform:none}
-  .hero h1,.hero .lede,.hero .readout,.hero .cta,.hero-media{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1,.hero .lede,.hero .readout,.hero .cta,.hero-media{animation:rise .9s var(--curve) both}
   .hero h1 span{animation:fade 1.4s .35s ease both}
   .hero .readout{animation-delay:.12s}.hero .lede{animation-delay:.2s}.hero .cta{animation-delay:.28s}.hero-media{animation-delay:.36s}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}}

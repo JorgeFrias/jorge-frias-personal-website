@@ -12,8 +12,6 @@
 .about p:first-of-type{margin-top:24px}
 .about p a{color:var(--text)}
 .about .cta{margin-top:32px}
-.about .pill{min-height:48px;padding:0 24px;font-size:16px}
-.about .pill .ico{width:18px;height:18px}
 
 /* work: vertical cards in a swipeable strip; each app's colour shows only on its buttons (lighter purple for text, for contrast) */
 .works{list-style:none;margin:0;align-items:stretch}

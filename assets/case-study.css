@@ -13,6 +13,7 @@
 .my-auto{margin-block:auto}
 .m-0{margin:0}
 .mt-3{margin-top:16px}
+.order-0{order:0}.order-1{order:1}
 @media(min-width:768px){
   .row{column-gap:24px}
   .col-md-4{flex-basis:calc(33.333% - 16px);max-width:calc(33.333% - 16px)}
@@ -86,9 +87,7 @@ main li+li{margin-top:10px}
 hr{border:0;border-top:1px solid var(--line);margin-block:48px}
 
 /* back link above the footer */
-.back{max-width:calc(720px + 2 * var(--gutter));margin:80px auto 0}
-.back .pill{min-height:48px;padding:0 24px;font-size:16px}
-.back{text-align:center}
+.back{max-width:calc(720px + 2 * var(--gutter));margin:80px auto 0;text-align:center}
 .end{margin-top:0}
 .end .close{min-height:0}
 .end .close-in{padding-block:120px 160px}
