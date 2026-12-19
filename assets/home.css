@@ -11,6 +11,7 @@
 .about p{max-width:60ch;color:var(--text-dim);margin-top:16px}
 .about p:first-of-type{margin-top:24px}
 .about p a{color:var(--text)}
+.about .cta{margin-top:32px}
 
 /* work: vertical cards in a swipeable strip; each app's colour shows only on its buttons (lighter purple for text, for contrast) */
 .works{list-style:none;margin:0;align-items:stretch}
