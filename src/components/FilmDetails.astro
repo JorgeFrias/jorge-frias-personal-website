@@ -1,0 +1,19 @@
+---
+interface Props { trademarkWhere: string }
+const { trademarkWhere } = Astro.props;
+import LinkList from './LinkList.astro';
+const items = [
+  { href: 'https://github.com/JorgeFrias/Capture-One-Film-Simulations', title: 'Styles', text: 'The style pack and its source on GitHub' },
+  { href: 'releases.html', title: 'Releases', text: 'What changed in each version' },
+  { href: 'https://github.com/JorgeFrias/Capture-One-Film-Simulations/issues', title: 'Issues', text: 'Report a problem or ask for a stock' },
+  { href: 'https://github.com/JorgeFrias/jorge-frias-personal-website', title: 'Site source', text: 'This page is part of jorgefrias.eu' },
+];
+---
+<section id="details" class="sec wrap details" aria-labelledby="details-h">
+  <p class="mono eyebrow">About this project</p>
+  <h2 id="details-h">Open source. <span>Links, licence and credits.</span></h2>
+  <LinkList items={items} />
+  <p class="mono readout">Styles: MIT</p>
+  <p class="small-print">Photos © 2026 Jorge Frías. All rights reserved. Taken across Korea in 2026; not covered by the MIT licence.</p>
+  <p class="small-print">Capture One, Kodak, Fujifilm, Ilford, Agfa, Polaroid and the camera brands {trademarkWhere} are trademarks of their owners. Not affiliated with or endorsed by any of them; film names describe the look each style aims for.</p>
+</section>
