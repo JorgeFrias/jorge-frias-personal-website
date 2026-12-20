@@ -38,6 +38,11 @@ const PAGES = [
   ['film-releases', '/photo/film-simulations-layered/releases.html'],
 ];
 const WIDTHS = [1440, 390];
+// Owner-approved copy change: the readout no longer wraps at 390, so these pages are 15px shorter.
+// Compared top-aligned up to the first differing row, then bottom-aligned, same thresholds.
+const EXPECTED_REFLOW = new Set(['film@390', 'film-releases@390']);
+// Visible text that is intentionally different (removed from the new pages), per page name.
+const EXPECTED_TEXT_REMOVED = { film: [' · No cookies, no tracking on this page'], 'film-releases': [' · No cookies, no tracking on this page'] };
 // analytics.js is an intentional addition on the new site, so it is excluded from the script-bytes check.
 const SCRIPT_BYTES_IGNORE = /\/assets\/analytics\.js$/;
 
@@ -83,25 +88,43 @@ function ensureBaseline() {
 }
 
 // Runs in the browser: compares two PNGs, returns pixel stats and a red-overlay diff PNG (data URL).
-async function compareInBrowser([aUrl, bUrl, delta]) {
+async function compareInBrowser([aUrl, bUrl, delta, reflow]) {
   const load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
   const [a, b] = await Promise.all([load(aUrl), load(bUrl)]);
-  if (a.height !== b.height || a.width !== b.width) return { sizeMismatch: [`${a.width}x${a.height}`, `${b.width}x${b.height}`] };
+  if (a.width !== b.width) return { sizeMismatch: [`${a.width}x${a.height}`, `${b.width}x${b.height}`] };
+  if (a.height !== b.height && !reflow) return { sizeMismatch: [`${a.width}x${a.height}`, `${b.width}x${b.height}`] };
   const draw = (img) => { const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
     const x = c.getContext('2d'); x.drawImage(img, 0, 0); return [c, x, x.getImageData(0, 0, c.width, c.height)]; };
   const [, , da] = draw(a); const [oc, ox, db] = draw(b);
-  const out = ox.createImageData(a.width, a.height);
+  const W = a.width, ha = a.height, hb = b.height, H = Math.min(ha, hb);
+  const rowDiffers = (ya, yb) => { for (let x = 0; x < W * 4; x += 4) { const i = ya * W * 4 + x, j = yb * W * 4 + x;
+    if (da.data[i] !== db.data[j] || da.data[i + 1] !== db.data[j + 1] || da.data[i + 2] !== db.data[j + 2]) return true; } return false; };
+  // Top-aligned until the first differing row (the reflow point), bottom-aligned after it.
+  let split = H;
+  if (reflow) { split = 0; while (split < H && !rowDiffers(split, split)) split++; }
+  const out = ox.createImageData(W, hb);
   let any = 0, over = 0;
-  for (let i = 0; i < da.data.length; i += 4) {
-    const d = Math.max(Math.abs(da.data[i] - db.data[i]), Math.abs(da.data[i + 1] - db.data[i + 1]), Math.abs(da.data[i + 2] - db.data[i + 2]));
-    if (d > 0) any++;
-    const bad = d > delta; if (bad) over++;
-    out.data[i] = bad ? 255 : db.data[i] >> 1; out.data[i + 1] = bad ? 0 : db.data[i + 1] >> 1;
-    out.data[i + 2] = bad ? 0 : db.data[i + 2] >> 1; out.data[i + 3] = 255;
+  for (let y = 0; y < hb; y++) {
+    const ya = y < split ? y : y - (hb - ha);
+    for (let x = 0; x < W * 4; x += 4) {
+      const j = y * W * 4 + x, i = ya * W * 4 + x;
+      const d = ya < 0 || ya >= ha ? 255 : Math.max(Math.abs(da.data[i] - db.data[j]), Math.abs(da.data[i + 1] - db.data[j + 1]), Math.abs(da.data[i + 2] - db.data[j + 2]));
+      if (d > (reflow ? 2 : 0)) any++; // reflow: gradients dither by absolute position, so a 15px shift moves values by up to 2
+      const bad = d > delta; if (bad) over++;
+      out.data[j] = bad ? 255 : db.data[j] >> 1; out.data[j + 1] = bad ? 0 : db.data[j + 1] >> 1;
+      out.data[j + 2] = bad ? 0 : db.data[j + 2] >> 1; out.data[j + 3] = 255;
+    }
   }
   ox.putImageData(out, 0, 0);
-  const total = a.width * a.height;
-  return { total, anyPct: (any / total) * 100, overPct: (over / total) * 100, diff: oc.toDataURL('image/png') };
+  const total = W * hb;
+  return { total, split, heights: [ha, hb], anyPct: (any / total) * 100, overPct: (over / total) * 100, diff: oc.toDataURL('image/png') };
+}
+
+// Short diff: first differing word index with a few words of context from each side.
+function wordDiff(a, b) {
+  const x = a.split(' '), y = b.split(' ');
+  let i = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++;
+  return `at word ${i}: old "${x.slice(Math.max(0, i - 3), i + 4).join(' ')}" vs new "${y.slice(Math.max(0, i - 3), i + 4).join(' ')}"`;
 }
 
 async function shoot(browser, baseUrl, pagePath, width) {
@@ -122,14 +145,21 @@ async function shoot(browser, baseUrl, pagePath, width) {
   const h = await pg.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 500) { await pg.evaluate((v) => window.scrollTo(0, v), y); await pg.waitForTimeout(40); }
   await pg.evaluate(() => window.scrollTo(0, 0));
-  await pg.waitForLoadState('networkidle');
-  await pg.evaluate(() => document.fonts.ready);
+  // Force every image to load and decode; networkidle alone does not wait for lazy images.
+  await pg.evaluate(async () => {
+    document.querySelectorAll('img').forEach((i) => { i.loading = 'eager'; });
+    await Promise.all([...document.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
+    await document.fonts.ready;
+  });
+  await pg.waitForFunction(() => [...document.images].every((i) => i.complete));
+  await pg.evaluate(() => window.scrollTo(0, 0));
+  const text = await pg.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').trim());
   const opts = { fullPage: true, animations: 'disabled' };
   const image = await pg.screenshot(opts);
   await pg.addStyleTag({ content: 'img,video{visibility:hidden !important}' });
   const layout = await pg.screenshot(opts);
   await ctx.close();
-  return { image, layout, bytes };
+  return { image, layout, bytes, text };
 }
 
 (async () => {
@@ -160,27 +190,34 @@ async function shoot(browser, baseUrl, pagePath, width) {
     for (const w of WIDTHS) {
       const [o, n] = [await shoot(browser, oldS.url, p, w), await shoot(browser, newS.url, p, w)];
       const row = { page: name, width: w, checks: {} };
+      const reflow = EXPECTED_REFLOW.has(`${name}@${w}`);
       for (const pass of ['layout', 'image']) {
         const tag = `${name}-${w}-${pass}`;
         fs.writeFileSync(path.join(OUT, `${tag}-old.png`), o[pass]);
         fs.writeFileSync(path.join(OUT, `${tag}-new.png`), n[pass]);
-        const r = await cmp.evaluate(compareInBrowser, ['data:image/png;base64,' + o[pass].toString('base64'), 'data:image/png;base64,' + n[pass].toString('base64'), CHANNEL_DELTA]);
+        const r = await cmp.evaluate(compareInBrowser, ['data:image/png;base64,' + o[pass].toString('base64'), 'data:image/png;base64,' + n[pass].toString('base64'), CHANNEL_DELTA, reflow]);
         if (r.diff) fs.writeFileSync(path.join(OUT, `${tag}-diff.png`), Buffer.from(r.diff.split(',')[1], 'base64'));
         delete r.diff;
         // layout pass: any differing pixel counts; image pass: only channel deltas above CHANNEL_DELTA count.
         const pct = r.sizeMismatch ? null : pass === 'layout' ? r.anyPct : r.overPct;
         const max = pass === 'layout' ? LAYOUT_MAX : IMAGE_MAX;
         const ok = pct !== null && pct <= max;
+        if (reflow && ok) row.expectedReflow = r.heights;
         row.checks[pass] = { ...r, pct, max, ok };
         if (!ok) failures.push(`${name} @${w} ${pass}: ${r.sizeMismatch ? 'size mismatch ' + r.sizeMismatch.join(' vs ') : pct.toFixed(4) + '% > ' + max + '%'}`);
       }
+      // Visible text: whitespace-collapsed innerText must match, minus listed intentional removals.
+      let oldText = o.text;
+      for (const t of EXPECTED_TEXT_REMOVED[name] || []) oldText = oldText.replace(t, '').replace(/\s+/g, ' ').trim();
+      row.textOk = oldText === n.text;
+      if (!row.textOk) failures.push(`${name} @${w} visible text differs: ${wordDiff(oldText, n.text)}`);
       row.bytes = { old: o.bytes, new: n.bytes };
       for (const k of ['image', 'script']) {
         if (n.bytes[k] > o.bytes[k]) failures.push(`${name} @${w}: same-origin ${k} bytes grew ${o.bytes[k]} -> ${n.bytes[k]}`);
       }
       report.pages.push(row);
       const c = row.checks;
-      console.log(`${name.padEnd(14)} ${String(w).padStart(4)}  layout ${c.layout.pct?.toFixed(4)}%  image ${c.image.pct?.toFixed(4)}%  img-bytes ${o.bytes.image}->${n.bytes.image}  js-bytes ${o.bytes.script}->${n.bytes.script}`);
+      console.log(`${name.padEnd(14)} ${String(w).padStart(4)}${reflow ? ' expected-reflow' : ''}  text ${row.textOk ? 'ok' : 'DIFF'}  layout ${c.layout.pct?.toFixed(4)}%  image ${c.image.pct?.toFixed(4)}%  img-bytes ${o.bytes.image}->${n.bytes.image}  js-bytes ${o.bytes.script}->${n.bytes.script}`);
     }
   }
   await browser.close();
