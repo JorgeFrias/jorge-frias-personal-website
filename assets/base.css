@@ -32,6 +32,14 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .lede{max-width:60ch;color:var(--text-dim);margin-top:16px}
 .eyebrow{color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px}
 .readout{color:var(--text-dim);margin-top:16px;letter-spacing:.04em;text-transform:uppercase}
+/* breadcrumbs on nested pages: the eyebrow's type, with the current page in full colour */
+.crumbs{margin-bottom:16px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 0;list-style:none;margin:0;padding:0}
+.crumbs li+li::before{content:"/";margin-inline:10px;color:var(--text-faint)}
+.crumbs li{margin:0;color:inherit}
+.crumbs a{color:inherit;text-decoration:none;transition:color var(--ease)}
+.crumbs a:hover{color:var(--text)}
+.crumbs [aria-current]{color:var(--text)}
 
 /* header */
 .bar{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:var(--gutter);background:rgb(0 0 0/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -48,6 +56,9 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 /* pills */
 .pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);font:500 var(--fs-small)/1 var(--sans);text-decoration:none;color:var(--text);background:transparent;cursor:pointer;transition:background var(--ease),color var(--ease),border-color var(--ease)}
 .pill:hover{background:var(--surface-2)}
+/* link pills end in an arrow: diagonal leaves the site, horizontal stays on it; back links and downloads carry their own */
+a.pill[href^="http"]:not([href$=".costylepack"])::after{content:"\2197";margin-left:.4em}
+a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{content:"\2192";margin-left:.4em}
 .primary{background:var(--text);color:var(--bg);border-color:var(--text)}
 .primary:hover{background:#c8c8c8;border-color:#c8c8c8}
 .pill-lg{min-height:48px;padding:0 24px;font-size:16px}
@@ -55,6 +66,15 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
 .ico{flex:none;margin-right:8px;margin-left:-2px}
 @media(min-width:900px){.pill:not(.pill-lg){min-height:40px}}
+
+/* links list: one row per link, title over a short description */
+.links{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--line)}
+.links li{margin:0;border-bottom:1px solid var(--line)}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 4px;text-decoration:none;color:var(--text-dim);font-size:var(--fs-small);transition:color var(--ease)}
+.links strong{display:block;color:var(--text);font-size:var(--fs-body);margin-bottom:2px}
+.links .go{flex:none;color:var(--text-faint);font-size:18px;transition:color var(--ease)}
+.links a:hover .go,.links a:hover strong{color:#fff}
+.links a:hover{color:var(--text)}
 
 /* footer */
 .foot{padding-block:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:var(--fs-small)}
@@ -67,6 +87,7 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .end::before,.end::after{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-events:none}
 .end::before{background:radial-gradient(35% 55% at 20% 100%,var(--b1),transparent 75%),radial-gradient(40% 70% at 82% 100%,var(--b3),transparent 75%)}
 .end::after{background:radial-gradient(45% 65% at 50% 106%,var(--b2),transparent 75%);mix-blend-mode:screen}
+.end.slim{padding-top:120px}
 .close{min-height:min(56vh,520px);display:flex;align-items:center;text-align:center}
 .close-in{padding-block:64px}
 .close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;margin-inline:auto}
