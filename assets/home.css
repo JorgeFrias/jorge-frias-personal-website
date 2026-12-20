@@ -61,10 +61,12 @@
 @media (prefers-reduced-motion:no-preference){.car-strip{scroll-behavior:smooth}}
 
 /* photography: wide banner for the Capture One film styles, split before / after */
-.promo{display:grid;margin-top:32px;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit}
+.subhead{margin:72px 0 24px;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.subhead span{color:var(--text-dim)}
+.promo{display:grid;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit}
 .promo-text{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:28px}
 .promo-text .eyebrow{margin-bottom:12px}
-.promo-text h3{margin:0 0 8px;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em;line-height:1.1}
+.promo-text h4{font-weight:500;margin:0 0 8px;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em;line-height:1.1}
 .promo-text p:not(.eyebrow){margin:0 0 20px;color:var(--text-dim);max-width:44ch}
 .promo:hover .pill.primary{background:#c8c8c8;border-color:#c8c8c8}
 .promo-media{position:relative;order:-1;height:180px}
