@@ -41,6 +41,11 @@
 .work .pill:not(.primary):hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 .work .primary{background:var(--c);border-color:var(--c);color:var(--on)}
 .work .primary:hover{background:color-mix(in srgb,var(--c) 78%,#fff);border-color:color-mix(in srgb,var(--c) 78%,#fff)}
+/* the whole card opens the primary action, like the presets banner; other links sit above it */
+.work{position:relative}
+.work .primary::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.work .cta .pill:not(.primary),.work .desc a{position:relative;z-index:1}
+.work:hover .primary{background:color-mix(in srgb,var(--c) 78%,#fff);border-color:color-mix(in srgb,var(--c) 78%,#fff)}
 .work .tags{margin-top:16px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
 .work .cta{margin-top:auto;padding-top:20px;gap:8px}
 .work .pill{min-height:40px;padding:0 16px}
