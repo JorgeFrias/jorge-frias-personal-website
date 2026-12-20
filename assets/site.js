@@ -12,6 +12,14 @@
     upd();
   });
 
+  // iOS Safari tints its bottom toolbar with the page background, so match the gradient's blue while the footer is on screen.
+  var foot = document.querySelector('.end .foot');
+  if (foot && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      document.documentElement.classList.toggle('at-end', es[0].isIntersecting);
+    }).observe(foot);
+  }
+
   // Reveal sections below the fold as they scroll in. Nothing is hidden without JS or under reduced motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {

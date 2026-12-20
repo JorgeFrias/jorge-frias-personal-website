@@ -12,6 +12,7 @@
 @media(min-width:900px){:root{--gutter:48px;--gap:160px;--r-img:20px;--fs-body:18px;--fs-small:15px;--fs-mono:12px;--fs-h2:44px;--fs-d:64px}}
 *,::before,::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg);-webkit-text-size-adjust:100%}
+html.at-end{background:#2b66a2}
 body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.5 var(--sans);letter-spacing:-.005em;overflow-x:hidden}
 h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
 img{max-width:100%;height:auto}
