@@ -22,7 +22,7 @@ p a{text-decoration:underline;text-underline-offset:.15em}
 .skip{position:absolute;left:8px;top:-60px;z-index:20;background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px}
 .skip:focus{top:8px}
 .mono{font-family:var(--mono);font-size:var(--fs-mono);line-height:1.4;letter-spacing:0}
-.wrap{width:100%;max-width:1376px;margin:0 auto;padding-inline:var(--gutter)}
+.wrap{width:100%;max-width:1376px;margin:0 auto;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(var(--gutter),env(safe-area-inset-right))}
 .sec{margin-top:var(--gap)}
 h1,h2{font-weight:500;color:var(--text)}
 h1{font-size:var(--fs-d);line-height:1.02;letter-spacing:-.035em;max-width:14em}
@@ -34,7 +34,7 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .readout{color:var(--text-dim);margin-top:16px;letter-spacing:.04em;text-transform:uppercase}
 
 /* header */
-.bar{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:var(--gutter);background:rgb(0 0 0/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.bar{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:max(var(--gutter),env(safe-area-inset-left)) max(var(--gutter),env(safe-area-inset-right));background:rgb(0 0 0/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .bar nav{display:flex;align-items:center;gap:20px}
 .wordmark{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500;font-size:var(--fs-small);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
 .wordmark .mark{width:auto;height:24px;margin-right:4px}
@@ -57,7 +57,8 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 @media(min-width:900px){.pill:not(.pill-lg){min-height:40px}}
 
 /* footer */
-.foot{padding-block:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:var(--fs-small)}
+/* viewport-fit=cover: the gradient runs under the iOS home bar and toolbar, the links stay above it */
+.foot{padding-block:40px calc(40px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:var(--fs-small)}
 .foot nav{display:flex;gap:24px}
 .foot nav a{text-decoration:none;color:var(--text-dim)}
 .foot nav a:hover{color:var(--text)}
