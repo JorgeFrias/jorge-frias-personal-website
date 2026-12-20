@@ -184,20 +184,19 @@
     }).catch(function () {});
   }
 
-  // 6. Motion: reveal sections below the fold, ease the closing photo in.
+  // 6. Motion: /assets/site.js reveals sections; here, stagger list items and ease the closing photo in.
   if (!calm && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.sec > *, .fixed li, .steps li, .brands li').forEach(function (n) {
+    $$('.fixed li, .steps li, .brands li').forEach(function (n) {
       if (n.getBoundingClientRect().top < innerHeight) return; // already visible: never hide it
       var p = n.parentElement, k = Array.prototype.indexOf.call(p.children, n);
-      if (/^(UL|OL)$/.test(p.tagName)) n.style.setProperty('--d', Math.min(k, 8) * 60 + 'ms');
+      n.style.setProperty('--d', Math.min(k, 8) * 60 + 'ms');
       n.classList.add('rv'); io.observe(n);
     });
-    var cl = $('.close');
+    var cl = $('.shot-close');
     if (cl) io.observe(cl);
-
   }
 
 })();

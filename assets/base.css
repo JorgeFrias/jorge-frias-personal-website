@@ -32,6 +32,8 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .lede{max-width:60ch;color:var(--text-dim);margin-top:16px}
 .eyebrow{color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;margin-bottom:16px}
 .readout{color:var(--text-dim);margin-top:16px;letter-spacing:.04em;text-transform:uppercase}
+.eyebrow a{text-decoration:none}
+.eyebrow a:hover{color:var(--text)}
 
 /* header */
 .bar{position:sticky;top:0;z-index:10;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:var(--gutter);background:rgb(0 0 0/.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -56,6 +58,15 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .ico{flex:none;margin-right:8px;margin-left:-2px}
 @media(min-width:900px){.pill:not(.pill-lg){min-height:40px}}
 
+/* links list: one row per link, title over a short description */
+.links{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--line)}
+.links li{margin:0;border-bottom:1px solid var(--line)}
+.links a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 4px;text-decoration:none;color:var(--text-dim);font-size:var(--fs-small);transition:color var(--ease)}
+.links strong{display:block;color:var(--text);font-size:var(--fs-body);margin-bottom:2px}
+.links .go{flex:none;color:var(--text-faint);font-size:18px;transition:color var(--ease)}
+.links a:hover .go,.links a:hover strong{color:#fff}
+.links a:hover{color:var(--text)}
+
 /* footer */
 .foot{padding-block:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:var(--fs-small)}
 .foot nav{display:flex;gap:24px}
@@ -67,6 +78,7 @@ h3{font-size:18px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
 .end::before,.end::after{content:"";position:absolute;inset:0 -30%;z-index:-1;pointer-events:none}
 .end::before{background:radial-gradient(35% 55% at 20% 100%,var(--b1),transparent 75%),radial-gradient(40% 70% at 82% 100%,var(--b3),transparent 75%)}
 .end::after{background:radial-gradient(45% 65% at 50% 106%,var(--b2),transparent 75%);mix-blend-mode:screen}
+.end.slim{padding-top:120px}
 .close{min-height:min(56vh,520px);display:flex;align-items:center;text-align:center}
 .close-in{padding-block:64px}
 .close h2{font-size:var(--fs-d);font-weight:600;line-height:1.02;letter-spacing:-.035em;max-width:none;margin-inline:auto}

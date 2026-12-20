@@ -93,10 +93,3 @@ hr{border:0;border-top:1px solid var(--line);margin-block:48px}
 .end .close-in{padding-block:120px 160px}
 
 /* link list: one row per destination, title over a short description */
-.links{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--line)}
-.links li{margin:0;border-bottom:1px solid var(--line)}
-.links a{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px 4px;text-decoration:none;color:var(--text-dim);font-size:var(--fs-small);transition:color var(--ease)}
-.links strong{display:block;color:var(--text);font-size:var(--fs-body);margin-bottom:2px}
-.links .go{flex:none;color:var(--text-faint);font-size:18px;transition:color var(--ease)}
-.links a:hover .go,.links a:hover strong{color:#fff}
-.links a:hover{color:var(--text)}
