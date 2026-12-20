@@ -78,7 +78,7 @@ a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{conten
 
 /* footer */
 .foot{padding-block:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;color:var(--text-dim);font-size:var(--fs-small)}
-.foot nav{display:flex;gap:24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 .foot nav a{text-decoration:none;color:var(--text-dim)}
 .foot nav a:hover{color:var(--text)}
 
