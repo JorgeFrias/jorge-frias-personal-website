@@ -1,0 +1,13 @@
+---
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const root = home ? '' : '/';
+---
+<header class="bar">
+  <a class="wordmark" href={home ? '#top' : '/'}><img class="mark" src="/img/logo-mark-96.png" width="29" height="24" alt="" />Jorge Frías <span>Product, design and code</span></a>
+  <nav aria-label="Primary">
+    <a class="navlink" href={`${root}#work`}>Work</a>
+    <a class="navlink opt" href={`${root}#photography`}>Photography</a>
+    <a class="navlink" href="https://github.com/JorgeFrias" rel="noopener">GitHub</a>
+  </nav>
+</header>
