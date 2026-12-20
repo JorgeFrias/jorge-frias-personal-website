@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { data: p } = Astro.props.project;
+const { shot, icon, wordmark } = p;
+const ext = (href: string) => href.startsWith('http');
+// Sizes per plan §4: web shots 560 wide, app shots ~190 wide.
+const shotProps = shot.web
+  ? { widths: [560, 1120], sizes: '560px' }
+  : { widths: [190, 380, 734], sizes: '190px' };
+---
+<li class={`work ${p.theme}`}>
+  <div class:list={['work-shot', { web: shot.web }]}>
+    <Image src={shot.src} width={shot.src.width} height={shot.src.height} alt={shot.alt} {...shotProps} />
+  </div>
+  <div class="work-text">
+    <p class:list={['mono', 'status', p.status === 'Active' ? 'on' : 'off']}>{p.status}</p>
+    <div class="work-head">
+      {icon && <Image src={icon} width={44} height={44} alt="" widths={[44, 88, 132]} sizes="40px" />}
+      <h3>{wordmark
+        ? <Image class="logo" src={wordmark} width={491} height={43} alt={p.name} widths={[251, 491]} sizes="251px" />
+        : p.name}</h3>
+    </div>
+    <p class="sub">{p.tagline}</p>
+    {p.description.map((d) => <p class="desc">{d}</p>)}
+    <p class="mono tags">{p.tags.join(' · ')}</p>
+    <p class="cta">
+      {p.links.map((l) => (
+        <a class:list={['pill', { primary: l.primary }]} href={l.href} {...(ext(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
+      ))}
+    </p>
+  </div>
+</li>

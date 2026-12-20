@@ -1,0 +1,14 @@
+order: 3
+name: Reliby
+theme: reliby
+status: Closed
+tagline: Bringing the eyewear store online.
+description:
+  - >-
+    An app that made buying glasses online easy and fun, and gave you the
+    confidence you get from trying them on in a store.
+tags: [Product design, User research, AR, iOS]
+shot: { src: ../../assets/projects/portfolio-reliby-heading.png, alt: "Reliby app screenshot. Woman virtually trying on some glasses." }
+icon: ../../assets/projects/reliby-icon.png
+links:
+  - { label: See case study, href: /pages/reliby-case-study/ }

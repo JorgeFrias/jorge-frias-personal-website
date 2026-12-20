@@ -1,0 +1,18 @@
+order: 4
+name: Pocket Pass Manager
+theme: ppm
+status: Active
+tagline: The local yet ubiquitous password manager.
+description:
+  - >-
+    An easy password manager that keeps your credentials on your iPhone
+    and lets you reach them from any device.
+  - >-
+    A passion project guided by intuition and one rule: avoid the cloud,
+    so I could keep the app going without charging a subscription.
+tags: [Product design, Encryption, SwiftUI, iOS]
+shot: { src: ../../assets/projects/portfolio-ppm-heading.png, alt: "Pocket Pass Manager app screenshot, list of credentials." }
+icon: ../../assets/projects/pocket-pass-manager-icon.png
+links:
+  - { label: Visit website, href: "https://www.pocketpassmanager.com", primary: true }
+  - { label: Download the app, href: "https://apps.apple.com/app/pocket-pass-manager/id1563839314" }

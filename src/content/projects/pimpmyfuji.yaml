@@ -1,0 +1,14 @@
+order: 2
+name: PimpMyFuji
+theme: pmf
+status: Active
+tagline: Make your Fujifilm camera yours.
+description:
+  - >-
+    A hand-picked field guide to the grips, soft releases, straps,
+    half cases and lenses that Fujifilm X and GFX owners love, with what owners say about each one.
+tags: [Product design, AI aggregator, Photography, Web]
+shot: { src: ../../assets/projects/portfolio-pmf-web.webp, alt: "PimpMyFuji home page: Make it yours.", web: true }
+wordmark: ../../assets/projects/pimpmyfuji-wordmark.png
+links:
+  - { label: Visit website, href: "https://pimpmyfuji.com", primary: true }

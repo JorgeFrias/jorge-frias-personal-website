@@ -1,0 +1,134 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Carousel from '../components/Carousel.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Icon from '../components/Icon.astro';
+import banner from '../assets/home/film-sims-banner.jpg';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/home/photography/*.jpeg', { eager: true });
+const photo = (n: string) => imgs[`../assets/home/photography/jorge-frias-${n}.jpeg`].default;
+const photos = [
+  ['4050', 'Gulls over a harbour and a city waterfront under a blue sky.'],
+  ['0379', 'Sunset over a riverside promenade with a single tree.'],
+  ['0643', 'A sand dune under a pale sky.'],
+  ['1432', 'A pink storybook tower rising behind clipped hedges.'],
+  ['3138', 'Mist over a mountain valley, seen through a car windscreen.'],
+  ['2198', 'Dry grass against a pastel sunset.'],
+  ['1360', 'Golden autumn leaves framing the Eiffel Tower.'],
+  ['3199', 'A diner interior with red lamps and a tiled pillar.'],
+].map(([n, alt]) => ({ src: photo(n), alt }));
+const hero = photo('3138');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://jorgefrias.eu/#person',
+      name: 'Jorge Frías',
+      jobTitle: 'Product Manager, Digital Product Designer & Developer',
+      url: 'https://jorgefrias.eu/',
+      sameAs: [
+        'https://github.com/JorgeFrias',
+        'https://www.linkedin.com/in/jorge-frias-galan',
+        'https://theresume.monster',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://jorgefrias.eu/#website',
+      url: 'https://jorgefrias.eu/',
+      name: 'Jorge Frías',
+      publisher: { '@id': 'https://jorgefrias.eu/#person' },
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Jorge Frías - Product Manager & Digital Product Designer"
+  description="Jorge Frías is a product manager, digital product designer, and developer from Madrid, Spain. Creator of The Resume Monster and Reliby."
+  path="/"
+  og={{ type: 'website', image: '/img/social-share-card.png', description: 'Product manager, digital product designer, and developer from Madrid, Spain. Creator of The Resume Monster and Reliby.' }}
+  jsonLd={jsonLd}
+  styles={['/assets/home.css']}
+  home
+>
+  <section id="top" class="hero wrap">
+    <h1>Jorge Frías. <span>Product manager, digital product designer, and developer.</span></h1>
+    <p class="mono readout">From Madrid, Spain · Head of Integrations at Ascertia</p>
+    <!-- Placeholder photo until the candid portrait is ready. -->
+    <figure class="hero-media">
+      <Image src={hero} width={1280} height={960} alt="Mist over a mountain valley, seen through a car windscreen." loading="eager" fetchpriority="high" widths={[640, 960, 1280]} sizes="(min-width:1376px) 1280px, 100vw" />
+    </figure>
+  </section>
+
+  <section id="about" class="sec wrap about">
+    <p class="mono eyebrow">01 · About</p>
+    <h2>Long story short.</h2>
+    <p>
+      I like hard problems where technology, design, and business meet.
+      I've founded startups, and today I'm Head of Integrations at Ascertia
+      (part of the InfoCert Group, a global leader in PKI and digital
+      trust), where I lead cross-functional work across UX design, AI, and
+      new product lines.
+    </p>
+    <p>
+      I also keep building on my own. I maintain{' '}
+      <a href="https://www.pocketpassmanager.com" target="_blank" rel="noopener">Pocket Pass Manager</a>{' '}
+      and my latest venture is{' '}
+      <a href="https://theresume.monster/en" target="_blank" rel="noopener">The Resume Monster</a>.
+    </p>
+    <p class="cta">
+      <a class="pill pill-lg" href="https://www.linkedin.com/in/jorge-frias-galan" target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn - Jorge Frías</a>
+    </p>
+  </section>
+
+  <section id="work" class="sec wrap">
+    <p class="mono eyebrow">02 · Work</p>
+    <h2>Product design portfolio. <span>A lot of care, thought, and coffee.</span></h2>
+    <Carousel as="ul" class="works" label="Projects" prevLabel="Previous projects" nextLabel="Next projects">
+      {projects.map((project) => <WorkCard project={project} />)}
+    </Carousel>
+  </section>
+
+  <section id="engineering" class="sec wrap">
+    <p class="mono eyebrow">03 · Engineering</p>
+    <h2>Technically, I'm a computer scientist. <span>I can make my ideas a reality.</span></h2>
+    <p class="cta">
+      <a class="pill" href="https://github.com/JorgeFrias" target="_blank" rel="noopener"><Icon name="github" />github.com/JorgeFrias</a>
+    </p>
+  </section>
+
+  <section id="photography" class="sec wrap">
+    <p class="mono eyebrow">04 · Photography</p>
+    <h2>I like photography. <span>My philosophy: shoot a lot and something great will come up (eventually).</span></h2>
+    <Carousel label="Photos" prevLabel="Previous photos" nextLabel="Next photos">
+      {photos.map(({ src, alt }) => {
+        const landscape = src.width > src.height;
+        return (
+          <figure role="listitem">
+            <Image src={src} width={src.width} height={src.height} alt={alt}
+              widths={landscape ? [480, 960, 1280] : [480, 960]}
+              sizes={landscape ? '(min-width:900px) 694px, 427px' : '(min-width:900px) 390px, 240px'} />
+          </figure>
+        );
+      })}
+    </Carousel>
+    <h3 class="subhead">Presets. <span>Film looks for Capture One.</span></h3>
+    <a class="promo" href="/photo/film-simulations-layered/">
+      <div class="promo-text">
+        <p class="mono eyebrow">New</p>
+        <h4>Film Simulations Layered</h4>
+        <p>586 free film looks for Capture One, each on its own adjustment layer. 73 stocks from Kodak, Fuji, Ilford, Agfa and Polaroid.</p>
+        <span class="pill primary">Explore the presets &rarr;</span>
+      </div>
+      <div class="promo-media" aria-hidden="true">
+        <Image src={banner} width={1000} height={667} alt="" widths={[500, 1000]} sizes="(min-width:900px) 50vw, 100vw" />
+      </div>
+    </a>
+  </section>
+</BaseLayout>
