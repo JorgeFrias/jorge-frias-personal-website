@@ -1,83 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>The Resume Monster Case Study | Jorge Frías</title>
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    />
-    <meta
-      name="description"
-      content="How I built The Resume Monster, an AI resume optimizer and ATS scanner that gets resumes past applicant tracking filters."
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://jorgefrias.eu/pages/resume-monster-case-study/" />
-
-    <!-- Social Sharing Tags -->
-    <meta property="og:title" content="The Resume Monster Case Study | Jorge Frías" />
-    <meta property="og:description" content="How I built The Resume Monster, an AI resume optimizer and ATS scanner that gets resumes past applicant tracking filters." />
-    <meta property="og:image" content="https://jorgefrias.eu/img/portfolio-trm-heading.png" />
-    <meta property="og:url" content="https://jorgefrias.eu/pages/resume-monster-case-study/" />
-    <meta property="og:type" content="article" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="The Resume Monster Case Study | Jorge Frías" />
-    <meta name="twitter:description" content="How I built The Resume Monster, an AI resume optimizer and ATS scanner that gets resumes past applicant tracking filters." />
-    <meta name="twitter:image" content="https://jorgefrias.eu/img/portfolio-trm-heading.png" />
-    <link rel="icon" href="/favicon.ico" />
-
-    <!-- Structured Data (TechArticle Schema) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      "headline": "The Resume Monster: Beating the ATS Black Hole",
-      "description": "How I went from mass-applying with a bot to tailoring every resume for the software that screens it.",
-      "author": {
-        "@type": "Person",
-        "name": "Jorge Frías",
-        "url": "https://jorgefrias.eu/"
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": "Jorge Frías"
-      },
-      "url": "https://jorgefrias.eu/pages/resume-monster-case-study/",
-      "about": [
-        {
-          "@type": "SoftwareApplication",
-          "name": "The Resume Monster",
-          "url": "https://theresume.monster"
-        }
-      ]
-    }
-    </script>
-    <meta name="theme-color" content="#000000" />
-    <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/base.css" />
-    <link rel="stylesheet" href="/assets/case-study.css" />
-    <script src="/assets/site.js" defer></script>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-MR850JGVQZ"
-    ></script>
-    <script src="/assets/analytics.js"></script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="bar">
-      <a class="wordmark" href="/"><img class="mark" src="/img/logo-mark-96.png" width="29" height="24" alt="" />Jorge Frías <span>Product, design and code</span></a>
-      <nav aria-label="Primary">
-        <a class="navlink" href="/#work">Work</a>
-        <a class="navlink opt" href="/#photography">Photography</a>
-        <a class="navlink" href="https://github.com/JorgeFrias" rel="noopener">GitHub</a>
-      </nav>
-    </header>
-
-    <main id="main">
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import LinkList from '../../../components/LinkList.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Work', href: '/#work' }, { label: 'The Resume Monster case study' }];
+const links = [
+  { href: 'https://theresume.monster/en', title: 'The Resume Monster Platform', text: 'Build your resume with AI, tailor it to a role in one click, and keep all your experience in one place.' },
+  { href: 'https://theresume.monster/en/ats', title: 'Free ATS Resume Checker & Scanner', text: 'Check online whether an ATS can read your resume, which keywords are missing, and how the layout holds up.' },
+  { href: 'https://theresume.monster/en/why-the-resume-monster', title: 'Why The Resume Monster', text: 'My letter on getting past hiring software, and why I built the product.' },
+  { href: 'https://theresume.monster/en/pricing', title: 'Pricing & Free Starter Plan', text: 'Plans from free AI optimizations up to executive coaching packages.' },
+  { href: 'https://theresume.monster/en/enterprise', title: 'Enterprise & Outplacement Services', text: 'Career transition support that employers can offer departing staff.' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'The Resume Monster: Beating the ATS Black Hole',
+  description: 'How I went from mass-applying with a bot to tailoring every resume for the software that screens it.',
+  author: { '@type': 'Person', name: 'Jorge Frías', url: 'https://jorgefrias.eu/' },
+  publisher: { '@type': 'Person', name: 'Jorge Frías' },
+  url: 'https://jorgefrias.eu/pages/resume-monster-case-study/',
+  about: [{ '@type': 'SoftwareApplication', name: 'The Resume Monster', url: 'https://theresume.monster' }],
+};
+---
+<BaseLayout title="The Resume Monster Case Study | Jorge Frías" description="How I built The Resume Monster, an AI resume optimizer and ATS scanner that gets resumes past applicant tracking filters." path="/pages/resume-monster-case-study/" og={{ type: 'article', image: '/img/portfolio-trm-heading.png' }} jsonLd={jsonLd} styles={['/assets/case-study.css']}>
     <section class="case-hero wrap">
-      <nav class="mono crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#work">Work</a></li><li aria-current="page">The Resume Monster case study</li></ol></nav>
+      <Breadcrumbs items={crumbs} />
       <h1>Beating the ATS Black Hole</h1>
       <p class="lede">How I went from mass-applying with a bot to tailoring every resume for the software that screens it.</p>
       <div class="case-cover" style="background-image: url('./img/header-monstera.jpg')" role="img" aria-label="The Resume Monster cover photo"></div>
@@ -295,36 +241,10 @@
       <div class="row">
         <div class="col-12">
           <h3>More on The Resume Monster</h3>
-            <ul class="links" role="list">
-              <li><a href="https://theresume.monster/en" target="_blank" rel="noopener"><span><strong>The Resume Monster Platform</strong>Build your resume with AI, tailor it to a role in one click, and keep all your experience in one place.</span><span class="go" aria-hidden="true">&nearr;</span></a></li>
-              <li><a href="https://theresume.monster/en/ats" target="_blank" rel="noopener"><span><strong>Free ATS Resume Checker &amp; Scanner</strong>Check online whether an ATS can read your resume, which keywords are missing, and how the layout holds up.</span><span class="go" aria-hidden="true">&nearr;</span></a></li>
-              <li><a href="https://theresume.monster/en/why-the-resume-monster" target="_blank" rel="noopener"><span><strong>Why The Resume Monster</strong>My letter on getting past hiring software, and why I built the product.</span><span class="go" aria-hidden="true">&nearr;</span></a></li>
-              <li><a href="https://theresume.monster/en/pricing" target="_blank" rel="noopener"><span><strong>Pricing &amp; Free Starter Plan</strong>Plans from free AI optimizations up to executive coaching packages.</span><span class="go" aria-hidden="true">&nearr;</span></a></li>
-              <li><a href="https://theresume.monster/en/enterprise" target="_blank" rel="noopener"><span><strong>Enterprise &amp; Outplacement Services</strong>Career transition support that employers can offer departing staff.</span><span class="go" aria-hidden="true">&nearr;</span></a></li>
-            </ul>
+            <LinkList newTab items={links} />
         </div>
       </div>
     </div>
 
     <p class="back wrap"><a class="pill pill-lg primary" href="/#work">&larr; Back to all work</a></p>
-    </main>
-
-    <div class="end">
-      <section class="close" aria-label="Closing">
-        <div class="wrap close-in">
-          <h2>Making life easier, <span>one annoyance at a time.</span></h2>
-        </div>
-      </section>
-      <footer class="wrap foot">
-      <span>&copy; Jorge Frías. All rights reserved.</span>
-      <nav aria-label="Footer">
-        <a href="https://github.com/JorgeFrias" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/jorge-frias-galan" rel="noopener">LinkedIn</a>
-        <a href="https://theresume.monster/en" rel="noopener">The Resume Monster</a>
-        <a href="https://pimpmyfuji.com" rel="noopener">PimpMyFuji</a>
-        <a href="https://www.pocketpassmanager.com" rel="noopener">Pocket Pass Manager</a>
-      </nav>
-      </footer>
-    </div>
-  </body>
-</html>
+</BaseLayout>
