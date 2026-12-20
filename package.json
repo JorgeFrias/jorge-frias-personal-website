@@ -1,0 +1,14 @@
+{
+  "name": "jorge-frias-personal-website",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:visual": "astro build && node scripts/visual-test.cjs"
+  },
+  "dependencies": { "astro": "^7.5.2" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
