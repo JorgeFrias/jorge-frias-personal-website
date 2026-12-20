@@ -1,56 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Reliby Case Study | Jorge Frías</title>
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    />
-    <meta
-      name="description"
-      content="How we designed Reliby, an iPhone app that used augmented reality to bring the in-store eyewear experience online."
-    />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://jorgefrias.eu/pages/reliby-case-study/" />
-
-    <!-- Social Sharing Tags -->
-    <meta property="og:title" content="Reliby Case Study | Jorge Frías" />
-    <meta property="og:description" content="How we designed Reliby, an iPhone app that used augmented reality to bring the in-store eyewear experience online." />
-    <meta property="og:image" content="https://jorgefrias.eu/img/portfolio-reliby-heading.png" />
-    <meta property="og:url" content="https://jorgefrias.eu/pages/reliby-case-study/" />
-    <meta property="og:type" content="article" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Reliby Case Study | Jorge Frías" />
-    <meta name="twitter:description" content="How we designed Reliby, an iPhone app that used augmented reality to bring the in-store eyewear experience online." />
-    <meta name="twitter:image" content="https://jorgefrias.eu/img/portfolio-reliby-heading.png" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="theme-color" content="#000000" />
-    <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/base.css" />
-    <link rel="stylesheet" href="/assets/case-study.css" />
-    <script src="/assets/site.js" defer></script>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-MR850JGVQZ"
-    ></script>
-    <script src="/assets/analytics.js"></script>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="bar">
-      <a class="wordmark" href="/"><img class="mark" src="/img/logo-mark-96.png" width="29" height="24" alt="" />Jorge Frías <span>Product, design and code</span></a>
-      <nav aria-label="Primary">
-        <a class="navlink" href="/#work">Work</a>
-        <a class="navlink opt" href="/#photography">Photography</a>
-        <a class="navlink" href="https://github.com/JorgeFrias" rel="noopener">GitHub</a>
-      </nav>
-    </header>
-
-    <main id="main">
-    <section class="case-hero wrap">
-      <nav class="mono crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/#work">Work</a></li><li aria-current="page">Reliby case study</li></ol></nav>
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import reliby_team from '../../../assets/reliby/reliby-team.jpeg';
+import raw_discovery from '../../../assets/reliby/raw-discovery.png';
+import tailored_discovery from '../../../assets/reliby/tailored-discovery.png';
+import direct_to_try_on from '../../../assets/reliby/direct-to-try-on.png';
+import product_page from '../../../assets/reliby/product-page.png';
+import photography_sample from '../../../assets/reliby/photography-sample.jpg';
+import quick_info from '../../../assets/reliby/quick-info.jpg';
+import ar_experience from '../../../assets/reliby/ar-experience.png';
+import pressure_banner from '../../../assets/reliby/pressure-banner.png';
+import sharing from '../../../assets/reliby/sharing.png';
+import try_on_button from '../../../assets/reliby/try-on-button.jpg';
+const description = 'How we designed Reliby, an iPhone app that used augmented reality to bring the in-store eyewear experience online.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Bringing the eyewear store online',
+  description,
+  url: 'https://jorgefrias.eu/pages/reliby-case-study/',
+  image: 'https://jorgefrias.eu/img/portfolio-reliby-heading.png',
+  author: { '@type': 'Person', name: 'Jorge Frías', url: 'https://jorgefrias.eu/' },
+};
+---
+<BaseLayout title="Reliby Case Study | Jorge Frías" description={description} path="/pages/reliby-case-study/" og={{ type: 'article', image: '/img/portfolio-reliby-heading.png' }} jsonLd={jsonLd} styles={['/assets/case-study.css']}>
+<section class="case-hero wrap">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/#work' }, { label: 'Reliby case study' }]} />
       <h1>Bringing the eyewear store online</h1>
       <p class="lede">How we set out to put everything you get from trying on glasses in a store into an app.</p>
       <div class="case-cover" style="background-image: url('./img/header-background.jpg')" role="img" aria-label="Reliby cover photo"></div>
@@ -168,7 +144,7 @@
               Designer is the one I enjoyed the most.
             </p>
             <p>
-              <img src="./img/reliby-team.jpeg" alt="Reliby founding team" />
+              <Image src={reliby_team} alt="Reliby founding team" widths={[1041, 1388]} sizes="(min-width:768px) 720px, 100vw" />
             </p>
             <p>
               We all worked as product designers. Each member of the team was their
@@ -592,11 +568,7 @@
           <div class="col-12 col-md-4">
             <div class="centered-screenshot">
               <h5 class="">Raw<br />Discovery.</h5>
-              <img
-                class="device-screenshot"
-                src="./img/raw-discovery.png"
-                alt="iPhone screenshot Reliby home screen showing a list of brands."
-              />
+              <Image src={raw_discovery} alt="iPhone screenshot Reliby home screen showing a list of brands." class="device-screenshot" widths={[368, 736]} sizes="340px" />
               <div>
                 <p>
                   The user can browse the entire catalog, not quite as efficient
@@ -614,11 +586,7 @@
           <div class="col-12 col-md-4">
             <div class="centered-screenshot">
               <h5 class="">Tailored<br />Discovery.</h5>
-              <img
-                class="device-screenshot"
-                src="./img/tailored-discovery.png"
-                alt="iPhone screenshot Reliby home screen: these glasses will look amazing on you."
-              />
+              <Image src={tailored_discovery} alt="iPhone screenshot Reliby home screen: these glasses will look amazing on you." class="device-screenshot" widths={[368, 736]} sizes="340px" />
               <div>
                 <p>
                   The user receives tailored recommendations for glasses that
@@ -635,11 +603,7 @@
           <div class="col-12 col-md-4">
             <div class="centered-screenshot">
               <h5 class="">Direct to<br /><nobr>try-on</nobr>.</h5>
-              <img
-                class="device-screenshot"
-                src="./img/direct-to-try-on.png"
-                alt="iPhone screenshot Reliby virtual try-on, showing a girl wearing AR glasses."
-              />
+              <Image src={direct_to_try_on} alt="iPhone screenshot Reliby virtual try-on, showing a girl wearing AR glasses." class="device-screenshot" widths={[368, 736]} sizes="340px" />
               <div>
                 <p>
                   Coming from our website or a brand’s website, the user can
@@ -683,11 +647,7 @@
         <div class="row">
           <div class="col-12 col-md-6 text-center">
             <div class="">
-              <img
-                src="./img/product-page.png"
-                alt="iPhone screenshot Reliby home screen showing a list of brands."
-                class="device-screenshot"
-              />
+              <Image src={product_page} alt="iPhone screenshot Reliby home screen showing a list of brands." class="device-screenshot" widths={[368, 736]} sizes="340px" />
             </div>
           </div>
           <div class="col-12 col-md-6 d-flex align-items-center">
@@ -751,10 +711,7 @@
         <div class="row">
           <div class="col-12 gx-negative">
             <div class="">
-              <img
-                src="./img/photography-sample.jpg"
-                alt="Photography sample, multiple high quality images of two different models of glasses."
-              />
+              <Image src={photography_sample} alt="Photography sample, multiple high quality images of two different models of glasses." widths={[1464, 1952]} sizes="(min-width:1376px) 1280px, 100vw" />
             </div>
           </div>
         </div>
@@ -780,10 +737,7 @@
         <div class="row">
           <div class="col-12 col-md-6 text-center">
             <div>
-              <img
-                src="./img/quick-info.jpg"
-                alt="Screenshot quick information panel, containing FaceID compatibility, polarization, filter, and uv protection."
-              />
+              <Image src={quick_info} alt="Screenshot quick information panel, containing FaceID compatibility, polarization, filter, and uv protection." widths={[464, 928]} sizes="(min-width:768px) 500px, 100vw" />
             </div>
           </div>
           <div class="col-12 col-md-6 d-flex align-items-center">
@@ -819,19 +773,13 @@
         </div>
         <div class="row">
           <div class="col-12">
-            <img
-              src="./img/ar-experience.png"
-              alt="Augmented reality screenshots, both virtual try on, and how you will see the world wearing the glasses."
-            />
+            <Image src={ar_experience} alt="Augmented reality screenshots, both virtual try on, and how you will see the world wearing the glasses." widths={[640, 1280]} sizes="(min-width:768px) 500px, 100vw" />
           </div>
         </div>
 
         <div class="row">
           <div class="col-12 col-md-6 text-center">
-            <img
-              src="./img/pressure-banner.png"
-              alt="Temple pressure banner: The glasses should fit you well."
-            />
+            <Image src={pressure_banner} alt="Temple pressure banner: The glasses should fit you well." widths={[842]} sizes="(min-width:768px) 500px, 100vw" />
           </div>
           <div class="col-12 col-md-6 d-flex align-items-center">
             <div class="clinical-information-text">
@@ -858,11 +806,7 @@
         <div class="row">
           <div class="col-12 col-md-6 text-center">
             <div class="">
-              <img
-                src="./img/sharing.png"
-                alt="iPhone screenshot sharing a virtual try-on."
-                class="device-screenshot"
-              />
+              <Image src={sharing} alt="iPhone screenshot sharing a virtual try-on." class="device-screenshot" widths={[368, 736]} sizes="340px" />
             </div>
           </div>
           <div
@@ -912,10 +856,7 @@
       <div class="row container-wide">
         <div class="col-12 gx-negative">
           <div class="">
-            <img
-              src="./img/try-on-button.jpg"
-              alt="Screenshot of the try-on button, with a QRCode and a button to install the App Clip."
-            />
+            <Image src={try_on_button} alt="Screenshot of the try-on button, with a QRCode and a button to install the App Clip." widths={[1525, 2440]} sizes="(min-width:1376px) 1280px, 100vw" />
           </div>
         </div>
       </div>
@@ -980,24 +921,4 @@
       </div>
     </div>
     <p class="back wrap"><a class="pill pill-lg primary" href="/#work">&larr; Back to all work</a></p>
-    </main>
-
-    <div class="end">
-      <section class="close" aria-label="Closing">
-        <div class="wrap close-in">
-          <h2>Making life easier, <span>one annoyance at a time.</span></h2>
-        </div>
-      </section>
-      <footer class="wrap foot">
-      <span>&copy; Jorge Frías. All rights reserved.</span>
-      <nav aria-label="Footer">
-        <a href="https://github.com/JorgeFrias" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/jorge-frias-galan" rel="noopener">LinkedIn</a>
-        <a href="https://theresume.monster/en" rel="noopener">The Resume Monster</a>
-        <a href="https://pimpmyfuji.com" rel="noopener">PimpMyFuji</a>
-        <a href="https://www.pocketpassmanager.com" rel="noopener">Pocket Pass Manager</a>
-      </nav>
-      </footer>
-    </div>
-  </body>
-</html>
+</BaseLayout>
