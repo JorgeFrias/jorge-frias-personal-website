@@ -6,10 +6,10 @@
   /* brand gradient, from the personal logo */
   --b1:#00d7ff;--b2:#0096ff;--b3:#0035d6;
   --sans:"Inter Tight",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --gutter:20px;--gap:96px;--r-img:14px;--curve:cubic-bezier(.2,.7,.2,1);--ease:200ms var(--curve);
+  --gutter:20px;--gap:120px;--r-img:14px;--curve:cubic-bezier(.2,.7,.2,1);--ease:200ms var(--curve);
   --fs-body:16px;--fs-small:14px;--fs-mono:11px;--fs-h2:28px;--fs-d:36px
 }
-@media(min-width:900px){:root{--gutter:48px;--gap:160px;--r-img:20px;--fs-body:18px;--fs-small:15px;--fs-mono:12px;--fs-h2:44px;--fs-d:64px}}
+@media(min-width:900px){:root{--gutter:48px;--gap:200px;--r-img:20px;--fs-body:18px;--fs-small:15px;--fs-mono:12px;--fs-h2:44px;--fs-d:64px}}
 *,::before,::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 var(--fs-body)/1.5 var(--sans);letter-spacing:-.005em;overflow-x:hidden}
