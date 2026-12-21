@@ -30,6 +30,9 @@
 .work-head img{width:40px;height:40px;border-radius:9px}
 .work-head img.logo{width:auto;height:22px;margin-block:6px;border-radius:0;display:block}
 .work-head img.logo.tall{height:40px;margin-block:0}
+/* a wordmark beside an app icon reads like a project name */
+.work-head img + h3{flex:1;min-width:0}
+.work-head img + h3 img.logo{width:100%;max-width:243px;height:auto;margin-block:0}
 .work h3{font-size:24px;font-weight:600;letter-spacing:-.03em}
 .work .sub{margin-top:20px;font-weight:500;font-size:18px;line-height:1.25;letter-spacing:-.02em}
 .work .desc{margin-top:8px;color:var(--text-dim);font-size:var(--fs-small)}

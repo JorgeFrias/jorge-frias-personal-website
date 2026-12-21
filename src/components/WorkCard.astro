@@ -17,7 +17,9 @@ const shotProps = shot.web
   <div class="work-text">
     <p class:list={['mono', 'status', p.status === 'Active' ? 'on' : 'off']}>{p.status}</p>
     <div class="work-head">
-      {icon && <Image src={icon} width={44} height={44} alt="" widths={[44, 88, 132]} sizes="40px" />}
+      {icon && (icon.format === 'svg'
+        ? <img src={icon.src} width={44} height={44} alt="" />
+        : <Image src={icon} width={44} height={44} alt="" widths={[44, 88, 132]} sizes="40px" />)}
       <h3>{wordmark
         ? (wordmark.format === 'svg'
           ? <img class:list={['logo', { tall: wordmark.width / wordmark.height < 5 }]} src={wordmark.src} width={wordmark.width} height={wordmark.height} alt={p.name} />
