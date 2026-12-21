@@ -1,0 +1,16 @@
+order: 1
+name: The Resume Monster
+wordmark: ../../assets/projects/trm-logo-light.svg
+status: Active
+tagline: Resumes that land the interview.
+description:
+  - >-
+    The Resume Monster uses AI to tailor your resume for LinkedIn and job
+    boards. It's built around how applicant tracking systems (ATS)
+    read resumes, so the software sees the achievements you really
+    have.
+tags: [Product design, AI resume optimizer, ATS scanner, Web app]
+shot: { src: ../../assets/projects/portfolio-trm-web.webp, alt: "", web: true }
+links:
+  - { label: Visit website, href: "https://theresume.monster/en", primary: true }
+  - { label: See case study, href: /pages/resume-monster-case-study/ }

@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+interface Props { guide?: boolean }
+const { guide = false } = Astro.props;
+const repo = 'https://github.com/JorgeFrias/Capture-One-Film-Simulations';
+---
+<p class="cta">
+  <a class="pill primary" href={`${repo}/releases/latest/download/Capture-One-Film-Simulations-Layered.costylepack`} rel="noopener"><Icon name="download" />Download styles</a>
+  {guide && <a class="pill ghost" href="#install"><Icon name="terminal" />Install guide</a>}
+  <a class="pill ghost" href={repo} rel="noopener"><Icon name="star" />Star on GitHub</a>
+</p>

@@ -1,0 +1,23 @@
+---
+interface Props { slim?: boolean }
+const { slim = false } = Astro.props;
+---
+<div class:list={['end', { slim }]}>
+  {!slim && (
+    <section class="close" aria-label="Closing">
+      <div class="wrap close-in">
+        <h2>Making life easier, <span>one annoyance at a time.</span></h2>
+      </div>
+    </section>
+  )}
+  <footer class="wrap foot">
+    <span class="foot-id"><a href="/"><img src="/img/logo-mark-96.png" width="39" height="32" alt="Home" /></a>&copy; Jorge Frías. All rights reserved. <a class="foot-legal" href="/privacy/" data-new-ui>Privacy and cookies</a></span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/JorgeFrias" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/jorge-frias-galan" rel="noopener">LinkedIn</a>
+      <a href="https://theresume.monster/en" rel="noopener">The Resume Monster</a>
+      <a href="https://pimpmyfuji.com" rel="noopener">PimpMyFuji</a>
+      <a href="https://www.pocketpassmanager.com" rel="noopener">Pocket Pass Manager</a>
+    </nav>
+  </footer>
+</div>

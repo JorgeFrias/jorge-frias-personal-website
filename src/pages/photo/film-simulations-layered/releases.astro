@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FilmDetails from '../../../components/FilmDetails.astro';
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Photography', href: '/#photography' }, { label: 'Film Simulations Layered', href: './' }, { label: 'Releases' }];
+const alt = "A Korean palace hall split down the middle: Capture One's default rendering on the left, the Fortia SP film style on the right, under the title Film Simulations Layered.";
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Releases: Film Simulations Layered for Capture One',
+  url: 'https://jorgefrias.eu/photo/film-simulations-layered/releases.html',
+  isPartOf: { '@type': 'CreativeWork', name: 'Film Simulations Layered for Capture One', url: 'https://jorgefrias.eu/photo/film-simulations-layered/' },
+};
+---
+<BaseLayout
+  title={'Releases · Film Simulations Layered for Capture One'}
+  description={'Every release of Film Simulations Layered for Capture One, with its date and what changed.'}
+  path="/photo/film-simulations-layered/releases.html"
+  og={{ type: 'website', image: '/photo/film-simulations-layered/assets/img/og-card.jpg', title: 'Releases · Film Simulations Layered, for Capture One', description: 'Free film looks for Capture One, each on its own layer at 70%.', imageWidth: 1200, imageHeight: 630, imageAlt: alt }}
+  styles={['/photo/film-simulations-layered/film-sims.css']}
+  scripts={['/photo/film-simulations-layered/film-sims.js']}
+  footer="slim"
+  jsonLd={jsonLd}
+>
+<section id="releases" class="sec wrap" aria-labelledby="rel-h">
+  <Breadcrumbs items={crumbs} />
+  <h1 id="rel-h">What changed. <span>Version by version.</span></h1>
+  <table class="releases">
+    <thead><tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col">Notes</th></tr></thead>
+    <tbody id="release-rows"><tr><td colspan="3"><a href="https://github.com/JorgeFrias/Capture-One-Film-Simulations/releases" rel="noopener">See all releases on GitHub</a></td></tr></tbody>
+  </table>
+</section>
+<FilmDetails trademarkWhere="on the main styles page" />
+</BaseLayout>

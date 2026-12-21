@@ -1,0 +1,10 @@
+---
+interface Props { items: { href: string; title: string; text: string }[]; newTab?: boolean }
+const { items, newTab = false } = Astro.props;
+---
+<ul class="links" role="list">
+  {items.map((i) => {
+    const ext = i.href.startsWith('http');
+    return <li><a href={i.href} target={newTab ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}><span><strong>{i.title}</strong>{i.text}</span><span class="go" aria-hidden="true">{ext ? '↗' : '→'}</span></a></li>;
+  })}
+</ul>

@@ -3,4 +3,31 @@
 
 <!-- Text -->
 # jorge-frias-personal-website
-A personal website for me.
+A personal website for me. Built with [Astro](https://astro.build) and compiled to static pages.
+
+## Commands
+Needs Node >= 22.23.4.
+
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Dev server at http://localhost:4321 |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Serve `dist/` locally |
+| `npm run test:visual` | Build, then compare `dist/` with the pre-migration site (pixels, visible text, URLs, bytes) |
+
+`test:visual` uses Playwright. If Chromium is missing, run `npx playwright install chromium` once. It checks out the baseline commit (`4662d08`, override with `BASELINE_REF`) into `.visual/baseline` and writes screenshots, diffs and `report.json` to `.visual/`.
+
+## Structure
+- `src/pages/` one file per route (`index.astro`, `404.astro`, `pages/…` case studies, `photo/…` film simulations).
+- `src/components/` reusable pieces (header, footer, breadcrumbs, work cards, icons).
+- `src/layouts/BaseLayout.astro` shared `<head>`, header and footer.
+- `src/content/projects/*.yaml` the project cards on the home page, validated by `src/content.config.ts`.
+- `src/assets/` images that Astro optimises; `public/` files copied as-is (keeps old URLs working).
+- `scripts/visual-test.cjs` the parity test.
+
+## Add a project
+Copy an existing file in `src/content/projects/`, edit it and put your images in `src/assets/`. The fields are `order`, `name`, `status` (`Active` or `Closed`), `tagline`, `description`, `tags`, `shot`, optional `icon` and `wordmark`, and `links`. Run `npm run build` to check the schema.
+
+## Deploy
+Netlify builds from `netlify.toml` (build command and publish directory are defined there). Pushing to `main` deploys.
