@@ -9,9 +9,6 @@
     s.addEventListener('scroll', upd, { passive: true });
     addEventListener('resize', upd);
     addEventListener('load', upd);
-    // Wide screens: the photo strip opens on its second photo, so the first bleeds off the leading edge.
-    var k = s.children;
-    if (s.classList.contains('photos') && k[1] && parseFloat(getComputedStyle(s).paddingLeft) >= 200) s.scrollTo({ left: k[1].offsetLeft - k[0].offsetLeft, behavior: 'instant' });
     upd();
   });
 

@@ -61,6 +61,8 @@
 .car-nav button:disabled{opacity:.3;cursor:default}
 .car-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--inset);scrollbar-width:none;padding-inline:var(--inset)}
 .car-strip::-webkit-scrollbar{display:none}
+/* on wide screens photos start at the screen gutter, not the text column, so the strip fills from the leading edge */
+@media(min-width:1680px){.car-strip.photos{padding-left:var(--gutter);scroll-padding-left:var(--gutter)}}
 .car-strip figure{flex:none;scroll-snap-align:start;height:min(62vh,320px);border-radius:var(--r-img);overflow:hidden;background:var(--surface)}
 .car-strip figure img{height:100%;width:auto;display:block}
 @media(min-width:900px){.car-strip{gap:16px}.car-strip figure{height:min(70vh,520px)}}
