@@ -11,6 +11,7 @@ const projects = defineCollection({
     tagline: z.string(),
     description: z.array(z.string()).min(1),
     tags: z.array(z.string()).min(1),
+    brand: z.string(),
     shot: z.object({ src: image(), alt: z.string(), web: z.boolean().default(false) }),
     icon: image().optional(),
     wordmark: image().optional(),
