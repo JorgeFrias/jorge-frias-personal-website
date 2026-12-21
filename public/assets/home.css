@@ -4,7 +4,7 @@
 .hero{margin-top:32px}
 @media(min-width:900px){.hero{margin-top:64px}}
 .hero-media{margin-top:32px;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-img);background:var(--surface)}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 @media(min-width:900px){.hero-media{margin-top:48px;aspect-ratio:21/9}}
 
 /* about */
