@@ -47,7 +47,8 @@
 .work:hover .primary{background:#c8c8c8;border-color:#c8c8c8}
 .work .tags{margin-top:16px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
 .work .cta{margin-top:auto;padding-top:20px;gap:8px}
-.work .pill{min-height:40px;padding:0 16px}
+.work .pill,.promo .pill{min-height:40px;padding:0 16px}
+.promo .pill::after{content:"\2192";margin-left:.4em}
 @media(min-width:900px){.work{width:420px}.work-shot{height:320px}}
 
 /* photography: a swipeable strip, like the film stocks catalogue; photos keep their own shape */
