@@ -15,6 +15,7 @@ interface Props {
 }
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 const { title, description, path, robots = 'index, follow', og, jsonLd, styles = [], scripts = [], siteJs = true, analytics = true, home = false, footer = 'full' } = Astro.props;
 const url = new URL(path, Astro.site).href;
 const abs = (p: string) => new URL(p, Astro.site).href;
@@ -53,10 +54,7 @@ const ogDesc = og?.description ?? description;
     <slot name="head" />
     {siteJs && <script is:inline src="/assets/site.js" defer></script>}
     {scripts.map((s) => <script is:inline src={s} defer></script>)}
-    {analytics && <>
-      <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MR850JGVQZ"></script>
-      <script is:inline src="/assets/analytics.js"></script>
-    </>}
+    {analytics && <script is:inline src="/assets/analytics.js"></script>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -65,6 +63,7 @@ const ogDesc = og?.description ?? description;
       <slot />
     </main>
     <Footer slim={footer === 'slim'} />
+    {analytics && <ConsentBanner />}
     <slot name="body-end" />
   </body>
 </html>
