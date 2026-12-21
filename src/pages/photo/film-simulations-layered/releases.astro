@@ -3,7 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import FilmDetails from '../../../components/FilmDetails.astro';
 const crumbs = [{ label: 'Home', href: '/' }, { label: 'Photography', href: '/#photography' }, { label: 'Film Simulations Layered', href: './' }, { label: 'Releases' }];
-const alt = "A Korean palace hall split down the middle: Capture One's default rendering on the left, the Fortia SP film style on the right, under the title Film Simulations Layered.";
+const alt = "Film looks for Capture One. 73 stocks, each on its own layer. Next to the title, a photo of a night baseball game.";
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -16,7 +16,7 @@ const jsonLd = {
   title={'Releases · Film Simulations Layered for Capture One'}
   description={'Every release of Film Simulations Layered for Capture One, with its date and what changed.'}
   path="/photo/film-simulations-layered/releases.html"
-  og={{ type: 'website', image: '/photo/film-simulations-layered/assets/img/og-card.jpg', title: 'Releases · Film Simulations Layered, for Capture One', description: 'Free film looks for Capture One, each on its own layer at 70%.', imageWidth: 1200, imageHeight: 630, imageAlt: alt }}
+  og={{ type: 'website', image: '/img/og/film-simulations.jpg', title: 'Releases · Film Simulations Layered, for Capture One', description: 'Free film looks for Capture One, each on its own layer at 70%.', imageWidth: 1200, imageHeight: 630, imageAlt: alt }}
   styles={['/photo/film-simulations-layered/film-sims.css']}
   scripts={['/photo/film-simulations-layered/film-sims.js']}
   footer="slim"
