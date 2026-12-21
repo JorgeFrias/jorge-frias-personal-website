@@ -106,7 +106,7 @@ const jsonLd = {
   <section id="photography" class="sec wrap">
     <p class="mono eyebrow">04 · Photography</p>
     <h2>I like photography. <span>My philosophy: shoot a lot and something great will come up (eventually).</span></h2>
-    <Carousel label="Photos" prevLabel="Previous photos" nextLabel="Next photos">
+    <Carousel class="photos" label="Photos" prevLabel="Previous photos" nextLabel="Next photos">
       {photos.map(({ src, alt }) => {
         const landscape = src.width > src.height;
         return (
