@@ -81,6 +81,7 @@ a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{conten
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
 /* the logo turns white on the brand gradient */
 .foot-id{display:inline-flex;align-items:center;gap:12px}
+.foot-id a{display:flex}
 .foot-id img{height:32px;width:auto;filter:brightness(0) invert(1)}
 .foot nav a{text-decoration:none;color:var(--text-dim)}
 .foot nav a:hover{color:var(--text)}
