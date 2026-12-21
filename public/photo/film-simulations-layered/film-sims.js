@@ -70,6 +70,8 @@
         nav.appendChild(b[0]);
       });
       bar.appendChild(pills); bar.appendChild(nav);
+      // Kodak opens first: the most recognisable stocks, and its palette suits the page.
+      var first = Math.max(0, data.findIndex(function (b) { return b.brand === 'Kodak'; }));
       frag.appendChild(bar);
       data.forEach(function (b, bi) {
         var n = 0, strip = el('div', null, 'strip'), id = 'roll-' + bi;
@@ -77,7 +79,7 @@
         strip.setAttribute('role', 'list');
         strip.setAttribute('tabindex', '0');
         strip.setAttribute('aria-label', b.brand + ' stocks');
-        strip.hidden = bi > 0;
+        strip.hidden = bi !== first;
         strip.addEventListener('scroll', function () { upd(); }, { passive: true });
         b.stocks.forEach(function (s, i) {
           n += s.styles;
@@ -106,7 +108,7 @@
         });
         tot.stocks += b.stocks.length; tot.styles += n;
         var lb = el('label'), r = el('input');
-        r.type = 'radio'; r.name = 'brand'; r.checked = bi === 0;
+        r.type = 'radio'; r.name = 'brand'; r.checked = bi === first;
         r.setAttribute('aria-controls', id);
         r.addEventListener('change', function () {
           $$('.strip', cat).forEach(function (s) { s.hidden = s.id !== id; });
