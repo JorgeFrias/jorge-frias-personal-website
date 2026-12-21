@@ -64,6 +64,19 @@ main li+li{margin-top:10px}
 .large-list h4+p{margin-top:8px}
 @media(min-width:768px){.large-list{column-gap:16px}.large-list>li{flex-basis:calc(50% - 8px);max-width:calc(50% - 8px)}}
 
+/* one card per row, next to a screenshot */
+.large-list.stacked{display:grid;margin-top:0}
+.large-list.stacked>li{max-width:none}
+.large-list.stacked h3{font-size:22px;line-height:1.2;color:var(--text);margin:0 0 8px}
+.large-list.stacked+p{margin-top:24px}
+
+/* computer and phone diagram */
+.handoff{display:block;width:100%;max-width:520px;margin:32px auto;font:400 11px var(--sans);text-anchor:middle;fill:var(--text-dim)}
+.handoff .name{font-weight:500;font-size:13px;fill:var(--text)}
+.handoff .box{fill:var(--surface);stroke:var(--line)}
+.handoff .key,.handoff .net{fill:none;stroke:#ffd527;stroke-width:2}
+.handoff .net{stroke:var(--text-dim);stroke-dasharray:5 5}
+
 /* full-bleed photo with a statement */
 .image-with-text{min-height:420px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-img);background-size:cover;background-position:center;position:relative;overflow:hidden}
 .image-with-text::before{content:"";position:absolute;inset:0;background:rgb(0 0 0/.45)}
@@ -72,6 +85,9 @@ main li+li{margin-top:10px}
 /* app screens */
 .device-screenshot{max-width:min(60vw,340px);margin-inline:auto}
 .device-corner{border-radius:28px}
+.container-fluid img.framed{border:1px solid var(--line)}
+.container-fluid img.device-corner.framed{border-radius:28px}
+@media(max-width:767px){.with-shot{row-gap:32px}}
 .app-screens h4{font-size:var(--fs-h2);text-align:center;color:var(--text)}
 .app-screens h5{font-size:clamp(24px,3vw,36px);line-height:1.1;color:var(--text)}
 .centered-screenshot{display:flex;flex-direction:column;align-items:center;gap:24px;margin-bottom:48px}

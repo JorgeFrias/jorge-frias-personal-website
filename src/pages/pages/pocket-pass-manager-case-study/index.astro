@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import LinkList from '../../../components/LinkList.astro';
+import vault from '../../../assets/pocket-pass-manager/vault.png';
+import login_sheet from '../../../assets/pocket-pass-manager/login-sheet.png';
+import card from '../../../assets/pocket-pass-manager/card.png';
+import share from '../../../assets/pocket-pass-manager/share.png';
+import wifi_qr from '../../../assets/pocket-pass-manager/wifi-qr.png';
+import computer_access from '../../../assets/pocket-pass-manager/computer-access.png';
+import browser_qr from '../../../assets/pocket-pass-manager/browser-qr.png';
+import browser_login from '../../../assets/pocket-pass-manager/browser-login.png';
+const description = 'How Pocket Pass Manager keeps your passwords on your iPhone, and what I had to work out without a cloud.';
+const url = 'https://jorgefrias.eu/pages/pocket-pass-manager-case-study/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'I built a password manager with no server',
+  description,
+  url,
+  image: 'https://jorgefrias.eu/img/og/pocket-pass-manager.jpg',
+  author: { '@type': 'Person', name: 'Jorge Frías', url: 'https://jorgefrias.eu/' },
+};
+const links = [
+  { href: 'https://www.pocketpassmanager.com', title: 'Pocket Pass Manager', text: 'The app’s website.' },
+  { href: 'https://www.pocketpassmanager.com/security.html', title: 'The full security model', text: 'What is encrypted, with what, and what isn’t protected.' },
+  { href: 'https://apps.apple.com/app/pocket-pass-manager/id1563839314', title: 'Download the app', text: 'For iPhone, on the App Store.' },
+];
+---
+<BaseLayout title="Pocket Pass Manager Case Study | Jorge Frías" description={description} path="/pages/pocket-pass-manager-case-study/" og={{ type: 'article', image: '/img/og/pocket-pass-manager.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'Pocket Pass Manager case study: a password manager with no server.' }} jsonLd={jsonLd} styles={['/assets/case-study.css']}>
+    <section class="case-hero wrap">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/#work' }, { label: 'Pocket Pass Manager case study' }]} />
+      <h1>I built a password manager with no server</h1>
+      <p class="lede">{description}</p>
+      <div class="case-cover" style="background-image: url('./img/header-background.jpg')" role="img" aria-label="A login from Pocket Pass Manager open in a laptop’s browser, next to the iPhone that sent it"></div>
+    </section>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        
+<p>In December 2021 I posted my side project on Reddit, with a rude title about LastPass. I had built a password manager instead of paying for their new subscription, and I had one rule for it: no cloud. Without servers to pay for, I could sell the app once and never charge a subscription.</p>
+<p>The post got 101 comments, and most of them were about security. People asked how it compared to Bitwarden, what would happen if they lost their phone, and whether I would still be around in a year. They also picked apart the way the app sent passwords to a computer, and they were right.</p>
+<p>I’m still working on it five years later, and there’s still no subscription. This is how version 3 works, including the parts I haven’t solved.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><Image src={vault} alt="List of logins in Pocket Pass Manager. Some rows carry a Google or Apple badge." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
+<h2>What you gain by having no server</h2>
+<p>Your passwords live in one encrypted file on your iPhone. There’s no account, and the app makes no internet connections of its own. You can check that yourself: turn on App Privacy Report in the iPhone’s Privacy & Security settings, use the app for a few days, and look at which domains it has contacted.</p>
+<p>About a year after my post, LastPass reported that someone had copied a backup of its customers' vaults. The passwords inside were encrypted, but whoever has a copy can keep guessing master passwords for as long as they like. That’s the risk of keeping everyone’s vaults in one place. I don’t have such a place. To get your vault, someone has to come after your phone or your backup.</p>
+<p>What I hadn’t avoided was the work a server does. It gets your passwords back when you lose your phone, it delivers what you share, and it puts your logins on your laptop. I had to find another way to do each of those.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Locking the file</h2>
+<p>The vault is a SQLCipher database, encrypted with AES-256. I could have encrypted each password separately, but then every new field is one more thing I could forget. This way the whole file is unreadable, down to the names of the tables.</p>
+<p>The key comes from your master password, and I made that slow on purpose: 256,000 rounds of PBKDF2 for each guess. It helps, but it won’t save a bad password.</p>
+<p>If you had to type a long password every time, you’d pick a short one. So the app keeps it in the iOS Keychain and lets Face ID stand in for it. That’s a compromise. Face ID is a check my app makes before it opens the vault. iOS protects the stored password with the phone’s own lock, but doesn’t tie it to your face, so on a hacked iPhone that check is weaker.</p>
+<p>The app locks whenever you leave it. It closes the vault and clears the lists from memory, but if you had a login open, that one stays. I did this on purpose. Most of the time you’re copying a username, switching apps, pasting it and coming back for the password. If I made that annoying, people would paste their passwords into Notes.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Losing your phone</h2>
+<p>With no server, a lost phone and no backup means your passwords are gone. I can’t reset anything, because I never had it.</p>
+<p>So backups matter a lot here. Each one is encrypted with your master password and a random 256-bit recovery code, combined. You can leave the file in iCloud Drive, and someone who steals it and guesses your password still can’t open it without the code. The catch is that you have to keep the code somewhere safe, away from the backup. That’s a job a cloud service would have done for you.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={share} alt="Share securely screen: pick what to share, choose who, send the file." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
+<h2>Sharing a password</h2>
+<p>Normally a server tells your app which encryption key belongs to your friend. Without one, you have to check it yourselves. You scan your friend’s contact card, then compare a 12-digit code in person or on a call, like the safety numbers in Signal.</p>
+<p>After that, anything you share is encrypted for that person and signed by you. You can send it by AirDrop, Messages or email, since only they can open it. If a file arrives with a familiar name but the wrong keys, the app treats it as a possible impostor.</p>
+<p>You can’t take a shared password back, and it won’t update if you change yours.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Getting a password onto a computer</h2>
+<p>This was the most common request, and it’s the part Reddit picked apart. I’ve now built it three times.</p>
+<p>The first version used a self-signed certificate, which is what people objected to. The second put the encryption key in a QR code on the computer screen, and used the same starting value for every message, which you shouldn’t do. In the third, the QR code holds only a public key, so a photo of it is useless.</p>
+<p>It works like this. You pick one login on your phone and open the address it shows in your computer’s browser. The browser shows a QR code and you scan it with the phone. The login appears on the computer, encrypted on the way with a key made for that one message, and then the phone stops the server. The computer never sees the rest of your vault.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-6">
+          <Image src={browser_qr} alt="The page in the computer’s browser, showing a QR code to scan with the phone." class="framed" widths={[348, 696, 1040]} sizes="(min-width:768px) 348px, 100vw" />
+          <p class="annotation mt-3">1. The browser shows its key as a QR code.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <Image src={browser_login} alt="The same page after the scan, showing one login with a Copy Password button." class="framed" widths={[348, 696, 1040]} sizes="(min-width:768px) 348px, 100vw" />
+          <p class="annotation mt-3">2. After the scan, only that login arrives.</p>
+        </div>
+      </div>
+      <div class="row"><div class="col-12">
+<p>Scanning the code is the security step. The browser’s key goes from the screen to your camera and never over the network. You don’t need to know that to do it right.</p>
+        <svg class="handoff" viewBox="0 0 360 230" role="img" aria-labelledby="handoff-t">
+          <title id="handoff-t">The computer’s public key goes from its screen to the phone’s camera. The phone sends one encrypted login back over Wi-Fi.</title>
+          <defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="context-stroke" /></marker></defs>
+          <rect class="box" x="1" y="45" width="104" height="140" rx="12" /><rect class="box" x="279" y="45" width="80" height="140" rx="16" />
+          <text class="name" x="53" y="112">Computer</text><text x="53" y="130">browser</text>
+          <text class="name" x="319" y="112">iPhone</text><text x="319" y="130">vault</text>
+          <path class="key" d="M113 80H271" marker-end="url(#tip)" /><text class="name" x="192" y="58">Public key</text><text x="192" y="100">screen to camera</text>
+          <path class="net" d="M271 150H113" marker-end="url(#tip)" /><text class="name" x="192" y="138">One login, encrypted</text><text x="192" y="170">over Wi-Fi</text>
+        </svg>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><Image src={computer_access} alt="Computer access sheet showing the address to open in the browser." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
+<p>It still has a hole. Your phone serves the page over plain HTTP, because it can’t easily get a certificate that browsers trust. Someone who only listens to your Wi-Fi gets nothing useful. Someone who controls it could swap the page for their own, and you wouldn’t notice. If you don’t trust a network, use your iPhone’s Personal Hotspot instead. I want to fix this with a short code you compare on both screens.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12"><h2>Things most password managers leave out</h2>
+<p>A username and a password aren’t the only things you have to remember. Pocket Pass Manager has a place for a few that usually don’t get one.</p></div></div>
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={wifi_qr} alt="QR code that lets a guest join a Wi-Fi network." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
+<ul class="large-list stacked">
+<li class="col-12 col-md-6"><div><p>1.</p><h3>Which button did I use?</h3><p>You come back to a site a year later and it offers Apple, Google and Microsoft. The app remembers which one you used, and with which account. If you used Hide My Email, it keeps that address too. 1Password has a version of this as well.</p></div></li>
+<li class="col-12 col-md-6"><div><p>2.</p><h3>Smart home codes.</h3><p>Every HomeKit or Matter device comes with a setup code, and you need it again when you reset the device or move house. Scan it once and the app keeps it, and can show the pairing QR code again. 1Password users have been <a href="https://www.1password.community/1password-at-home-31/storing-smart-home-codes-23249" target="_blank" rel="noopener">asking for this</a>.</p></div></li>
+<li class="col-12 col-md-6"><div><p>3.</p><h3>Wi-Fi, including the router.</h3><p>Guests join by scanning a QR code. The router’s address and admin login are kept with the network, and tapping the address opens its settings page.</p></div></li>
+</ul>
+<p>I’m working on SSH keys now. All of this lives in the same encrypted file as your passwords.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><Image src={login_sheet} alt="A login open in a sheet at the bottom of the screen, with Copy Username and Copy Password within thumb reach." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
+<h2>Designing the ten seconds you spend in the app</h2>
+<p>The interaction design took a lot of care, and I think it shows. Most password managers don’t seem to give it much thought.</p>
+<p>You open a password manager in the middle of doing something else, so the app should get you back to it quickly. Every item opens in the same kind of sheet, with the things you’re most likely to copy at the bottom, where your thumb is. Tap a field and it’s copied. Drag the sheet up if you need the rest.</p>
+<p>In an early build of version 3, switching to another app closed that sheet. You copied the username, pasted it, came back for the password, and had to find the login again. Now the sheet is still there after Face ID, at the same size.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={card} alt="A payment card shown as a card, with its number revealed and copy buttons under it." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
+<p>Cards work the way a card does. The small card grows with your finger as you drag the sheet up. Tap it to see the number, and tap again to turn it over for the security code.</p>
+<p>Passwords are shown with the digits in orange and the symbols in blue, so you can read one out without mixing up a zero and an O.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>The worst moment had nothing to do with encryption</h2>
+<p>It came while I was building version 3. I moved the app to another Apple developer account, and that changed which Keychain items it was allowed to read. The vaults were fine, but the new builds couldn’t read the passwords that opened them.</p>
+<p>If I had released it like that, people would have updated and been asked to create a new master password, with their old vault still sitting there. Anyone who only used Face ID, didn’t remember their password and had no backup would have lost everything.</p>
+<p>With a server, I might have fixed it with a script. Here the only copy of each key was on someone else’s phone. Now, if the app finds a vault and no key, it asks for your master password, checks that it opens the vault, and only then saves it. It never creates a new vault over an old one.</p>
+<p>I treat Keychain settings like a database schema now. Changing them means migrating people’s data.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Is it a good design?</h2>
+<p>I think so, for the right person. The biggest target in this kind of product doesn’t exist here. Sharing or using a computer sends one item, only when you ask. The cryptography is standard: SQLCipher for the vault and Apple’s own libraries in the app, plus two JavaScript crypto libraries on the browser page.</p>
+<p>It isn’t for everyone. If you want sync, Android or a family vault, use Bitwarden or something like it. Pocket Pass Manager is iPhone only, closed source, made by one person, and has had no outside audit.</p>
+<p>It also can’t protect you from someone who has your unlocked phone and its passcode, or from an iPhone that has been hacked.</p>
+<p>Next I want to fix the computer page, and make the sharing code longer, because 12 digits is shorter than I’d like.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h3>More on Pocket Pass Manager</h3>
+        <LinkList newTab items={links} />
+      </div></div>
+    </div>
+
+    <p class="back wrap"><a class="pill pill-lg primary" href="/#work">&larr; Back to all work</a></p>
+</BaseLayout>
