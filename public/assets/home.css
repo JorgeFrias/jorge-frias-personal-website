@@ -20,25 +20,22 @@
 /* work: vertical cards in a swipeable strip; each app's colour shows only on its buttons (lighter purple for text, for contrast) */
 .works{list-style:none;margin:0;align-items:stretch}
 .work{flex:none;width:min(84vw,400px);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line)}
-.work-shot{display:flex;align-items:flex-end;justify-content:center;height:280px;padding-top:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#222,var(--surface-2) 70%)}
-.work-shot img{width:auto;height:100%;display:block}
-/* websites sit in a browser window padded on the leading edge, running off the trailing edge and the bottom */
-.work-shot.web{align-items:flex-start;justify-content:flex-start;padding:28px 0 0 28px}
-.work-shot.web img{flex:none;width:560px;height:auto;max-width:none}
+/* brand header: the product's logo on a glow of its own colour, in the site's footer style */
+.work-brand{display:flex;align-items:center;justify-content:center;height:220px;padding:32px;background:radial-gradient(70% 90% at 50% 130%,color-mix(in srgb,var(--brand) 85%,transparent),transparent 75%),var(--surface-2);border-bottom:1px solid var(--line)}
 .work-text{flex:1;display:flex;flex-direction:column;padding:24px}
 /* status reads like the section eyebrows */
 .status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim)}
 .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text-faint)}
 .status.on::before{background:var(--b2)}
 .work-head{display:flex;align-items:center;gap:12px}
-.work-head img{width:40px;height:40px;border-radius:9px}
-.work-head img.logo{width:auto;height:22px;margin-block:6px;border-radius:0;display:block}
-.work-head img.logo.tall{height:40px;margin-block:0}
+.work-head img{width:64px;height:64px;border-radius:14px}
+.work-head img.logo{width:auto;height:auto;max-width:280px;max-height:34px;border-radius:0;display:block}
+.work-head img.logo.tall{max-height:72px}
 /* a wordmark beside an app icon reads like a project name */
-.work-head img + h3{flex:1;min-width:0}
-.work-head img + h3 img.logo{width:100%;max-width:243px;height:auto;margin-block:0}
-.work h3{font-size:24px;font-weight:600;letter-spacing:-.03em}
-.work .sub{margin-top:20px;font-weight:500;font-size:18px;line-height:1.25;letter-spacing:-.02em}
+.work-head img + h3{min-width:0}
+.work-head img + h3 img.logo{width:auto;height:auto;max-height:30px;max-width:220px}
+.work h3{font-size:32px;font-weight:600;letter-spacing:-.03em}
+.work .sub{font-weight:500;font-size:18px;line-height:1.25;letter-spacing:-.02em}
 .work .desc{margin-top:8px;color:var(--text-dim);font-size:var(--fs-small)}
 .work .desc a{color:var(--text);text-decoration:underline;text-underline-offset:.15em}
 /* the whole card opens the primary action, like the presets banner; other links sit above it */
@@ -53,7 +50,7 @@
 .work .cta{margin-top:auto;padding-top:20px;gap:8px}
 .work .pill,.promo .pill{min-height:40px;padding:0 16px}
 .promo .pill::after{content:"\2192";margin-left:.4em}
-@media(min-width:900px){.work{width:420px}.work-shot{height:320px}}
+@media(min-width:900px){.work{width:420px}.work-brand{height:240px}}
 
 /* photography: a swipeable strip, like the film stocks catalogue; photos keep their own shape */
 .carousel{margin-top:32px;--inset:max(var(--gutter),calc((100vw - 1376px)/2 + var(--gutter)));margin-inline:calc(50% - 50vw)}

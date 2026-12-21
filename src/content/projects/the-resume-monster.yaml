@@ -1,6 +1,7 @@
 order: 1
 name: The Resume Monster
 wordmark: ../../assets/projects/trm-logo-light.svg
+brand: "#7ac959"
 status: Active
 tagline: Resumes that land the interview.
 description:
