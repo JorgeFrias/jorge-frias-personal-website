@@ -111,5 +111,12 @@ a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{conten
   .hero .readout{animation-delay:.12s}.hero .lede{animation-delay:.2s}.hero .cta{animation-delay:.28s}.hero-media{animation-delay:.36s}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}}
   @keyframes fade{from{opacity:0}}
+  /* buttons: a quick press, and the arrow or icon leans the way the link goes */
+  .pill,.car-nav button{transition:background var(--ease),color var(--ease),border-color var(--ease),transform 120ms var(--curve)}
+  .pill:active,.car-nav button:active:not(:disabled){transform:scale(.96)}
+  .pill::after,.pill .ico{display:inline-block;transition:transform 250ms var(--curve)}
+  a.pill[href^="http"]:is(:hover,:focus-visible)::after,.work:has(.primary):hover a.primary[href^="http"]::after{transform:translate(2px,-2px)}
+  a.pill:is([href^="/"],[href^="#"]):is(:hover,:focus-visible)::after,.work:has(.primary):hover a.primary:is([href^="/"],[href^="#"])::after{transform:translateX(3px)}
+  a.pill[href$=".costylepack"]:is(:hover,:focus-visible) .ico{transform:translateY(2px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
