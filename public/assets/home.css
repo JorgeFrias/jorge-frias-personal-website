@@ -26,10 +26,10 @@
 .work-shot.web{align-items:flex-start;justify-content:flex-start;padding:28px 0 0 28px}
 .work-shot.web img{flex:none;width:560px;height:auto;max-width:none}
 .work-text{flex:1;display:flex;flex-direction:column;padding:24px}
-.status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:16px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim)}
+/* status reads like the section eyebrows; an active project's dot takes its own colour */
+.status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim)}
 .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text-faint)}
-.status.on{color:var(--text);border-color:rgb(0 150 255/.45)}
-.status.on::before{background:linear-gradient(135deg,var(--b1),var(--b3));box-shadow:0 0 0 3px rgb(0 150 255/.22)}
+.status.on::before{background:var(--c)}
 .work-head{display:flex;align-items:center;gap:12px}
 .work-head img{width:40px;height:40px;border-radius:9px}
 .work-head img.logo{width:auto;height:22px;margin-block:6px;border-radius:0;display:block}
