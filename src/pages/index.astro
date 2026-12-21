@@ -1,17 +1,30 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Carousel from '../components/Carousel.astro';
 import WorkCard from '../components/WorkCard.astro';
 import Icon from '../components/Icon.astro';
 import banner from '../assets/home/film-sims-banner.jpg';
+import hero from '../assets/home/jorge-frias-portrait.jpg';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/home/photography/*.jpeg', { eager: true });
 const photo = (n: string) => imgs[`../assets/home/photography/jorge-frias-${n}.jpeg`].default;
 const photos = [
+  ['eclipse', 'Two people in silhouette watching a total solar eclipse at dusk, street lamps behind them.'],
+  ['library-evening', 'Evening sun on a neoclassical library facade with a flag on top, a couple waiting at a bus stop in front.'],
+  ['daffodils', 'Two women in headscarves arranging daffodils on a sunlit pavement.'],
+  ['aquarium', 'A visitor in silhouette watching a shark swim through a large blue aquarium tank.'],
+  ['alhambra', 'Carved stucco arches of a Moorish palace, with visitors in silhouette.'],
+  ['library-snow', 'Snow falling on the stone stairs and seated statues of a library entrance.'],
+  ['sculpture', 'A suspended concrete sculpture under a lit overpass at night, in black and white.'],
+  ['mountain-village', 'A white village on a green hillside below a cloud-capped mountain peak.'],
+  ['london', 'A corner pub between two buildings wrapped in scaffolding, under a hazy sky.'],
+  ['balcony', 'A person on the balcony of a white corner building, framed by dark trees.'],
+  ['carnation-cross', 'A cross made of red carnations in front of an ochre palace, a woman looking on.'],
+  ['meadow', 'Tall grass in low evening light beside a plane tree trunk.'],
   ['4050', 'Gulls over a harbour and a city waterfront under a blue sky.'],
   ['0379', 'Sunset over a riverside promenade with a single tree.'],
   ['0643', 'A sand dune under a pale sky.'],
@@ -21,7 +34,6 @@ const photos = [
   ['1360', 'Golden autumn leaves framing the Eiffel Tower.'],
   ['3199', 'A diner interior with red lamps and a tiled pillar.'],
 ].map(([n, alt]) => ({ src: photo(n), alt }));
-const hero = photo('3138');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -60,9 +72,8 @@ const jsonLd = {
   <section id="top" class="hero wrap">
     <h1>Jorge Frías. <span>Product manager, digital product designer, and developer.</span></h1>
     <p class="mono readout">From Madrid, Spain · Head of Integrations at Ascertia</p>
-    <!-- Placeholder photo until the candid portrait is ready. -->
     <figure class="hero-media">
-      <Image src={hero} width={1280} height={960} alt="Mist over a mountain valley, seen through a car windscreen." loading="eager" fetchpriority="high" widths={[640, 960, 1280]} sizes="(min-width:1376px) 1280px, 100vw" />
+      <Picture src={hero} formats={['avif', 'webp']} alt="Jorge Frías taking a black and white mirror selfie with a small camera in a steel lift." loading="eager" fetchpriority="high" widths={[640, 960, 1280, 1920]} sizes="(min-width:1376px) 1280px, 100vw" />
     </figure>
   </section>
 
@@ -118,7 +129,7 @@ const jsonLd = {
         const landscape = src.width > src.height;
         return (
           <figure role="listitem">
-            <Image src={src} width={src.width} height={src.height} alt={alt}
+            <Picture src={src} formats={['avif', 'webp']} alt={alt}
               widths={landscape ? [480, 960, 1280] : [480, 960]}
               sizes={landscape ? '(min-width:900px) 694px, 427px' : '(min-width:900px) 390px, 240px'} />
           </figure>
