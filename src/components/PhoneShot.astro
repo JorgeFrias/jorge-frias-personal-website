@@ -1,0 +1,14 @@
+---
+// Shows src/assets/pocket-pass-manager/<name>.png (or .mp4). Until that file exists, a labelled placeholder.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; alt: string }
+const { name, alt } = Astro.props;
+const images = import.meta.glob<ImageMetadata>('../assets/pocket-pass-manager/*.png', { eager: true, import: 'default' });
+const videos = import.meta.glob<string>('../assets/pocket-pass-manager/*.mp4', { eager: true, import: 'default', query: '?url' });
+const image = images[`../assets/pocket-pass-manager/${name}.png`];
+const video = videos[`../assets/pocket-pass-manager/${name}.mp4`];
+---
+{video ? <video src={video} aria-label={alt} class="device-screenshot device-corner framed" controls muted loop playsinline preload="metadata" />
+  : image ? <Image src={image} alt={alt} class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" />
+  : <div class="device-screenshot device-corner shot-placeholder"><strong>Screenshot to come</strong><span>{alt}</span></div>}

@@ -2,13 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PhoneShot from '../../../components/PhoneShot.astro';
 import LinkList from '../../../components/LinkList.astro';
-import vault from '../../../assets/pocket-pass-manager/vault.png';
-import login_sheet from '../../../assets/pocket-pass-manager/login-sheet.png';
-import card from '../../../assets/pocket-pass-manager/card.png';
-import share from '../../../assets/pocket-pass-manager/share.png';
-import wifi_qr from '../../../assets/pocket-pass-manager/wifi-qr.png';
-import computer_access from '../../../assets/pocket-pass-manager/computer-access.png';
 import browser_qr from '../../../assets/pocket-pass-manager/browser-qr.png';
 import browser_login from '../../../assets/pocket-pass-manager/browser-login.png';
 const description = 'How Pocket Pass Manager keeps your passwords on your iPhone, and what I had to work out without a cloud.';
@@ -47,10 +42,18 @@ const links = [
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><Image src={vault} alt="List of logins in Pocket Pass Manager. Some rows carry a Google or Apple badge." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="privacy-report" alt="App Privacy Report on the iPhone, showing which domains Pocket Pass Manager has contacted." /></div>
         <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
 <h2>What you gain by having no server</h2>
 <p>Your passwords live in one encrypted file on your iPhone. There’s no account, and the app makes no internet connections of its own. You can check that yourself: turn on App Privacy Report in the iPhone’s Privacy & Security settings, use the app for a few days, and look at which domains it has contacted.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="vault" alt="List of logins in Pocket Pass Manager. Some rows carry a Google or Apple badge." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <p>About a year after my post, LastPass reported that someone had copied a backup of its customers' vaults. The passwords inside were encrypted, but whoever has a copy can keep guessing master passwords for as long as they like. That’s the risk of keeping everyone’s vaults in one place. I don’t have such a place. To get your vault, someone has to come after your phone or your backup.</p>
 <p>What I hadn’t avoided was the work a server does. It gets your passwords back when you lose your phone, it delivers what you share, and it puts your logins on your laptop. I had to find another way to do each of those.</p>
         </div>
@@ -68,19 +71,30 @@ const links = [
     </div>
 
     <div class="container-fluid container-narrow">
-      <div class="row"><div class="col-12">
-        <h2>Losing your phone</h2>
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="recovery-code" alt="Backup screen showing the recovery code to write down." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
+<h2>Losing your phone</h2>
 <p>With no server, a lost phone and no backup means your passwords are gone. I can’t reset anything, because I never had it.</p>
 <p>So backups matter a lot here. Each one is encrypted with your master password and a random 256-bit recovery code, combined. You can leave the file in iCloud Drive, and someone who steals it and guesses your password still can’t open it without the code. The catch is that you have to keep the code somewhere safe, away from the backup. That’s a job a cloud service would have done for you.</p>
-      </div></div>
+        </div>
+      </div>
     </div>
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={share} alt="Share securely screen: pick what to share, choose who, send the file." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="safety-code" alt="The 12-digit safety code to compare with a friend." /></div>
         <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <h2>Sharing a password</h2>
 <p>Normally a server tells your app which encryption key belongs to your friend. Without one, you have to check it yourselves. You scan your friend’s contact card, then compare a 12-digit code in person or on a call, like the safety numbers in Signal.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="share" alt="Share securely screen: pick what to share, choose who, send the file." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
 <p>After that, anything you share is encrypted for that person and signed by you. You can send it by AirDrop, Messages or email, since only they can open it. If a file arrives with a familiar name but the wrong keys, the app treats it as a possible impostor.</p>
 <p>You can’t take a shared password back, and it won’t update if you change yours.</p>
         </div>
@@ -123,7 +137,7 @@ const links = [
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><Image src={computer_access} alt="Computer access sheet showing the address to open in the browser." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="computer-access" alt="Computer access sheet showing the address to open in the browser." /></div>
         <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
 <p>It still has a hole. Your phone serves the page over plain HTTP, because it can’t easily get a certificate that browsers trust. Someone who only listens to your Wi-Fi gets nothing useful. Someone who controls it could swap the page for their own, and you wouldn’t notice. If you don’t trust a network, use your iPhone’s Personal Hotspot instead. I want to fix this with a short code you compare on both screens.</p>
         </div>
@@ -131,24 +145,31 @@ const links = [
     </div>
 
     <div class="container-fluid container-narrow">
-      <div class="row"><div class="col-12"><h2>Things most password managers leave out</h2>
-<p>A username and a password aren’t the only things you have to remember. Pocket Pass Manager has a place for a few that usually don’t get one.</p></div></div>
-      <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={wifi_qr} alt="QR code that lets a guest join a Wi-Fi network." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
-        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
-<ul class="large-list stacked">
-<li class="col-12 col-md-6"><div><p>1.</p><h3>Which sign-in you used.</h3><p>You come back to a site a year later and it offers Apple, Google and Microsoft. The app remembers which one you used, and with which account. If you used Hide My Email, it keeps that address too. 1Password has a version of this as well.</p></div></li>
-<li class="col-12 col-md-6"><div><p>2.</p><h3>Smart home codes.</h3><p>HomeKit and Matter devices come with a setup code, and you need it again when you reset the device or move house. Scan it once and the app keeps it, and can show the pairing QR code again. 1Password users have been <a href="https://www.1password.community/1password-at-home-31/storing-smart-home-codes-23249" target="_blank" rel="noopener">asking for this</a>.</p></div></li>
-<li class="col-12 col-md-6"><div><p>3.</p><h3>Wi-Fi, including the router.</h3><p>Guests join by scanning a QR code. The router’s address and admin login are kept with the network, and tapping the address opens its settings page.</p></div></li>
-</ul>
-<p>I’m working on SSH keys now. All of this lives in the same encrypted file as your passwords.</p>
-        </div>
+      <div class="row"><div class="col-12">
+        <h2>Things most password managers leave out</h2>
+<p>A username and a password aren’t the only things you have to remember. Pocket Pass Manager has a place for a few that usually don’t get one.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-wide shot-section">
+      <div class="shot-row">
+<div><PhoneShot name="sign-in-with" alt="A saved login that shows which sign-in provider and account it uses." /><h3>Which sign-in you used</h3><p>You come back to a site a year later and it offers Apple, Google and Microsoft. The app remembers which one you used, and with which account. If you used Hide My Email, it keeps that address too. 1Password has a version of this as well.</p></div>
+<div><PhoneShot name="homekit-qr" alt="Pairing QR code for a saved smart home device." /><h3>Smart home codes</h3><p>HomeKit and Matter devices come with a setup code, and you need it again when you reset the device or move house. Scan it once and the app keeps it, and can show the pairing QR code again. 1Password users have been <a href="https://www.1password.community/1password-at-home-31/storing-smart-home-codes-23249" target="_blank" rel="noopener">asking for this</a>.</p></div>
+<div><PhoneShot name="wifi-qr" alt="QR code that lets a guest join a Wi-Fi network." /><h3>Wi-Fi for guests</h3><p>They join by scanning a QR code.</p></div>
+<div><PhoneShot name="wifi-router" alt="A saved Wi-Fi network with the router address and admin login." /><h3>The router’s login</h3><p>The router’s address and admin login are kept with the network, and tapping the address opens its settings page.</p></div>
       </div>
     </div>
 
     <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        
+<p>I’m working on SSH keys now. All of this lives in the same encrypted file as your passwords.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><Image src={login_sheet} alt="A login open in a sheet at the bottom of the screen, with Copy Username and Copy Password within thumb reach." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="login-sheet" alt="A login open in a sheet at the bottom of the screen, with Copy Username and Copy Password within thumb reach." /></div>
         <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
 <h2>Designing for quick visits</h2>
 <p>The interaction design took a lot of care, and I think it shows. Most password managers don’t seem to give it much thought.</p>
@@ -160,22 +181,33 @@ const links = [
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={card} alt="A payment card shown as a card, with its number revealed and copy buttons under it." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="card-flip" alt="Recording: a payment card grows as the sheet is dragged up, then turns over." /></div>
         <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <p>A payment card is drawn as a card, and it grows with your finger as you drag the sheet up. Tap it to see the number, and tap again to turn it over for the security code.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="card" alt="A payment card with its number shown in orange digits and copy buttons under it." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
 <p>Passwords are shown with the digits in orange and the symbols in blue, so you can read one out without mixing up a zero and an O.</p>
         </div>
       </div>
     </div>
 
     <div class="container-fluid container-narrow">
-      <div class="row"><div class="col-12">
-        <h2>The worst moment had nothing to do with encryption</h2>
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="unlock-vault" alt="Unlock your vault screen, asking for the master password." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
+<h2>The worst moment had nothing to do with encryption</h2>
 <p>It came while I was building version 3. I moved the app to another Apple developer account, and that changed which Keychain items it was allowed to read. The vaults were fine, but the new builds couldn’t read the passwords that opened them.</p>
 <p>If I had released it like that, people would have updated and been asked to create a new master password, with their old vault still sitting there. Anyone who only used Face ID, didn’t remember their password and had no backup would have lost everything.</p>
 <p>With a server, I might have fixed it with a script. Here the only copy of each key was on someone else’s phone. Now, if the app finds a vault and no key, it asks for your master password, checks that it opens the vault, and only then saves it. It never creates a new vault over an old one.</p>
 <p>I treat Keychain settings like a database schema now. Changing them means migrating people’s data.</p>
-      </div></div>
+        </div>
+      </div>
     </div>
 
     <div class="container-fluid container-narrow">
