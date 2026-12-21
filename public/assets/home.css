@@ -25,7 +25,7 @@
 /* status reads like the section eyebrows */
 .status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim)}
 .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text-faint)}
-.status.on::before{background:var(--text)}
+.status.on::before{background:var(--b2)}
 .work-head{display:flex;align-items:center;gap:12px}
 .work-head img{width:40px;height:40px;border-radius:9px}
 .work-head img.logo{width:auto;height:22px;margin-block:6px;border-radius:0;display:block}
