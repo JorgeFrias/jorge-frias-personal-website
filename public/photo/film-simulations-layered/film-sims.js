@@ -66,7 +66,7 @@
       [[prev, -1, 'Previous stocks'], [next, 1, 'Next stocks']].forEach(function (b) {
         b[0].type = 'button';
         b[0].setAttribute('aria-label', b[2]);
-        b[0].addEventListener('click', function () { var s = shown(); s.scrollBy({ left: b[1] * s.clientWidth * 0.8 }); });
+        b[0].addEventListener('click', function () { glide(shown(), b[1]); });
         nav.appendChild(b[0]);
       });
       bar.appendChild(pills); bar.appendChild(nav);
