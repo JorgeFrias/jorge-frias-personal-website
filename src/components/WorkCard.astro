@@ -20,7 +20,7 @@ const shotProps = shot.web
       {icon && <Image src={icon} width={44} height={44} alt="" widths={[44, 88, 132]} sizes="40px" />}
       <h3>{wordmark
         ? (wordmark.format === 'svg'
-          ? <img class="logo tall" src={wordmark.src} width={wordmark.width} height={wordmark.height} alt={p.name} />
+          ? <img class:list={['logo', { tall: wordmark.width / wordmark.height < 5 }]} src={wordmark.src} width={wordmark.width} height={wordmark.height} alt={p.name} />
           : <Image class="logo" src={wordmark} width={491} height={43} alt={p.name} widths={[251, 491]} sizes="251px" />)
         : p.name}</h3>
     </div>

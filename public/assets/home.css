@@ -38,6 +38,9 @@
 .work{position:relative}
 .work .primary::before{content:"";position:absolute;inset:0;border-radius:inherit}
 .work .cta .pill:not(.primary),.work .desc a{position:relative;z-index:1}
+/* cards with a primary action are clickable as a whole */
+.work,.promo{transition:background var(--ease)}
+.work:has(.primary):hover,.promo:hover{background:var(--surface-2)}
 .work:hover .primary{background:#c8c8c8;border-color:#c8c8c8}
 .work .tags{margin-top:16px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
 .work .cta{margin-top:auto;padding-top:20px;gap:8px}
