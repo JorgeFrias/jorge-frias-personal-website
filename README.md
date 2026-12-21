@@ -27,7 +27,7 @@ Needs Node >= 22.23.4.
 - `scripts/visual-test.cjs` the parity test.
 
 ## Add a project
-Copy an existing file in `src/content/projects/`, edit it and put your images in `src/assets/`. The fields are `order`, `name`, `theme`, `status` (`Active` or `Closed`), `tagline`, `description`, `tags`, `shot`, optional `icon` and `wordmark`, and `links`. A new `theme` value needs a matching `.work.<theme>` style in the CSS and an entry in the `theme` enum in `src/content.config.ts`. Run `npm run build` to check the schema.
+Copy an existing file in `src/content/projects/`, edit it and put your images in `src/assets/`. The fields are `order`, `name`, `status` (`Active` or `Closed`), `tagline`, `description`, `tags`, `shot`, optional `icon` and `wordmark`, and `links`. Run `npm run build` to check the schema.
 
 ## Deploy
 Netlify builds from `netlify.toml` (build command and publish directory are defined there). Pushing to `main` deploys.

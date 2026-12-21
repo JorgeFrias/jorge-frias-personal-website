@@ -10,7 +10,7 @@ const shotProps = shot.web
   ? { widths: [560, 1120], sizes: '560px' }
   : { widths: [190, 380, 734], sizes: '190px' };
 ---
-<li class={`work ${p.theme}`}>
+<li class="work">
   <div class:list={['work-shot', { web: shot.web }]}>
     <Image src={shot.src} width={shot.src.width} height={shot.src.height} alt={shot.alt} {...shotProps} />
   </div>

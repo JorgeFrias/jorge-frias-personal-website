@@ -7,7 +7,6 @@ const projects = defineCollection({
   schema: ({ image }) => z.object({
     order: z.number().int(),
     name: z.string(),
-    theme: z.enum(['pmf', 'ppm', 'reliby', 'trm']),
     status: z.enum(['Active', 'Closed']),
     tagline: z.string(),
     description: z.array(z.string()).min(1),
