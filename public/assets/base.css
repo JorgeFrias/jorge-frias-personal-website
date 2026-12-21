@@ -85,6 +85,8 @@ a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{conten
 .foot-id img{height:32px;width:auto;filter:brightness(0) invert(1)}
 .foot nav a{text-decoration:none;color:var(--text-dim)}
 .foot nav a:hover{color:var(--text)}
+/* phones: the copyright block, then the links in two even columns */
+@media(max-width:899px){.foot{flex-direction:column;align-items:flex-start;gap:24px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}}
 
 /* close: brand gradient from the personal logo, rising behind the closing line and footer */
 .end{position:relative;margin-top:var(--gap);overflow:hidden;isolation:isolate}
@@ -131,7 +133,7 @@ a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{conten
 .consent a{color:var(--text);text-decoration:underline;text-underline-offset:.15em}
 .consent .cta{margin-top:16px}
 .consent .pill{flex:1}
-.foot-legal{text-decoration:none}
+.foot-legal{text-decoration:none;white-space:nowrap}
 .foot-legal:hover{color:#fff}
 /* privacy page */
 .legal>*{max-width:68ch}
