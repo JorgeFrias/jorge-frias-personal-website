@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+const updated = '21 December 2026';
+---
+<BaseLayout title="Privacy and cookies | Jorge Frías" description="What this site collects, which cookies it sets, and how to change your choice." path="/privacy/" footer="slim">
+<section class="sec wrap legal" aria-labelledby="privacy-h">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy and cookies' }]} />
+  <h1 id="privacy-h">Privacy and cookies. <span>Short and plain.</span></h1>
+  <p class="mono readout">Last updated {updated}</p>
+
+  <p>This is my personal website. I don't sell anything here, there are no accounts or forms, and I don't use advertising. The only optional thing is Google Analytics, which runs only if you say yes.</p>
+
+  <div class="cta">
+    <button type="button" class="pill primary" id="consent-open">Change cookie settings</button>
+    <span class="mono" id="consent-state" aria-live="polite"></span>
+  </div>
+
+  <h2>Who is responsible</h2>
+  <p>Jorge Frías, an individual based in Spain, runs jorgefrias.eu and is the data controller. To ask anything about your data, message me on <a href="https://www.linkedin.com/in/jorge-frias-galan" rel="noopener">LinkedIn</a>.</p>
+
+  <h2>What is collected, and why</h2>
+  <ul>
+    <li><strong>Visit statistics, only with your consent.</strong> If you accept, Google Analytics 4 records pages viewed, how you arrived, approximate location (city level), device, browser and screen size, tied to a random ID in a cookie. I use it to see which pages people read. The legal basis is your consent (GDPR art. 6.1.a, LSSI art. 22.2). If you decline or don't choose, the Google script is never downloaded.</li>
+    <li><strong>Hosting logs.</strong> The site is hosted by Netlify. Like any web server, it processes your IP address and request details to deliver pages and protect the service. The legal basis is my legitimate interest in running a working, secure site (GDPR art. 6.1.f).</li>
+    <li><strong>GitHub, on the Film Simulations pages.</strong> The releases list is fetched by your browser straight from GitHub's public API, so GitHub sees your IP address for that request. No cookies are set by it.</li>
+  </ul>
+  <p>Fonts and images are served from this site, so no other third party is contacted. Links to other sites (GitHub, LinkedIn, my apps) take you to services with their own privacy policies.</p>
+
+  <h2>Cookies and local storage</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">Purpose</th><th scope="col">Lasts</th></tr></thead>
+    <tbody>
+      <tr><td><code>consent-analytics</code> (local storage, not a cookie)</td><td>This site</td><td>Remembers your Accept or Decline, so the banner doesn't come back. Strictly necessary, needs no consent.</td><td>Until you clear site data</td></tr>
+      <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Random ID that tells visits apart. Only after you accept.</td><td>2 years</td></tr>
+      <tr><td><code>_ga_MR850JGVQZ</code></td><td>Google Analytics</td><td>Keeps the state of the current visit. Only after you accept.</td><td>2 years</td></tr>
+    </tbody>
+  </table></div>
+  <p>You can change your mind at any time with the button above. Declining after accepting stops Analytics and deletes its cookies on this site.</p>
+
+  <h2>Who receives the data</h2>
+  <p>Google Ireland Limited provides Google Analytics and acts as my processor. Google may transfer data to the United States; Google LLC is certified under the EU–US Data Privacy Framework, and Google's terms include the EU standard contractual clauses. Netlify, Inc. hosts the site and may process request data in the United States under the same kind of safeguards. Google Analytics 4 does not store IP addresses. Analytics data is kept for the retention period set in Google Analytics, at most 14 months.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask to access, correct or delete your data, to restrict or object to its use, and to receive it in a portable format. You can withdraw consent at any time without affecting what happened before. Because Analytics only knows a random ID, I may need that ID to find your data; deleting the cookies is usually the quickest fix. If you think your data is mishandled, you can complain to the Spanish data protection authority, the <a href="https://www.aepd.es" rel="noopener">AEPD</a>.</p>
+
+  <h2>Changes</h2>
+  <p>If this changes, I'll update this page and the date at the top.</p>
+</section>
+<script is:inline slot="body-end">
+  (function () {
+    var state = document.getElementById('consent-state');
+    function show() { var v = window.consent && window.consent.get(); state.textContent = v === 'granted' ? 'Analytics: on' : v === 'denied' ? 'Analytics: off' : 'No choice yet'; }
+    document.getElementById('consent-open').addEventListener('click', function () { window.consent && window.consent.open(); });
+    document.addEventListener('consentchange', show);
+    show();
+  })();
+</script>
+</BaseLayout>

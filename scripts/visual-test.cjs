@@ -141,7 +141,10 @@ async function shoot(browser, baseUrl, pagePath, width) {
     if (t === 'image') bytes.image += len;
     else if (t === 'script' && !SCRIPT_BYTES_IGNORE.test(u.pathname)) bytes.script += len;
   });
+  await pg.addInitScript(() => { try { localStorage.setItem('consent-analytics', 'denied'); } catch (e) {} });
   await pg.goto(baseUrl + pagePath, { waitUntil: 'networkidle' });
+  // Post-migration UI (consent banner, footer privacy link) is hidden so the parity check still compares like with like.
+  await pg.addStyleTag({ content: '[data-new-ui]{display:none !important}' });
   const h = await pg.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 500) { await pg.evaluate((v) => window.scrollTo(0, v), y); await pg.waitForTimeout(40); }
   await pg.evaluate(() => window.scrollTo(0, 0));

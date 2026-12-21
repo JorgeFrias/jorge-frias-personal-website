@@ -124,3 +124,23 @@ a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{conten
   a.pill[href$=".costylepack"]:is(:hover,:focus-visible) .ico{transform:translateY(2px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* cookie consent: fixed card, so it never moves the page */
+.consent{position:fixed;z-index:30;left:var(--gutter);right:var(--gutter);bottom:var(--gutter);max-width:440px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-img);font-size:var(--fs-small);color:var(--text-dim);box-shadow:0 12px 40px rgb(0 0 0/.6)}
+.consent[hidden]{display:none}
+.consent a{color:var(--text);text-decoration:underline;text-underline-offset:.15em}
+.consent .cta{margin-top:16px}
+.consent .pill{flex:1}
+.foot-legal{text-decoration:none}
+.foot-legal:hover{color:#fff}
+/* privacy page */
+.legal>*{max-width:68ch}
+.legal h2{font-size:22px;margin-top:48px;margin-bottom:12px}
+.legal p,.legal li{color:var(--text-dim);margin-top:12px}
+.legal ul{padding-left:1.2em}
+.legal strong{color:var(--text);font-weight:500}
+.legal table{width:100%;border-collapse:collapse;margin-top:16px;font-size:var(--fs-small)}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:12px 8px 12px 0;border-bottom:1px solid var(--line)}
+.legal th{color:var(--text);font-weight:500}
+.legal td{color:var(--text-dim)}
+.legal .scroll{overflow-x:auto}
