@@ -33,7 +33,7 @@
 .status.on::before{background:var(--b2)}
 .work-head{display:flex;align-items:center;gap:12px}
 .work-head img{width:64px;height:64px;border-radius:14px}
-.work-head img.logo{width:auto;height:auto;max-width:280px;max-height:34px;border-radius:0;display:block}
+.work-head img.logo{width:auto;height:auto;max-width:300px;max-height:34px;border-radius:0;display:block}
 .work-head img.logo.tall{max-height:72px}
 /* a wordmark beside an app icon reads like a project name */
 .work-head img + h3{min-width:0}
