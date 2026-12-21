@@ -137,8 +137,8 @@ const links = [
         <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={wifi_qr} alt="QR code that lets a guest join a Wi-Fi network." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
         <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <ul class="large-list stacked">
-<li class="col-12 col-md-6"><div><p>1.</p><h3>Which button did I use?</h3><p>You come back to a site a year later and it offers Apple, Google and Microsoft. The app remembers which one you used, and with which account. If you used Hide My Email, it keeps that address too. 1Password has a version of this as well.</p></div></li>
-<li class="col-12 col-md-6"><div><p>2.</p><h3>Smart home codes.</h3><p>Every HomeKit or Matter device comes with a setup code, and you need it again when you reset the device or move house. Scan it once and the app keeps it, and can show the pairing QR code again. 1Password users have been <a href="https://www.1password.community/1password-at-home-31/storing-smart-home-codes-23249" target="_blank" rel="noopener">asking for this</a>.</p></div></li>
+<li class="col-12 col-md-6"><div><p>1.</p><h3>Which sign-in you used.</h3><p>You come back to a site a year later and it offers Apple, Google and Microsoft. The app remembers which one you used, and with which account. If you used Hide My Email, it keeps that address too. 1Password has a version of this as well.</p></div></li>
+<li class="col-12 col-md-6"><div><p>2.</p><h3>Smart home codes.</h3><p>HomeKit and Matter devices come with a setup code, and you need it again when you reset the device or move house. Scan it once and the app keeps it, and can show the pairing QR code again. 1Password users have been <a href="https://www.1password.community/1password-at-home-31/storing-smart-home-codes-23249" target="_blank" rel="noopener">asking for this</a>.</p></div></li>
 <li class="col-12 col-md-6"><div><p>3.</p><h3>Wi-Fi, including the router.</h3><p>Guests join by scanning a QR code. The router’s address and admin login are kept with the network, and tapping the address opens its settings page.</p></div></li>
 </ul>
 <p>I’m working on SSH keys now. All of this lives in the same encrypted file as your passwords.</p>
@@ -150,7 +150,7 @@ const links = [
       <div class="row with-shot">
         <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><Image src={login_sheet} alt="A login open in a sheet at the bottom of the screen, with Copy Username and Copy Password within thumb reach." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
         <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
-<h2>Designing the ten seconds you spend in the app</h2>
+<h2>Designing for quick visits</h2>
 <p>The interaction design took a lot of care, and I think it shows. Most password managers don’t seem to give it much thought.</p>
 <p>You open a password manager in the middle of doing something else, so the app should get you back to it quickly. Every item opens in the same kind of sheet, with the things you’re most likely to copy at the bottom, where your thumb is. Tap a field and it’s copied. Drag the sheet up if you need the rest.</p>
 <p>In an early build of version 3, switching to another app closed that sheet. You copied the username, pasted it, came back for the password, and had to find the login again. Now the sheet is still there after Face ID, at the same size.</p>
@@ -162,7 +162,7 @@ const links = [
       <div class="row with-shot">
         <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><Image src={card} alt="A payment card shown as a card, with its number revealed and copy buttons under it." class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" /></div>
         <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
-<p>Cards work the way a card does. The small card grows with your finger as you drag the sheet up. Tap it to see the number, and tap again to turn it over for the security code.</p>
+<p>A payment card is drawn as a card, and it grows with your finger as you drag the sheet up. Tap it to see the number, and tap again to turn it over for the security code.</p>
 <p>Passwords are shown with the digits in orange and the symbols in blue, so you can read one out without mixing up a zero and an O.</p>
         </div>
       </div>
