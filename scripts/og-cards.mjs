@@ -11,7 +11,7 @@ const logo = 'data:image/png;base64,' + readFileSync(root + 'public/img/logo-mar
 const cards = [
   { file: 'home', eyebrow: 'Product · Design · Code', h: 'Jorge Frías.', s: 'Product manager, digital product designer, and developer.', img: 'src/assets/home/jorge-frias-portrait.jpg', pos: '50% 30%' },
   { file: 'reliby', eyebrow: 'Case study · Reliby', h: 'Bringing the eyewear store online.', s: 'Research, AR try-on and an app.', img: 'src/assets/projects/portfolio-reliby-heading.png', pos: '50% 50%' },
-  { file: 'resume-monster', eyebrow: 'Case study · The Resume Monster', h: 'Beating the ATS black hole.', s: 'An AI resume optimizer I built.', img: 'src/assets/projects/portfolio-trm-web.webp', pos: '0% 0%' },
+  { file: 'resume-monster', eyebrow: 'Case study · The Resume Monster', h: 'My job bot was solving the wrong problem.', s: 'So I built this.', img: 'src/assets/projects/portfolio-trm-web.webp', pos: '0% 0%' },
   { file: 'pocket-pass-manager', eyebrow: 'Case study · Pocket Pass Manager', h: 'A password manager with no server.', s: 'Security and design, offline.', img: 'src/assets/pocket-pass-manager/vault.png', pos: '50% 0%' },
   { file: 'film-simulations', eyebrow: 'Free · Open source · Capture One', h: 'Film looks for Capture One.', s: '73 stocks, each on its own layer.', img: 'src/assets/home/film-sims-banner.jpg', pos: '50% 50%' },
 ];

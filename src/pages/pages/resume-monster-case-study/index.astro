@@ -1,249 +1,159 @@
 ---
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import LinkList from '../../../components/LinkList.astro';
-const crumbs = [{ label: 'Home', href: '/' }, { label: 'Work', href: '/#work' }, { label: 'The Resume Monster case study' }];
-const links = [
-  { href: 'https://theresume.monster/en', title: 'The Resume Monster Platform', text: 'Build your resume with AI, tailor it to a role in one click, and keep all your experience in one place.' },
-  { href: 'https://theresume.monster/en/ats', title: 'Free ATS Resume Checker & Scanner', text: 'Check online whether an ATS can read your resume, which keywords are missing, and how the layout holds up.' },
-  { href: 'https://theresume.monster/en/why-the-resume-monster', title: 'Why The Resume Monster', text: 'My letter on getting past hiring software, and why I built the product.' },
-  { href: 'https://theresume.monster/en/pricing', title: 'Pricing & Free Starter Plan', text: 'Plans from free AI optimizations up to executive coaching packages.' },
-  { href: 'https://theresume.monster/en/enterprise', title: 'Enterprise & Outplacement Services', text: 'Career transition support that employers can offer departing staff.' },
-];
+import two_column from '../../../assets/resume-monster/two-column-resume.png';
+import demo_frame from '../../../assets/resume-monster/demo.png';
+import demo from '../../../assets/resume-monster/demo.mp4?url';
+const poster = (await getImage({ src: demo_frame, width: 1280 })).src;
+const description = 'How I went from applying to every job to building The Resume Monster, and what it still can’t promise.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
-  headline: 'The Resume Monster: Beating the ATS Black Hole',
-  description: 'How I went from mass-applying with a bot to tailoring every resume for the software that screens it.',
-  author: { '@type': 'Person', name: 'Jorge Frías', url: 'https://jorgefrias.eu/' },
-  publisher: { '@type': 'Person', name: 'Jorge Frías' },
+  headline: 'My job bot was solving the wrong problem',
+  description,
   url: 'https://jorgefrias.eu/pages/resume-monster-case-study/',
+  image: 'https://jorgefrias.eu/img/og/resume-monster.jpg',
+  author: { '@type': 'Person', name: 'Jorge Frías', url: 'https://jorgefrias.eu/' },
   about: [{ '@type': 'SoftwareApplication', name: 'The Resume Monster', url: 'https://theresume.monster' }],
 };
+const links = [
+  { href: 'https://theresume.monster/en', title: 'The Resume Monster', text: 'Five tailored resumes are free, with no credit card.' },
+  { href: 'https://theresume.monster/en/ats', title: 'Free ATS checker', text: 'Compares your headings and keywords with a job ad. No account needed.' },
+  { href: 'https://theresume.monster/en/why-the-resume-monster', title: 'Why The Resume Monster', text: 'My letter about the job search that started it.' },
+  { href: 'https://theresume.monster/en/enterprise', title: 'For companies', text: 'Job-search support that employers can give to people they let go.' },
+  { href: 'https://github.com/JorgeFrias/LinkedIn-GPT-EasyApplyBot', title: 'The bot', text: 'The code is still on GitHub, with a note on why I don’t recommend it.' },
+];
+// Exactly what pdfplumber (the library the ATS checker uses) reads from the resume pictured next to it.
+const extracted = `User research Product Manager, Northwind Travel
+2021 to 2026
+SQL and Python
+Ran the booking app for 40,000 monthly users.
+Figma
+Cut checkout from six steps to three.
+A/B testing
+Set the roadmap with design and engineering.
+Languages
+Business Analyst, Contoso Bank
+Spanish, native 2018 to 2021
+English, fluent Built the weekly sales report in SQL.
+French, basic Interviewed branch staff about the loans tool.`;
 ---
-<BaseLayout title="The Resume Monster Case Study | Jorge Frías" description="How I built The Resume Monster, an AI resume optimizer and ATS scanner that gets resumes past applicant tracking filters." path="/pages/resume-monster-case-study/" og={{ type: 'article', image: '/img/og/resume-monster.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'The Resume Monster case study: beating the ATS black hole.' }} jsonLd={jsonLd} styles={['/assets/case-study.css']}>
+<BaseLayout title="The Resume Monster Case Study | Jorge Frías" description={description} path="/pages/resume-monster-case-study/" og={{ type: 'article', image: '/img/og/resume-monster.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'The Resume Monster case study: my job bot was solving the wrong problem.' }} jsonLd={jsonLd} styles={['/assets/case-study.css']}>
     <section class="case-hero wrap">
-      <Breadcrumbs items={crumbs} />
-      <h1>Beating the ATS Black Hole</h1>
-      <p class="lede">How I went from mass-applying with a bot to tailoring every resume for the software that screens it.</p>
-      <div class="case-cover" style="background-image: url('./img/header-monstera.jpg')" role="img" aria-label="The Resume Monster cover photo"></div>
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/#work' }, { label: 'The Resume Monster case study' }]} />
+      <h1>My job bot was solving the wrong problem</h1>
+      <p class="lede">{description}</p>
+      <div class="case-cover" style="background-image: url('./img/header-monstera.jpg')" role="img" aria-label="Dark green leaves"></div>
     </section>
 
-    <!-- Section: The Struggle -->
     <div class="container-fluid container-narrow">
-      <div class="row">
-        <div class="col-12">
-          <div class="">
-            <h2 class="">The struggle</h2>
-            <p>
-              After closing my startup, Reliby, because we failed to find a suitable business model, I started something new: <strong>looking for a job.</strong>
-            </p>
-            <p>
-              It proved to be awful.
-            </p>
-            <p>
-              I faced hundreds of applications and almost zero interviews. The conversion rate was abysmal. I reached a point where I started thinking it would be faster to print my resume and go door-to-door handing out copies.
-            </p>
-            <p>
-               It was weird. I knew I was a good fit for most of the jobs I applied to. My work history was unconventional as a founder, but I had learned a lot and was sure I could add a lot. Yet, I wasn't even getting calls.
-            </p>
-            <p>
-               I started to think the problem was me: my experience, or my broad skill set. So, I created <strong>5 different resumes</strong>, focusing on different positions for all the roles I covered at Reliby: Product Manager, CTO, Senior Software Engineer, Data Engineer, UX Designer.
-            </p>
-            <p>
-               I applied <strong>8 hours a day for months</strong>. The results were still abysmal. The few calls I got were passionate about my experience, but they were too few to call the search off.
-            </p>
-          </div>
-        </div>
-      </div>
-      
-       <div class="row">
-        <div class="col-12">
-            <h3 class="">Fighting the wrong enemy (the bot)</h3>
-            <p>
-               Frustrated by wasting time answering "stupid questions" on LinkedIn for a <1% conversion rate, I used my product engineer mindset to brute-force the problem.
-            </p>
-            <p>
-              I built a <strong>Bot to mass-apply to jobs</strong> using LLMs (ChatGPT technology). It answered questions from a knowledge base about me automatically.
-            </p>
-            <p>
-              This got me a lot of interviews without wasting my days. It even gained traction on GitHub and was featured in a newspaper. But the conversion rate was still low. I was getting interviews, but often for roles where I was a "broken clock" match: right by accident. I was still missing the opportunities where I fit perfectly.
-            </p>
-        </div>
-      </div>
+      <div class="row"><div class="col-12">
+<p>After I closed Reliby, the startup I built with my dad, I had to look for a job. I had done product, engineering and design there, and I was sure I could be useful to someone. I sent hundreds of applications and got almost no interviews.</p>
+<p>So I automated it. I took an open-source bot that filled in LinkedIn’s Easy Apply forms and added an LLM, which answered the questions from what I had written about myself. Fewer than one in a hundred of its applications led to an interview. It sent so many that I still got plenty of calls, but often for jobs that didn’t suit me, and I kept missing the ones that did.</p>
+<p>I don’t recommend the bot anymore. The Resume Monster is what I built after it. This is how it works, including the parts I haven’t solved.</p>
+      </div></div>
     </div>
 
-    <!-- Section: Insights / The Realization -->
     <div class="container-fluid container-narrow">
-      <div class="row">
-        <div class="col-12">
-          <div class="">
-            <h2 class="">The insight</h2>
-            <p>
-              I stopped applying and started <strong>learning</strong>. I looked at the hiring process from the other side. I went down a deep rabbit hole investigating the tools HR uses to screen resumes.
-            </p>
-            <p>
-              What I learned was shocking: <strong>ATS (Applicant Tracking Systems) were destroying my chances.</strong>
-            </p>
-            <p>
-              These systems are incredibly "dumb." They often can't read complex PDFs, ignore tables and images, and fail to understand context. If you use a different job title than they expect, they don't see you as a match.
-            </p>
-            <p>
-              I wasn't getting rejected because I wasn't good enough. I was getting rejected because the software couldn't read my resume.
-            </p>
-            <div class="note">
-              <p ><strong>Test your current resume:</strong> If you are struggling with automated rejections, you can diagnose your PDF for free with <a href="https://theresume.monster/en/ats" target="_blank" rel="noopener">The Resume Monster ATS Resume Checker &amp; Scanner</a>. It flags parsing errors, unreadable layouts, and keywords missing from the job description.</p>
-            </div>
-            <p>
-                So I tested a radical solution. I created a resume in the <strong>ugliest way possible</strong> using a plain text editor. It wasn't designed for humans; it was designed for machines. I made sure every common word from the job description was there.
-            </p>
-            <p>
-                My interview ratio skyrocketed. I was getting calls from companies I had never heard of, and finally getting traction on the roles I actually wanted.
-            </p>
-          </div>
-        </div>
-      </div>
+      <div class="row"><div class="col-12">
+        <h2>What happens to your resume</h2>
+<p>I stopped applying and started reading about the software companies use to handle applications, called applicant tracking systems, or ATS. An ATS takes the text out of your PDF and stores it, so a recruiter can search and sort hundreds of people.</p>
+<p>You’ll often read that these systems reject most resumes on their own. Recruiters tell it differently. When <a href="https://enhancv.com/blog/does-ats-reject-resumes/" target="_blank" rel="noopener">Enhancv interviewed 25 of them in the US</a>, 23 said theirs doesn’t reject anyone over formatting or content. It’s a small sample, and Enhancv sells a resume builder too. But it fits what I now think happens: you’re in the system, so far down the list that nobody opens your resume.</p>
+<p>There are two easy ways to end up there. You describe your work in different words from the ones the recruiter searches for, or the software reads your PDF in the wrong order.</p>
+      </div></div>
     </div>
 
-    <!-- Section: What It Is (The Evolution) -->
     <div class="container-fluid container-narrow">
-       <div class="row">
-        <div class="col-12">
-          <div class="">
-            <h2 class="">The evolution</h2>
-            <p>
-              My "ugly resume" landed me a job I love, and it also turned me into the de facto career coach for my friends and family.
-            </p>
-            <p>
-              I started manually optimizing resumes for them, applying the same rigorous standards I had developed for myself. <strong>And it worked for them too.</strong> But manual optimization is exhausting. I needed to scale myself.
-            </p>
-            <p>
-              I began building tools. First, a simple script to verify if a PDF would survive the "dumbest" ATS filters. Then, templates that walked the fine line between looking good to humans and being readable by robots. Finally, I started integrating LLMs to help with the heavy lifting of rewriting and customization.
-            </p>
-            <p>
-               As word got out, friends of friends started asking for access. The passion project grew into a platform.
-            </p>
-            <p>
-               <a href="https://theresume.monster/en" target="_blank" rel="noopener">The Resume Monster</a> grew out of that work. It's a system built to reverse-engineer the hiring process. To learn more about the philosophy and why standard advice fails modern candidates, read my <a href="https://theresume.monster/en/why-the-resume-monster" target="_blank" rel="noopener">Letter from the Founder on Why The Resume Monster Was Created</a>.
-            </p>
-            
-          </div>
+      <div class="row with-shot">
+        <div class="col-12 col-md-6">
+          <Image src={two_column} alt="An invented resume with a dark sidebar for skills and languages, and work experience on the right." class="framed" widths={[348, 696, 1040]} sizes="(min-width:768px) 348px, 100vw" />
+          <p class="annotation mt-3">1. An invented resume, as you see it.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <pre class="extracted">{extracted}</pre>
+          <p class="annotation mt-3">2. Part of the text a common PDF library reads from it. The two columns are mixed together.</p>
         </div>
       </div>
-      
-      <!-- List of Features (Large List style) -->
+      <div class="row"><div class="col-12">
+<p>So I made the ugliest resume I could, in a plain text editor, and put the common words from the job ad in it. I started getting calls, some from companies I had never heard of, and in the end I got a job I love. That’s one person’s job search and not a study, but it was enough to change what I was building.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>From a favour to a product</h2>
+<p>I became the person friends and family asked about their resumes. I rewrote them by hand, which is slow, so I began writing scripts. The first commit, from November 2023, describes itself as “a bunch of untested, copy/pasted, slightly modified code”. It took until March 2024 to download a finished file, and that commit just says “IT WORKS!”.</p>
+<p>Then friends of friends wanted to use it. It was a side project, and for most of a year I hardly touched it. I opened it to everyone in May 2026.</p>
+<p>It doesn’t apply to jobs for you. I had already tried that.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>How it works</h2>
+<p>You write your work history down once, in what I call the Career Vault. You can upload a PDF to start, and then an AI interviewer asks about whatever is missing. It has no page limit, so you can put everything in it.</p>
+<p>After that, you paste a job ad. The app takes out the requirements and keywords, and an LLM writes the summary, experience, education and skills at the same time, each from your vault and the ad. Ordinary code does the rest. It counts how many of the job’s keywords made it in, limits the skills list and fits everything to the page. Each resume takes six or seven calls to the model.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-wide">
       <div>
-        <ul class="row large-list">
-           <li class="col-12 col-md-6">
-            <div class="">
-               <p>1.</p>
-               <h4 class="">From "broken clock" to precision.</h4>
-               <p>
-                 Mass applying is like a broken clock: right twice a day by accident. We aim for precision. If you fit the job, your resume should prove it beyond a doubt.
-               </p>
-            </div>
-           </li>
-           <li class="col-12 col-md-6">
-            <div class="">
-               <p>2.</p>
-               <h4 class="">The "translation" philosophy.</h4>
-               <p>
-                 It is not about lying or keyword stuffing. It is about translation. We translate your varied experiences into the specific dialect of the employer.
-               </p>
-            </div>
-           </li>
-        </ul>
+        <video src={demo} poster={poster} width="1280" height="720" class="framed" aria-label="Recording: a job ad is pasted, the fit check says it is a good match, and a tailored resume is ready to download." controls muted loop playsinline preload="none" />
+        <p class="annotation mt-3">Pasting a job ad, checking the fit and getting a resume.</p>
       </div>
     </div>
 
-    <!-- Section: How It Works -->
     <div class="container-fluid container-narrow">
-      <div class="row">
-        <div class="col-12">
-          <div class="">
-            <h2 class="">How it works</h2>
-            <p>
-              The Resume Monster starts from one idea: <strong>context matters</strong>. A generic resume is a "jack of all trades, master of none" document. To pass the screen, you need to be the <em>exact</em> solution to the hiring manager's problem.
-            </p>
-            <div class="text-center" style="margin-block:48px">
-                 <a href="https://theresume.monster/en" target="_blank" rel="noopener">
-                    <img src="/img/trm-logo-light.svg" alt="The Resume Monster Logo" style="max-width: 300px; margin-inline: auto;" />
-                 </a>
-            </div>
-            <p>
-              The system works as your personal editor-in-chief, in four steps:
-            </p>
-          </div>
-        </div>
-      </div>
-      <!-- Steps -->
-       <div class="row">
-        <div class="col-12">
-           <ol class="bold-numbers">
-              <li>
-                <strong>Analyze (The Hiring Manager's Lens): </strong> 
-                First, we scrape and dissect the job description. We look past the words for intent. What are the non-negotiables? What is the specific terminology? (e.g., Are they asking for "React.js" or "Frontend Engineering"?).
-              </li>
-              <li>
-                <strong>Match (The Alignment): </strong> 
-                We map your actual experience to their requirements. If you were a "Team Member" but they are looking for a "Collaborative Team Player," we align your language. We aren't inventing skills; we are ensuring your existing skills are recognized.
-              </li>
-              <li>
-                <strong>Optimize (The Narrative): </strong> 
-                A list of keywords is robotic. We use LLMs to rewrite your bullet points, emphasizing the achievements that matter <em>for this specific role</em> and removing the fluff that distracts from your value. We aim to preserve your authentic voice while making it sing the company's tune.
-              </li>
-              <li>
-                <strong>Preserve (The Delivery): </strong> 
-                Finally, we solve the technical hurdle. We generate a PDF that follows the strict formatting standards of Harvard and MIT. No fancy columns, no confusing graphics, just clean, hierarchy-driven text that sails through the ATS to land on a human's desk.
-              </li>
-           </ol>
-        </div>
-      </div>
+      <div class="row"><div class="col-12">
+<p>Before you make a resume, the app shows how well you fit the job. This part doesn’t use an LLM. It compares every requirement in the ad with every line of your vault, using public lists of skills and a small language-matching model that runs on my own server. Each requirement comes back as something you have, something close to it, or a gap.</p>
+<p>A low score doesn’t stop you. I’ve never compared the scores with who got an interview, so use it as a checklist and not a prediction.</p>
+<p>You can also connect it to Claude and do all this in a conversation. There you can ask for changes, like a shorter summary, which the website doesn’t let you do yet.</p>
+      </div></div>
     </div>
 
-    <!-- Section: Project Status -->
     <div class="container-fluid container-narrow">
-      <div class="row">
-        <div class="col-12">
-          <div class="">
-            <h2 class="">Project status and mission</h2>
-            <p>
-              The Resume Monster grew from a set of scripts on my laptop into a platform job seekers anywhere can use.
-            </p>
-            <p>
-               At heart it's still a mission-driven project. I want good application tools to be within everyone's reach because I remember the pain of that "black hole." The free Starter tier includes AI-tailored resumes and cover letters, so anyone can start without a credit card. You can view all features and plan options on <a href="https://theresume.monster/en/pricing" target="_blank" rel="noopener">The Resume Monster Pricing page</a>.
-            </p>
-            <p>
-               We also work with organizations through <a href="https://theresume.monster/en/enterprise" target="_blank" rel="noopener">The Resume Monster for Enterprise</a>. Companies going through layoffs can give departing employees a softer landing with AI outplacement and a job-search curriculum, at a fraction of what traditional outplacement agencies charge.
-            </p>
-            <p class="cta">
-              <a href="https://theresume.monster/en" target="_blank" rel="noopener" class="pill primary">Start Optimizing Free</a>
-              <a href="https://theresume.monster/en/ats" target="_blank" rel="noopener" class="pill">Scan Resume for ATS</a>
-              <a href="https://theresume.monster/en/pricing" target="_blank" rel="noopener" class="pill">View Plans &amp; Pricing</a>
-            </p>
-            
-            <hr />
-            
-            <h3 class="">A note on the "Easy Apply Bot"</h3>
-            <p>
-               For those who found me through my open-source "LinkedIn Easy Apply Bot": <strong>I no longer recommend using it.</strong>
-            </p>
-            <p>
-               While it was a technical success, it is a strategic dead end. Automation without optimization just generates more noise. The goal is to get interviewed, not to apply to more jobs. Use the optimizer instead: it's safer, more effective, and won't get you banned from LinkedIn.
-            </p>
-          </div>
-        </div>
-      </div>
+      <div class="row"><div class="col-12">
+        <h2>Fitting it on one page</h2>
+<p>This took several attempts. An LLM writes text without knowing how much room it takes on the page.</p>
+<p>At first I filled in a Word template and converted it to PDF with LibreOffice. When the text ran over, my idea was to ask the model to shorten it. I built that step and never put it to use. Now code estimates how full the page is, makes up to three test versions and trims them by fixed rules.</p>
+<p>In September 2026 I replaced Word with Typst, which makes the PDF in under 30 milliseconds. The layout is plain on purpose, with one column and ordinary headings, so the text comes out in the order you’d read it.</p>
+      </div></div>
     </div>
 
-    <!-- Section: Product Ecosystem Links -->
     <div class="container-fluid container-narrow">
-      <div class="row">
-        <div class="col-12">
-          <h3>More on The Resume Monster</h3>
-            <LinkList newTab items={links} />
-        </div>
-      </div>
+      <div class="row"><div class="col-12">
+        <h2>Can it make things up?</h2>
+<p>Yes, a little. The model works from your vault, and its instructions tell it not to invent jobs, facts or numbers. But those are only instructions. Nothing checks the finished resume against your vault.</p>
+<p>The skills list is the weakest part. It can include a skill from the ad that you probably have, given your background, even if you never wrote it down. It also likes to add things like teamwork and communication.</p>
+<p>So read the resume before you send it, and start with the skills. You’re the one who has to explain it in the interview.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Where your resume goes</h2>
+<p>The free ATS checker reads your file in memory and throws it away. You don’t need an account, and nothing goes to an AI company. The fit check runs on my server too.</p>
+<p>Tailoring is different. Your vault and the job ad go to OpenAI, and the vault, the ads and the finished resumes are stored in the app’s database. The <a href="https://theresume.monster/en/privacy-policy" target="_blank" rel="noopener">privacy policy</a> covers this, and the logs kept for debugging.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Does it work?</h2>
+<p>It worked for me, and for the friends I helped. I can’t tell you how many more interviews it will get you, because the app doesn’t ask people what happened next.</p>
+<p>The ATS checker is my model of how these systems misread a resume, and I haven’t tested it against a real one. It misses things. It gave the two-column resume on this page full marks for its layout.</p>
+<p>There are simpler limits too. It has one layout, on US Letter paper. It only reads PDFs, and not scanned ones. And if you don’t have the experience a job asks for, a better resume won’t fix that.</p>
+<p>What it does well is the slow part: going through everything you’ve done, choosing what matters for one job, and saying it in words the recruiter will search for. I used to do that by hand.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h3>More on The Resume Monster</h3>
+        <LinkList newTab items={links} />
+      </div></div>
     </div>
 
     <p class="back wrap"><a class="pill pill-lg primary" href="/#work">&larr; Back to all work</a></p>

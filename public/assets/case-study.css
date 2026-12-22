@@ -73,6 +73,9 @@ main li+li{margin-top:10px}
 .handoff .key,.handoff .net{fill:none;stroke:#ffd527;stroke-width:2}
 .handoff .net{stroke:var(--text-dim);stroke-dasharray:5 5}
 
+/* text a parser reads from a PDF */
+.extracted{margin:0;padding:20px;border-radius:var(--r-img);background:var(--surface);border:1px solid var(--line);font:400 12px/1.6 var(--mono);color:var(--text-dim);white-space:pre-wrap}
+
 /* full-bleed photo with a statement */
 .image-with-text{min-height:420px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-img);background-size:cover;background-position:center;position:relative;overflow:hidden}
 .image-with-text::before{content:"";position:absolute;inset:0;background:rgb(0 0 0/.45)}
