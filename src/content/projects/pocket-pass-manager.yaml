@@ -14,5 +14,5 @@ tags: [Product design, Encryption, SwiftUI, iOS]
 shot: { src: ../../assets/projects/portfolio-ppm-heading.png, alt: "Pocket Pass Manager app screenshot, list of credentials." }
 wordmark: ../../assets/projects/ppm-logo-light.svg
 links:
-  - { label: Visit website, href: "https://www.pocketpassmanager.com", primary: true }
-  - { label: See case study, href: /pages/pocket-pass-manager-case-study/ }
+  - { label: See case study, href: /pages/pocket-pass-manager-case-study/, primary: true }
+  - { label: Visit website, href: "https://www.pocketpassmanager.com" }
