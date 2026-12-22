@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import PhoneShot from '../../../components/PhoneShot.astro';
 import LinkList from '../../../components/LinkList.astro';
+import privacy_report from '../../../assets/pocket-pass-manager/privacy-report.png';
 import browser_qr from '../../../assets/pocket-pass-manager/browser-qr.png';
 import browser_login from '../../../assets/pocket-pass-manager/browser-login.png';
 const description = 'How Pocket Pass Manager keeps your passwords on your iPhone, and what I had to work out without a cloud.';
@@ -41,20 +42,19 @@ const links = [
     </div>
 
     <div class="container-fluid container-narrow">
-      <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="privacy-report" alt="App Privacy Report on the iPhone, showing which domains Pocket Pass Manager has contacted." /></div>
-        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
-<h2>What you gain by having no server</h2>
+      <div class="row"><div class="col-12">
+        <h2>What you gain by having no server</h2>
 <p>Your passwords live in one encrypted file on your iPhone. There’s no account, and the app makes no internet connections of its own. You can check that yourself: turn on App Privacy Report in the iPhone’s Privacy & Security settings, use the app for a few days, and look at which domains it has contacted.</p>
-        </div>
-      </div>
+        <figure class="report"><Image src={privacy_report} alt="App Privacy Report for Pocket Pass Manager, listing one domain: sandbox.itunes.apple.com." class="framed" widths={[440, 920]} sizes="440px" />
+        <figcaption class="annotation mt-3">App Privacy Report on my iPhone. The only domain is Apple’s in-app purchase service. It’s the sandbox address because this is a test build.</figcaption></figure>
+      </div></div>
     </div>
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
         <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="vault" alt="List of logins in Pocket Pass Manager. Some rows carry a Google or Apple badge." /></div>
         <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
-<p>About a year after my post, LastPass reported that someone had copied a backup of its customers' vaults. The passwords inside were encrypted, but whoever has a copy can keep guessing master passwords for as long as they like. That’s the risk of keeping everyone’s vaults in one place. I don’t have such a place. To get your vault, someone has to come after your phone or your backup.</p>
+<p>About a year after my post, LastPass reported that someone had copied a backup of its customers’ vaults. The passwords inside were encrypted, but whoever has a copy can keep guessing master passwords for as long as they like. That’s the risk of keeping everyone’s vaults in one place. I don’t have such a place. To get your vault, someone has to come after your phone or your backup.</p>
 <p>What I hadn’t avoided was the work a server does. It gets your passwords back when you lose your phone, it delivers what you share, and it puts your logins on your laptop. I had to find another way to do each of those.</p>
         </div>
       </div>

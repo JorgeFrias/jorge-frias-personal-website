@@ -1,5 +1,5 @@
 ---
-// Shows src/assets/pocket-pass-manager/<name>.png (or .mp4). Until that file exists, a labelled placeholder.
+// Shows src/assets/pocket-pass-manager/<name>.png (or .mp4).
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 interface Props { name: string; alt: string }
@@ -11,5 +11,4 @@ const video = videos[`../assets/pocket-pass-manager/${name}.mp4`];
 // #t=0.001 makes Safari on iPhone show a frame before playback
 ---
 {video ? <video src={`${video}#t=0.001`} aria-label={alt} class="device-screenshot device-corner framed" controls muted loop playsinline preload="metadata" />
-  : image ? <Image src={image} alt={alt} class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" />
-  : <div class="device-screenshot device-corner shot-placeholder"><strong>Screenshot to come</strong><span>{alt}</span></div>}
+  : <Image src={image} alt={alt} class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" />}
