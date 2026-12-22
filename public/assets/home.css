@@ -61,8 +61,10 @@
 .repo:hover{background:var(--surface-2)}
 .repo h4{margin:0;font-size:18px;font-weight:500;line-height:1.25;letter-spacing:-.02em}
 .repo p{margin:8px 0 24px;color:var(--text-dim);font-size:var(--fs-small)}
-.repo .mono{display:flex;justify-content:space-between;margin-top:auto;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
-.repo .mono::after{content:"\2197"}
+.repo .mono{display:flex;align-items:center;justify-content:space-between;margin-top:auto;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
+/* same arrow and hover lean as the link pills */
+.repo .mono::after{content:"\2197";font:500 var(--fs-small)/1 var(--sans);color:var(--text)}
+@media(prefers-reduced-motion:no-preference){.repo .mono::after{transition:transform 300ms ease-in-out}.repo:is(:hover,:focus-visible) .mono::after{transform:translate(2px,-2px)}}
 @media(min-width:900px){.repos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 
 /* photography: a swipeable strip, like the film stocks catalogue; photos keep their own shape */
