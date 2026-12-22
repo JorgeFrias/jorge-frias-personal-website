@@ -11,4 +11,4 @@ tags: [Product design, AI aggregator, Photography, Web]
 shot: { src: ../../assets/projects/portfolio-pmf-web.webp, alt: "PimpMyFuji home page: Make it yours.", web: true }
 wordmark: ../../assets/projects/pimpmyfuji-wordmark.png
 links:
-  - { label: Visit website, href: "https://pimpmyfuji.com", primary: true }
+  - { label: Visit website, href: "https://pimpmyfuji.com" }
