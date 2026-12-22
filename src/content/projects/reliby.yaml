@@ -11,4 +11,4 @@ tags: [Product design, User research, AR, iOS]
 shot: { src: ../../assets/projects/portfolio-reliby-heading.png, alt: "Reliby app screenshot. Woman virtually trying on some glasses." }
 icon: ../../assets/projects/reliby-icon.png
 links:
-  - { label: See case study, href: /pages/reliby-case-study/ }
+  - { label: See case study, href: /pages/reliby-case-study/, primary: true }
