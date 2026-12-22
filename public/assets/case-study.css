@@ -79,8 +79,8 @@ main li+li{margin-top:10px}
 /* app screens */
 .device-screenshot{max-width:min(60vw,340px);margin-inline:auto}
 .device-corner{border-radius:28px}
-.container-fluid img.framed{border:1px solid var(--line)}
-.container-fluid img.device-corner.framed{border-radius:28px}
+.container-fluid :is(img,video).framed{border:1px solid var(--line)}
+.container-fluid :is(img,video).device-corner.framed{border-radius:28px}
 @media(max-width:767px){.with-shot{row-gap:32px}}
 .shot-placeholder{aspect-ratio:1320/2868;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px;text-align:center;font-size:14px;line-height:1.4;color:var(--text-dim);background:var(--surface);border:1px dashed var(--text-dim)}
 .shot-placeholder strong{font-weight:500;color:var(--text)}

@@ -66,13 +66,21 @@ const links = [
 <p>The vault is a SQLCipher database, encrypted with AES-256. I could have encrypted each password separately, but then every new field is one more thing I could forget. This way the whole file is unreadable, down to the names of the tables.</p>
 <p>The key comes from your master password, and I made that slow on purpose: 256,000 rounds of PBKDF2 for each guess. It helps, but it won’t save a bad password.</p>
 <p>If you had to type a long password every time, you’d pick a short one. So the app keeps it in the iOS Keychain and lets Face ID stand in for it. That’s a compromise. Face ID is a check my app makes before it opens the vault. iOS protects the stored password with the phone’s own lock, but doesn’t tie it to your face, so on a hacked iPhone that check is weaker.</p>
-<p>The app locks whenever you leave it. It closes the vault and clears the lists from memory, but if you had a login open, that one stays. I did this on purpose. Most of the time you’re copying a username, switching apps, pasting it and coming back for the password. If I made that annoying, people would paste their passwords into Notes.</p>
       </div></div>
     </div>
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="recovery-code" alt="Backup screen showing the recovery code to write down." /></div>
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="app-switcher" alt="The iPhone app switcher. Pocket Pass Manager shows only a lock, not what was open." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
+<p>The app locks whenever you leave it. It closes the vault and clears the lists from memory, but if you had a login open, that one stays. I did this on purpose. Most of the time you’re copying a username, switching apps, pasting it and coming back for the password. If I made that annoying, people would paste their passwords into Notes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="recovery-code" alt="Recovery code sheet from a test vault, with a warning that backups can’t be restored without the code." /></div>
         <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
 <h2>Losing your phone</h2>
 <p>With no server, a lost phone and no backup means your passwords are gone. I can’t reset anything, because I never had it.</p>
@@ -83,7 +91,7 @@ const links = [
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="safety-code" alt="The 12-digit safety code to compare with a friend." /></div>
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="safety-code" alt="A contact card: a QR code to scan, with the 12-digit safety code under it." /></div>
         <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <h2>Sharing a password</h2>
 <p>Normally a server tells your app which encryption key belongs to your friend. Without one, you have to check it yourselves. You scan your friend’s contact card, then compare a 12-digit code in person or on a call, like the safety numbers in Signal.</p>
@@ -174,6 +182,14 @@ const links = [
 <h2>Designing for quick visits</h2>
 <p>The interaction design took a lot of care, and I think it shows. Most password managers don’t seem to give it much thought.</p>
 <p>You open a password manager in the middle of doing something else, so the app should get you back to it quickly. Every item opens in the same kind of sheet, with the things you’re most likely to copy at the bottom, where your thumb is. Tap a field and it’s copied. Drag the sheet up if you need the rest.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="come-back" alt="Recording: a login is open, the app goes to the background, and after Face ID the same login is still open." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <p>In an early build of version 3, switching to another app closed that sheet. You copied the username, pasted it, came back for the password, and had to find the login again. Now the sheet is still there after Face ID, at the same size.</p>
         </div>
       </div>
@@ -181,8 +197,8 @@ const links = [
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="card-flip" alt="Recording: a payment card grows as the sheet is dragged up, then turns over." /></div>
-        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
+        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="card-flip" alt="Recording: a payment card grows as the sheet is dragged up, then turns over." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
 <p>A payment card is drawn as a card, and it grows with your finger as you drag the sheet up. Tap it to see the number, and tap again to turn it over for the security code.</p>
         </div>
       </div>
@@ -190,8 +206,8 @@ const links = [
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-0 my-auto"><PhoneShot name="card" alt="A payment card with its number shown in orange digits and copy buttons under it." /></div>
-        <div class="col-12 col-md-8 order-0 order-md-1 my-auto">
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="card" alt="A payment card with its number shown in orange digits and copy buttons under it." /></div>
+        <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <p>Passwords are shown with the digits in orange and the symbols in blue, so you can read one out without mixing up a zero and an O.</p>
         </div>
       </div>
@@ -199,7 +215,7 @@ const links = [
 
     <div class="container-fluid container-narrow">
       <div class="row with-shot">
-        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="unlock-vault" alt="Unlock your vault screen, asking for the master password." /></div>
+        <div class="col-12 col-md-4 order-1 order-md-1 my-auto"><PhoneShot name="unlock-vault" alt="Welcome back screen, asking for the master password once and saying the data is still there." /></div>
         <div class="col-12 col-md-8 order-0 order-md-0 my-auto">
 <h2>The worst moment had nothing to do with encryption</h2>
 <p>It came while I was building version 3. I moved the app to another Apple developer account, and that changed which Keychain items it was allowed to read. The vaults were fine, but the new builds couldn’t read the passwords that opened them.</p>
