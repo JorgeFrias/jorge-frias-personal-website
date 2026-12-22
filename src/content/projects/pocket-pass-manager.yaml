@@ -15,6 +15,5 @@ shot: { src: ../../assets/projects/portfolio-ppm-heading.png, alt: "Pocket Pass 
 icon: ../../assets/projects/ppm-icon.svg
 wordmark: ../../assets/projects/ppm-wordmark-light.svg
 links:
-  - { label: See case study, href: /pages/pocket-pass-manager-case-study/ }
   - { label: Visit website, href: "https://www.pocketpassmanager.com", primary: true }
-  - { label: Download the app, href: "https://apps.apple.com/app/pocket-pass-manager/id1563839314" }
+  - { label: See case study, href: /pages/pocket-pass-manager-case-study/ }
