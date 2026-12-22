@@ -53,7 +53,7 @@ French, basic Interviewed branch staff about the loans tool.`;
 <p>After I closed Reliby, the startup I built with my dad, I had to look for a job. I had done product, engineering and design there, and I was sure I could be useful to someone. I sent hundreds of applications and got almost no interviews.</p>
 <p>So I automated it. I forked an open-source bot that filled in LinkedIn’s Easy Apply forms. The code was a mess, so I cleaned up large parts of it, and then I added an LLM that answered the questions from what I had written about myself.</p>
 <p>Fewer than one in a hundred of its applications led to an interview. When you apply to thousands of jobs, that’s still a lot of calls. But they were often for jobs that didn’t suit me, and I kept missing the ones that did. I call it a failure because of all the rest: thousands of applications that probably no recruiter ever read.</p>
-<p>I don’t recommend the bot anymore. The Resume Monster is what I built after it. This is how it works, including the parts I haven’t solved.</p>
+<p>I don’t recommend the bot anymore. The Resume Monster is what I built after it. This is how it works and where it falls short.</p>
       </div></div>
       <div class="row"><div class="col-12">
         <a class="promo" href="https://github.com/JorgeFrias/LinkedIn-GPT-EasyApplyBot" target="_blank" rel="noopener">
@@ -91,7 +91,7 @@ French, basic Interviewed branch staff about the loans tool.`;
         </div>
       </div>
       <div class="row"><div class="col-12">
-<p>So I made the ugliest resume I could, in a plain text editor, and put the common words from the job ad in it. I started getting calls, some from companies I had never heard of, and in the end I got a job I love. That’s one person’s job search and not a study, but it was enough to change what I was building.</p>
+<p>So I made the ugliest resume I could, in a plain text editor, and put the common words from the job ad in it. I started getting calls, some from companies I had never heard of, and in the end I got a job I love. That’s only my own job search, but it was enough to change what I was building.</p>
       </div></div>
     </div>
 
@@ -100,7 +100,7 @@ French, basic Interviewed branch staff about the loans tool.`;
         <h2>From a favour to a product</h2>
 <p>I became the person friends and family asked about their resumes. I rewrote them by hand, which is slow, so I began writing scripts. The first commit, from November 2023, describes itself as “a bunch of untested, copy/pasted, slightly modified code”. It took until March 2024 to download a finished file, and that commit just says “IT WORKS!”.</p>
 <p>Then friends of friends wanted to use it. It was a side project, and for most of a year I hardly touched it. I opened it to everyone in May 2026.</p>
-<p>It doesn’t apply to jobs for you. I had already tried that.</p>
+<p>It doesn’t apply to jobs for you, because I had already tried that.</p>
       </div></div>
     </div>
 
@@ -139,8 +139,8 @@ French, basic Interviewed branch staff about the loans tool.`;
     <div class="container-fluid container-narrow">
       <div class="row"><div class="col-12">
         <h2>Can it make things up?</h2>
-<p>Yes, a little. The model works from your vault, and its instructions tell it not to invent jobs, facts or numbers. But those are only instructions. Nothing checks the finished resume against your vault.</p>
-<p>The skills list is the weakest part. It can include a skill from the ad that you probably have, given your background, even if you never wrote it down. It also likes to add things like teamwork and communication.</p>
+<p>Yes, a little. The model works from your vault, and its instructions tell it not to invent jobs, facts or numbers. But those are only instructions, and nothing checks the finished resume against your vault.</p>
+<p>The skills list is the weakest part. It can include a skill from the ad that you probably have, given your background, even if you never wrote it down. It also tends to add things like teamwork and communication.</p>
 <p>So read the resume before you send it, and start with the skills. You’re the one who has to explain it in the interview.</p>
       </div></div>
     </div>
@@ -149,7 +149,7 @@ French, basic Interviewed branch staff about the loans tool.`;
       <div class="row"><div class="col-12">
         <h2>Where your resume goes</h2>
 <p>The free ATS checker reads your file in memory and throws it away. You don’t need an account, and nothing goes to an AI company. The fit check runs on my server too.</p>
-<p>Tailoring is different. Your vault and the job ad go to OpenAI, and the vault, the ads and the finished resumes are stored in the app’s database. The <a href="https://theresume.monster/en/privacy-policy" target="_blank" rel="noopener">privacy policy</a> covers this, and the logs kept for debugging.</p>
+<p>When you tailor a resume, your vault and the job ad do go to OpenAI. The app also stores your vault, the ads and the finished resumes in its database. The <a href="https://theresume.monster/en/privacy-policy" target="_blank" rel="noopener">privacy policy</a> covers this, and the logs kept for debugging.</p>
       </div></div>
     </div>
 
@@ -157,9 +157,9 @@ French, basic Interviewed branch staff about the loans tool.`;
       <div class="row"><div class="col-12">
         <h2>Does it work?</h2>
 <p>It worked for me, and for the friends I helped. I can’t tell you how many more interviews it will get you, because the app doesn’t ask people what happened next.</p>
-<p>The ATS checker is my model of how these systems misread a resume, and I haven’t tested it against a real one. It misses things. It gave the two-column resume on this page full marks for its layout.</p>
+<p>The ATS checker is my model of how these systems misread a resume, and I haven’t tested it against a real one. It does miss things: it gave the two-column resume on this page full marks for its layout.</p>
 <p>There are simpler limits too. It has one layout, on US Letter paper. It only reads PDFs, and not scanned ones. And if you don’t have the experience a job asks for, a better resume won’t fix that.</p>
-<p>What it does well is the slow part: going through everything you’ve done, choosing what matters for one job, and saying it in words the recruiter will search for. I used to do that by hand.</p>
+<p>What it does well is the slow part I used to do by hand. It goes through everything you’ve done and picks what matters for one job, in words the recruiter will search for.</p>
       </div></div>
     </div>
 
