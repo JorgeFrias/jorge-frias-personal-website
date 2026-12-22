@@ -132,7 +132,16 @@ French, basic Interviewed branch staff about the loans tool.`;
         <h2>Fitting it on one page</h2>
 <p>This took several attempts. An LLM writes text without knowing how much room it takes on the page.</p>
 <p>At first I filled in a Word template and converted it to PDF with LibreOffice. When the text ran over, my idea was to ask the model to shorten it. I built that step and never put it to use. Now code estimates how full the page is, makes up to three test versions and trims them by fixed rules.</p>
-<p>In September 2026 I replaced Word with Typst, which makes the PDF in under 30 milliseconds. The layout is plain on purpose, with one column and ordinary headings, so the text comes out in the order you’d read it.</p>
+<p>In September 2026 I replaced Word with Typst, which makes the PDF in under 30 milliseconds.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Why the layout is so plain</h2>
+<p>For an ATS, the layout matters as much as the words. The software has to find your jobs, dates and skills in the text it takes out of the PDF. If that text is out of order, good experience is hard to find, however well you wrote it.</p>
+<p>In the two-column example above, the dates of a job ended up next to “Spanish, native”. Headings can go wrong too. A person understands “Where I’ve made an impact”, but software looking for “Work experience” may not.</p>
+<p>So every resume has one column, ordinary headings, and no tables or graphics. The text comes out in the order you’d read it. It won’t win a design prize, and that’s fine.</p>
       </div></div>
     </div>
 
