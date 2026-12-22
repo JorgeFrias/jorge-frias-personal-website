@@ -1,4 +1,4 @@
-order: 4
+order: 2
 name: Pocket Pass Manager
 brand: "#ffd527"
 status: Active
@@ -12,8 +12,7 @@ description:
     so I could keep the app going without charging a subscription.
 tags: [Product design, Encryption, SwiftUI, iOS]
 shot: { src: ../../assets/projects/portfolio-ppm-heading.png, alt: "Pocket Pass Manager app screenshot, list of credentials." }
-icon: ../../assets/projects/ppm-icon.svg
-wordmark: ../../assets/projects/ppm-wordmark-light.svg
+wordmark: ../../assets/projects/ppm-logo-light.svg
 links:
   - { label: Visit website, href: "https://www.pocketpassmanager.com", primary: true }
-  - { label: Download the app, href: "https://apps.apple.com/app/pocket-pass-manager/id1563839314" }
+  - { label: See case study, href: /pages/pocket-pass-manager-case-study/ }

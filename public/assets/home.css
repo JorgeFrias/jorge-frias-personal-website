@@ -21,7 +21,11 @@
 .works{list-style:none;margin:0;align-items:stretch}
 .work{flex:none;width:min(84vw,400px);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line)}
 /* brand header: the product's logo on a glow of its own colour, in the site's footer style */
-.work-brand{display:flex;align-items:center;justify-content:center;height:220px;padding:32px;background:radial-gradient(70% 90% at 50% 130%,color-mix(in srgb,var(--brand) 85%,transparent),transparent 75%),var(--surface-2);border-bottom:1px solid var(--line)}
+.work-brand{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;height:220px;padding:32px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+/* the glow lives on its own layer so hover can grow and brighten it smoothly (gradients don't transition) */
+.work-brand::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 50% 130%,color-mix(in srgb,var(--brand) 85%,transparent),transparent 75%);transform-origin:50% 100%;transition:transform .4s cubic-bezier(.65,0,.35,1),filter .4s cubic-bezier(.65,0,.35,1)}
+.work:hover .work-brand::before{transform:scale(1.5,1.6);filter:brightness(1.4) saturate(1.3)}
+@media(prefers-reduced-motion:reduce){.work-brand::before{transition:none}}
 .work-text{flex:1;display:flex;flex-direction:column;padding:24px}
 /* status reads like the section eyebrows */
 .status{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-bottom:16px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim)}
@@ -29,7 +33,7 @@
 .status.on::before{background:var(--b2)}
 .work-head{display:flex;align-items:center;gap:12px}
 .work-head img{width:64px;height:64px;border-radius:14px}
-.work-head img.logo{width:auto;height:auto;max-width:280px;max-height:34px;border-radius:0;display:block}
+.work-head img.logo{width:auto;height:auto;max-width:min(300px,calc(84vw - 66px));max-height:34px;border-radius:0;display:block}
 .work-head img.logo.tall{max-height:72px}
 /* a wordmark beside an app icon reads like a project name */
 .work-head img + h3{min-width:0}

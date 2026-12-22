@@ -1,0 +1,14 @@
+---
+// Shows src/assets/pocket-pass-manager/<name>.png. If <name>.mp4 exists too, shows the video with the png as its poster.
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { name: string; alt: string }
+const { name, alt } = Astro.props;
+const images = import.meta.glob<ImageMetadata>('../assets/pocket-pass-manager/*.png', { eager: true, import: 'default' });
+const videos = import.meta.glob<string>('../assets/pocket-pass-manager/*.mp4', { eager: true, import: 'default', query: '?url' });
+const image = images[`../assets/pocket-pass-manager/${name}.png`];
+const video = videos[`../assets/pocket-pass-manager/${name}.mp4`];
+const poster = video && (await getImage({ src: image, width: 660 })).src;
+---
+{video ? <video src={video} poster={poster} width={image.width} height={image.height} aria-label={alt} class="device-screenshot device-corner framed" controls muted loop playsinline preload="none" />
+  : <Image src={image} alt={alt} class="device-screenshot device-corner framed" widths={[340, 680]} sizes="340px" />}
