@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import LinkList from '../../../components/LinkList.astro';
 import two_column from '../../../assets/resume-monster/two-column-resume.png';
+import bot from '../../../assets/resume-monster/linkedin-gpt.png';
 import demo_frame from '../../../assets/resume-monster/demo.png';
 import demo from '../../../assets/resume-monster/demo.mp4?url';
 const poster = (await getImage({ src: demo_frame, width: 1280 })).src;
@@ -23,7 +24,6 @@ const links = [
   { href: 'https://theresume.monster/en/ats', title: 'Free ATS checker', text: 'Compares your headings and keywords with a job ad. No account needed.' },
   { href: 'https://theresume.monster/en/why-the-resume-monster', title: 'Why The Resume Monster', text: 'My letter about the job search that started it.' },
   { href: 'https://theresume.monster/en/enterprise', title: 'For companies', text: 'Job-search support that employers can give to people they let go.' },
-  { href: 'https://github.com/JorgeFrias/LinkedIn-GPT-EasyApplyBot', title: 'The bot', text: 'The code is still on GitHub, with a note on why I don’t recommend it.' },
 ];
 // Exactly what pdfplumber (the library the ATS checker uses) reads from the resume pictured next to it.
 const extracted = `User research Product Manager, Northwind Travel
@@ -54,6 +54,19 @@ French, basic Interviewed branch staff about the loans tool.`;
 <p>So I automated it. I forked an open-source bot that filled in LinkedIn’s Easy Apply forms. The code was a mess, so I cleaned up large parts of it, and then I added an LLM that answered the questions from what I had written about myself.</p>
 <p>Fewer than one in a hundred of its applications led to an interview. When you apply to thousands of jobs, that’s still a lot of calls. But they were often for jobs that didn’t suit me, and I kept missing the ones that did. I call it a failure because of all the rest: thousands of applications that probably no recruiter ever read.</p>
 <p>I don’t recommend the bot anymore. The Resume Monster is what I built after it. This is how it works, including the parts I haven’t solved.</p>
+      </div></div>
+      <div class="row"><div class="col-12">
+        <a class="promo" href="https://github.com/JorgeFrias/LinkedIn-GPT-EasyApplyBot" target="_blank" rel="noopener">
+          <div class="promo-text">
+            <p class="mono eyebrow">Open source</p>
+            <h4>LinkedIn GPT</h4>
+            <p>The bot, with a note on why I stopped recommending it.</p>
+            <span class="pill primary">See it on GitHub</span>
+          </div>
+          <div class="promo-media" aria-hidden="true">
+            <Image src={bot} alt="" style="object-position:50% 20%" widths={[420, 585]} sizes="(min-width:900px) 420px, 100vw" />
+          </div>
+        </a>
       </div></div>
     </div>
 
