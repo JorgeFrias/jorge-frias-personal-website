@@ -9,6 +9,7 @@ import banner from '../assets/home/film-sims-banner.jpg';
 import hero from '../assets/home/jorge-frias-portrait.jpg';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const repos = (await getCollection('repos')).sort((a, b) => a.data.order - b.data.order);
 
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/home/photography/*.jpeg', { eager: true });
 const photo = (n: string) => imgs[`../assets/home/photography/jorge-frias-${n}.jpeg`].default;
@@ -115,8 +116,19 @@ const jsonLd = {
     <p class="lede">With AI, much of that is now feasible, and the results are far better. A skill can capture how good work gets done, and Claude follows it in every team that uses it, from product design and management to support and even sales. People still make the calls, and AI makes the good habits the default.</p>
     <p class="lede">I don't think AI means you can let most of your people go and get the same work done. We're not there. What it does is make products and processes possible that weren't before.</p>
     <p class="lede">My own skills are public. They're what I use to build side projects like this website.</p>
+    <h3 class="subhead">Open source. <span>Tools I made or adapted for my own use.</span></h3>
+    <ul class="repos" role="list">
+      {repos.map(({ data: r }) => (
+        <li>
+          <a class="repo" href={r.href} target="_blank" rel="noopener">
+            <h4>{r.name}</h4>
+            <p>{r.description}</p>
+            <span class="mono">{r.language}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
     <p class="cta">
-      <a class="pill" href="https://github.com/JorgeFrias/jorge-agent-skills" target="_blank" rel="noopener"><Icon name="terminal" />My AI skills</a>
       <a class="pill" href="https://github.com/JorgeFrias" target="_blank" rel="noopener"><Icon name="github" />github.com/JorgeFrias</a>
     </p>
   </section>

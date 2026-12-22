@@ -20,4 +20,15 @@ const projects = defineCollection({
     })).min(1),
   }),
 });
-export const collections = { projects };
+
+const repos = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/repos' }),
+  schema: z.object({
+    order: z.number().int(),
+    name: z.string(),
+    description: z.string(),
+    language: z.string(),
+    href: z.url(),
+  }),
+});
+export const collections = { projects, repos };

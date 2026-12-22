@@ -55,6 +55,16 @@
 .work .pill{min-height:40px;padding:0 16px}
 @media(min-width:900px){.work{width:420px}.work-brand{height:240px}}
 
+/* open source: text-only cards, the whole card is the link */
+.repos{list-style:none;display:grid;gap:12px}
+.repo{height:100%;display:flex;flex-direction:column;padding:24px;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:background var(--ease)}
+.repo:hover{background:var(--surface-2)}
+.repo h4{margin:0;font-size:18px;font-weight:500;line-height:1.25;letter-spacing:-.02em}
+.repo p{margin:8px 0 24px;color:var(--text-dim);font-size:var(--fs-small)}
+.repo .mono{display:flex;justify-content:space-between;margin-top:auto;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
+.repo .mono::after{content:"\2197"}
+@media(min-width:900px){.repos{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+
 /* photography: a swipeable strip, like the film stocks catalogue; photos keep their own shape */
 .carousel{margin-top:32px;--inset:max(var(--gutter),calc((100vw - 1376px)/2 + var(--gutter)));margin-inline:calc(50% - 50vw)}
 .car-nav{display:none;justify-content:flex-end;gap:8px;padding-right:var(--inset);margin-bottom:16px}
