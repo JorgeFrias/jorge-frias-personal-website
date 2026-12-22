@@ -1,5 +1,5 @@
 order: 1
 name: Automated App Store Screenshots
 description: A guide and a template for making App Store screenshots in SwiftUI. One command renders them in every language and device size. I use it for Pocket Pass Manager.
-language: Swift
+tag: Swift
 href: https://github.com/JorgeFrias/Automated-AppStore-Screenshots_How-To
