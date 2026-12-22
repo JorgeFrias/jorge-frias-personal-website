@@ -27,7 +27,7 @@ const repos = defineCollection({
     order: z.number().int(),
     name: z.string(),
     description: z.string(),
-    language: z.string(),
+    tag: z.string(),
     href: z.url(),
   }),
 });
