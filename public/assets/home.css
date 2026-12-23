@@ -82,6 +82,10 @@
 .carousel{margin-top:32px;--inset:max(var(--gutter),calc((100vw - 1376px)/2 + var(--gutter)));margin-inline:calc(50% - 50vw)}
 .car-nav{display:none;justify-content:flex-end;gap:8px;padding-right:var(--inset);margin-bottom:16px}
 /* with arrows shown, they fill the space under the heading */
+/* a lead link sits on the left of that row, and stays on touch screens, where the arrows go */
+.car-nav.has-lead{display:flex;align-items:center;padding-left:var(--inset)}
+.has-lead .pill{margin-right:auto}
+@media not all and (hover:hover) and (pointer:fine){.has-lead button{display:none}}
 @media(hover:hover) and (pointer:fine){.car-nav{display:flex}.carousel{margin-top:0}}
 .car-nav button{width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);color:var(--text);font:inherit;font-size:18px;cursor:pointer;transition:background var(--ease),opacity var(--ease)}
 .car-nav button:hover:not(:disabled){background:var(--surface-2)}

@@ -3,7 +3,8 @@ interface Props { label: string; prevLabel: string; nextLabel: string; as?: 'ul'
 const { label, prevLabel, nextLabel, as: Tag = 'div', class: cls } = Astro.props;
 ---
 <div class="carousel">
-  <div class="car-nav">
+  <div class:list={['car-nav', { 'has-lead': Astro.slots.has('lead') }]}>
+    <slot name="lead" />
     <button type="button" class="car-prev" aria-label={prevLabel}>&larr;</button>
     <button type="button" class="car-next" aria-label={nextLabel}>&rarr;</button>
   </div>

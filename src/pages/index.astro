@@ -120,6 +120,7 @@ const jsonLd = {
     <p class="lede">My own skills are public. They're what I use to build side projects like this website.</p>
     <h3 class="subhead">Open source. <span>Ideas and tools to share.</span></h3>
     <Carousel as="ul" class="repos" label="Open source projects" prevLabel="Previous open source projects" nextLabel="Next open source projects">
+      <a slot="lead" class="pill" href="https://github.com/JorgeFrias" target="_blank" rel="noopener"><Icon name="github" />github.com/JorgeFrias</a>
       {repos.map(({ data: r }) => (
         <li>
           <a class="repo" href={r.href} target="_blank" rel="noopener">
@@ -137,9 +138,6 @@ const jsonLd = {
         </li>
       ))}
     </Carousel>
-    <p class="cta">
-      <a class="pill" href="https://github.com/JorgeFrias" target="_blank" rel="noopener"><Icon name="github" />github.com/JorgeFrias</a>
-    </p>
   </section>
 
   <section id="photography" class="sec wrap">
