@@ -3,3 +3,5 @@ name: LinkedIn GPT
 description: A bot that applies to LinkedIn jobs and answers the application questions with AI. I no longer recommend it, because tailoring your resume works much better.
 tag: Python
 href: https://github.com/JorgeFrias/LinkedIn-GPT-EasyApplyBot
+images:
+  - ../../assets/resume-monster/linkedin-gpt.png

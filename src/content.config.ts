@@ -23,12 +23,14 @@ const projects = defineCollection({
 
 const repos = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/repos' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     order: z.number().int(),
     name: z.string(),
     description: z.string(),
     tag: z.string(),
     href: z.url(),
+    // one picture fills the card's media side, several stand in a row, none shows the brand gradient
+    images: z.array(image()).default([]),
   }),
 });
 export const collections = { projects, repos };
