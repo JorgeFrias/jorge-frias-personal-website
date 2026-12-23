@@ -105,7 +105,8 @@
 
 /* coming soon: a shorter promo card without a link, with a sample recipe on the PimpMyFuji red */
 .soon{margin-top:12px}
-.soon .promo-text p:last-child{margin-bottom:0}
+.soon .pill{background:var(--surface-2);color:var(--text-dim);cursor:default;transform:none}
+.soon .pill::after{content:none}
 .soon .promo-media{contain:size;padding:28px 28px 0;overflow:hidden;background:radial-gradient(90% 120% at 80% 110%,#e0401c,transparent 80%),var(--surface-2)}
 .soon dl{min-height:100%;margin:0 auto;max-width:360px;padding:8px 20px;border-radius:14px 14px 0 0;background:var(--bg);border:1px solid var(--line);border-bottom:0}
 .soon dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
