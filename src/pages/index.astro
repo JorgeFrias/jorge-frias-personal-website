@@ -167,5 +167,17 @@ const jsonLd = {
         <Image src={banner} width={1000} height={667} alt="" widths={[500, 1000]} sizes="(min-width:900px) 50vw, 100vw" />
       </div>
     </a>
+    <div class="promo soon">
+      <div class="promo-text">
+        <p class="mono eyebrow status on">Coming soon</p>
+        <h4>Fuji JPEG Recipe Reader</h4>
+        <p>Open a JPEG from a Fujifilm camera and see the recipe behind it, from the film simulation to the grain and white balance. A PimpMyFuji project.</p>
+      </div>
+      <div class="promo-media" aria-hidden="true">
+        <dl class="mono">
+          {[['Film simulation', 'Classic Chrome'], ['Grain effect', 'Weak, small'], ['White balance', 'Daylight'], ['Highlight', '-1'], ['Shadow', '+1'], ['Color', '+2']].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </div>
   </section>
 </BaseLayout>

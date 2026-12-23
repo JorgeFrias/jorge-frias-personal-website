@@ -69,7 +69,7 @@ a.pill:is([href^="/"],[href^="#"]):not([href="/"],[href="/#work"])::after{conten
 
 /* promo card: text beside a picture, the whole card is the link */
 .promo{display:grid;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit;transition:background var(--ease)}
-.promo:hover{background:var(--surface-2)}
+a.promo:hover{background:var(--surface-2)}
 .promo .pill{min-height:40px;padding:0 16px}
 .promo .pill::after{content:"\2192";margin-left:.4em}
 .promo[target="_blank"] .pill::after{content:"\2197"}

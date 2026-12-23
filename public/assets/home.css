@@ -102,3 +102,14 @@
 /* photography: wide banner for the Capture One film styles */
 .subhead{margin:72px 0 24px;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .subhead span{color:var(--text-dim)}
+
+/* coming soon: a shorter promo card without a link, with a sample recipe on the PimpMyFuji red */
+.soon{margin-top:12px}
+.soon .promo-text p:last-child{margin-bottom:0}
+.soon .promo-media{contain:size;padding:28px 28px 0;overflow:hidden;background:radial-gradient(90% 120% at 80% 110%,#e0401c,transparent 80%),var(--surface-2)}
+.soon dl{min-height:100%;margin:0 auto;max-width:360px;padding:8px 20px;border-radius:14px 14px 0 0;background:var(--bg);border:1px solid var(--line);border-bottom:0}
+.soon dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+.soon dl div+div{border-top:1px solid var(--line)}
+.soon dt{color:var(--text-dim)}
+.soon dd{margin:0}
+@media(min-width:900px){.soon{margin-top:16px;height:auto;min-height:220px}.soon .promo-media{height:auto}.soon .promo-text{padding:32px 40px}.soon .promo-text h4{font-size:26px}}
