@@ -45,7 +45,7 @@
 .work .desc a{color:var(--text);text-decoration:underline;text-underline-offset:.15em}
 /* the whole card opens the primary action, like the presets banner; other links sit above it */
 .work{position:relative}
-.work .primary::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.work .primary::before{content:"";position:absolute;inset:0}
 .work .cta .pill:not(.primary),.work .desc a{position:relative;z-index:1}
 /* cards with a primary action are clickable as a whole */
 .work{transition:background var(--ease)}
