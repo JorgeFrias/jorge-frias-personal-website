@@ -1,0 +1,273 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import LinkList from '../../../components/LinkList.astro';
+import old_dashboard from '../../../assets/signinghub/old-dashboard.png';
+import old_new_workflow from '../../../assets/signinghub/old-new-workflow.png';
+import old_prepare_document from '../../../assets/signinghub/old-prepare-document.png';
+import dashboard from '../../../assets/signinghub/dashboard.png';
+import recipients from '../../../assets/signinghub/recipients.png';
+import add_fields from '../../../assets/signinghub/add-fields.png';
+import sign_dialog from '../../../assets/signinghub/sign-dialog.png';
+import documents_panel from '../../../assets/signinghub/documents-panel.png';
+import panel_desktop from '../../../assets/signinghub/panel-desktop.png';
+import panel_phone from '../../../assets/signinghub/panel-phone.png';
+import ai_tools from '../../../assets/signinghub/ai-tools.png';
+import ai_tool from '../../../assets/signinghub/ai-tool.png';
+import ai_result from '../../../assets/signinghub/ai-result.png';
+const title = 'Redesigning SigningHub, one thing at a time';
+const description = 'How a signing product that showed everything at once became one that shows you the next step, and why it has to last.';
+const url = 'https://jorgefrias.eu/pages/signinghub-case-study/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  url,
+  image: 'https://jorgefrias.eu/img/og/signinghub.jpg',
+  author: { '@type': 'Person', name: 'Jorge Frías', url: 'https://jorgefrias.eu/' },
+};
+const links = [
+  { href: 'https://www.signinghub.com', title: 'SigningHub', text: 'The product’s website.' },
+  { href: 'https://docs.ascertia.com/signinghub-releasenotes/release-versions/signinghub-v10.0', title: 'SigningHub 10 release notes', text: 'What changed in the first version of the redesign.' },
+];
+---
+<BaseLayout title="SigningHub Case Study | Jorge Frías" description={description} path="/pages/signinghub-case-study/" og={{ type: 'article', image: '/img/og/signinghub.jpg', imageWidth: 1200, imageHeight: 630, imageAlt: 'SigningHub case study: redesigning SigningHub, one thing at a time.' }} jsonLd={jsonLd} styles={['/assets/case-study.css']}>
+    <section class="case-hero wrap">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Work', href: '/#work' }, { label: 'SigningHub case study' }]} />
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <div class="case-cover screen" style="background-color:#005eff"><Image src={documents_panel} alt="SigningHub 10: a list of documents with the side panel open." widths={[640, 1280, 2200]} sizes="(min-width:900px) 1000px, 90vw" loading="eager" /></div>
+    </section>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+<p>SigningHub is Ascertia’s product for approving and signing documents, and it’s impressive how much it can do. It covers everything from a basic e-signature to a qualified one, which in the EU counts the same as signing by hand. It can run in the cloud or on a company’s own servers.</p>
+<p>I led the redesign for version 10: the navigation, the way every screen works, and the design system. It’s one of the projects I’m proudest of.</p>
+<p>I’m a fixer, and this is the kind of problem I like: something tangled, where you have to work out where everything goes, what makes sense and what you have to break.</p>
+<p>I wasn’t the product manager, but you can’t redesign something this size without making product decisions, so I was part of those too.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>A library with the books on the floor</h2>
+<p>Sending a document to be signed can be very simple, like one person signing one PDF. It can also be a long approval with reviewers, signing orders, certificates and an audit trail. Ascertia works with governments, banks and other highly regulated industries, so the complicated cases have to work.</p>
+<p>The product had grown for about ten years, mostly by adding what customers asked for. Each request made sense by itself, but together they no longer added up to one product. It felt like being handed a library with the books all over the floor. Everything was there, some of it twice, and you had to know where to look.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow shot-section">
+      <div>
+        <Image src={old_new_workflow} alt="The old New Workflow screen, with documents, recipients, roles and signing order on one page." class="framed" widths={[720, 1188]} sizes="(min-width:768px) 720px, 100vw" />
+        <p class="annotation mt-3">The old way to start. Documents, recipients, roles and signing order share one screen.</p>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+<p>We could improve this design step by step or start again. It had run out of room, and new colours wouldn’t change that, so I argued for starting again.</p>
+<p>Most people agreed, but change is hard, and it’s harder when it comes from someone new. Earning people’s trust was a big part of the job. It was worth it: my strongest relationships with the people I work with every day come from those early days.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Deciding what goes where</h2>
+<p>I worked on it alone at first. Before drawing screens, I tried to understand what people came to do, which features belonged together, and which ones most people would never open.</p>
+<p>I had to design for two people at the same time. One is opening SigningHub for the first time to sign a single PDF. The other is a power user getting a government budget signed, with a huge chain of reviewers, document access policies, due dates and some very odd fields.</p>
+<p>So the whole design follows one rule. The common task stays in the middle of the screen, and everything else is one step away, in a place you can predict. When you do need a rare option, it should be as easy to use as the main path.</p>
+<p>Then I built the design system, so every screen could be made from the same parts. It starts from the phone and works up, on an 8-pixel grid.</p>
+<p>The easiest way to show the result is to follow one document through it. The new screens you’ll see are design mockups, filled with placeholder content.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Starting</h2>
+<p>A dashboard should show the important things you need to do. The old one was full of buttons and links to everything else. It was really a starting point for navigation, and what you came to do got lost in it.</p>
+<p>So we fixed the navigation first. Documents, templates, settings and the other things scattered around the dashboard got their own sections in a navigation bar.</p>
+<p>That left the dashboard free for the questions people arrive with. What’s waiting for me to sign? How do I send something? What happened to the document I sent yesterday?</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-wide shot-section">
+      <div class="row with-shot">
+        <div class="col-12 col-md-6">
+          <Image src={old_dashboard} alt="The old dashboard, with status counters, a New Workflow button and columns of links." class="framed" widths={[640, 1280]} sizes="(min-width:1376px) 628px, (min-width:768px) 50vw, 100vw" />
+          <p class="annotation mt-3">Before. The dashboard was also the menu.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <Image src={dashboard} alt="The new dashboard, with a navigation bar, status counters, a Sign a document area and recent documents." class="framed" widths={[640, 1280]} sizes="(min-width:1376px) 628px, (min-width:768px) 50vw, 100vw" />
+          <p class="annotation mt-3">After. The menu moved to the side.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Thinking about paper</h2>
+<p>Uploading the documents and choosing who signs them used to happen on the same screen. To pull them apart, we asked what you’d do with a document on paper.</p>
+<p>First you print it. Then you work on it: you staple a few documents together and decide what goes in and what stays out. Only after that do you think about who it’s for. You work out how many copies you need, and whether it goes in an envelope or you can hand it over. If people have to sign in order, the envelope goes to the first person, who puts the document back in and passes it on to the next.</p>
+<p>People already do this on a computer too. You finish the document in Word, then you open your email, choose who gets it and tell them how to access it.</p>
+<p>So sending a document became four steps: documents, recipients, fields and send. Each one gets its own screen, and everything about the files themselves moved to the first. It looks nothing like paper, but you can guess what comes next because you’ve done it before.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Choosing who signs</h2>
+<p>For each recipient you see a name, an email and a role. Permissions, access and reminders are still there, behind buttons with words on them. In the old version they were icons, and you had to learn what each one meant.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-wide shot-section">
+      <div>
+        <Image src={recipients} alt="The new Recipients step: three people, each with a name, an email and a role." class="framed" widths={[640, 1280, 2560]} sizes="(min-width:1376px) 1280px, 100vw" />
+        <p class="annotation mt-3">The recipients step. One of four, with a screen to itself.</p>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Placing the fields</h2>
+<p>The old screen had a panel on each side, and the document got what was left in the middle. Now there’s one panel on the right, with a tab for recipients and a tab for pages.</p>
+<p>Every field works the same way. Click it and a menu opens with the most likely action at the top. Double-click and that action runs. Once you’ve learned it for a signature, you know it for a text box.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-wide shot-section">
+      <div class="row with-shot">
+        <div class="col-12 col-md-6">
+          <Image src={old_prepare_document} alt="The old Prepare Document screen, with a panel on each side of the document." class="framed" widths={[640, 1280]} sizes="(min-width:1376px) 628px, (min-width:768px) 50vw, 100vw" style="aspect-ratio:3024/1966;object-fit:cover;object-position:top" />
+          <p class="annotation mt-3">Before. A panel on each side.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <Image src={add_fields} alt="The new Add fields step, with one side panel and a menu open on a signature field." class="framed" widths={[640, 1280]} sizes="(min-width:1376px) 628px, (min-width:768px) 50vw, 100vw" />
+          <p class="annotation mt-3">After. Two panels became one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row with-shot">
+        <div class="col-12 col-md-6 my-auto">
+          <h2>Signing</h2>
+<p>When it’s your turn, you see your signature and a button to sign. The signing capacity, appearance and location sit under Options. Some people need those every day, and most never will.</p>
+        </div>
+        <div class="col-12 col-md-6 my-auto">
+          <div class="stage"><Image src={sign_dialog} alt="The signing dialog, with the signature in the middle and a Sign button." widths={[300, 600, 904]} sizes="(min-width:768px) 292px, 84vw" /></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Keeping track of it</h2>
+<p>The old product looked a lot like a spreadsheet. I kept the table, because people run their work from it, but made it much lighter.</p>
+<p>Click a document’s name and it opens. Click anywhere else on the row and a panel slides in with the rest: who has signed, who hasn’t, and a button to remind the person holding everything up. If you want more detail, it opens inside the same panel, so you never lose your place in the list.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-wide shot-section">
+      <div>
+        <Image src={documents_panel} alt="The document list with the side panel open, showing who has signed and who hasn’t." class="framed" widths={[640, 1280, 2560]} sizes="(min-width:1376px) 1280px, 100vw" />
+        <p class="annotation mt-3">One click on a row. The list stays where it was.</p>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Why the side panel is my favourite part</h2>
+<p>The old web app was made for desktop only. Phones had a separate mobile site with fewer features, and the iOS and Android apps had their own custom components. The same feature could be in a different place in each one, or missing.</p>
+<p>The panel is a narrow strip, about as wide as a phone. On a computer it slides in from the side, and on a phone it slides up from the bottom. The content is the same, so on the web it can be designed once and built once. The apps follow the same structure with each system’s own components: Apple’s on iOS and Material 3 on Android.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow shot-section">
+      <div class="row with-shot">
+        <div class="col-6 col-md-6">
+          <Image src={panel_desktop} alt="The fields panel on a computer." class="device-screenshot framed" widths={[340, 680]} sizes="340px" />
+          <p class="annotation mt-3 text-center">On a computer</p>
+        </div>
+        <div class="col-6 col-md-6">
+          <Image src={panel_phone} alt="The same fields panel on a phone." class="device-screenshot framed" widths={[340, 680]} sizes="340px" />
+          <p class="annotation mt-3 text-center">On a phone</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+<p>It didn’t start that way. In my first designs the panel was always open on a computer, even with nothing in it. Before the first release I changed it to slide in only when you ask for it. Now it works like the phone version, the list gets the whole screen, and when the panel opens you know where to look.</p>
+<p>This is where having been a developer helps me as a designer. A custom screen for every case might fit each one a little better, but someone has to build all of them and keep them working for years.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Then we added AI</h2>
+<p>SigningHub is full of long documents, so AI made sense. It was also a good test of the design, because I hadn’t drawn the panel with AI in mind.</p>
+<p>We worked on the product side before drawing any screens. Ideas came from people all around the company, and I wrote the user stories and helped work out which ones made sense.</p>
+<p>My favourite idea was to let each company make its own AI tools. Someone writes the instructions and the context once, and everyone in the company can use them. A bank could have a tool that reviews an agreement and checks that nothing is missing. A technical team could have one that checks a list of requirements. Today we’d probably call them skills, but skills weren’t a thing yet when we started.</p>
+<p>It fits the way people already use SigningHub. Someone defines the process, and everyone else follows it.</p>
+<p>Then we had to find a place for it. People want AI when they’re preparing or reviewing a document, so it belongs next to the document. The side panel already had a tab for recipients and a tab for pages. Now, if your company has AI turned on, there’s a third one.</p>
+<p>Inside, it’s made from the same lists and buttons as the rest of SigningHub. The tools are listed like the fields are, each with a short explanation. Pick one and the panel moves to a second view that tells you what it’s going to do. Run it and the result appears right there.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-wide shot-section">
+      <div>
+        <div class="stage stage-row" tabindex="0" role="group" aria-label="Three steps of the AI tab">
+          <Image src={ai_tools} alt="The AI tab in the side panel, listing four tools with a short explanation each." widths={[354, 708]} sizes="(min-width:768px) 28vw, 66vw" />
+          <Image src={ai_tool} alt="One tool open inside the panel, with a Back button and a Generate button." widths={[354, 708]} sizes="(min-width:768px) 28vw, 66vw" />
+          <Image src={ai_result} alt="The result in the same panel: a summary of a supplier agreement." widths={[354, 708]} sizes="(min-width:768px) 28vw, 66vw" />
+        </div>
+        <p class="annotation mt-3">The list of tools, one tool open, and its result.</p>
+      </div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+<p>In the old design there was no space for this, and it would probably have ended up in another pop-up. Here it looks like it was always part of the plan. I built the AI backend too, but that’s a different story.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>We can’t do this again soon</h2>
+<p>A change this big happens maybe once every ten years. If you move everything, you confuse the people who already know the product. That’s true for any established product, and even more for one used by governments, banks and other regulated services.</p>
+<p>That’s the biggest compromise in this design. Customers now have their own guides that explain how to do things in SigningHub, and those guides point to things like the side panel. We can’t take it away just because we’ve had a better idea. From here on, changes have to be small and careful.</p>
+<p>So I had to design for things that didn’t exist yet. The design system and the side panel give new things a place to go, so they don’t end up on the floor again. But nobody can predict the future, and one day something will come along that doesn’t fit so easily.</p>
+<p>Keeping things stable is probably good. People can count on finding things where they left them. It also means some future ideas will be harder to design, and that’s the challenge now.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>Where it is now</h2>
+<p>SigningHub 10 came out in <a href="https://docs.ascertia.com/signinghub-releasenotes/release-versions/signinghub-v10.0" target="_blank" rel="noopener">November 2024</a>. It feels less like a business application than it used to.</p>
+<p>It’s a product a lot of companies depend on, and thousands of people use it every day. Many organisations use it in the cloud, others run it on their own servers, and Ascertia says it <a href="https://www.signinghub.com" target="_blank" rel="noopener">secures transactions worth billions of euros every day</a>. It has <a href="https://www.signinghub.com/partners/" target="_blank" rel="noopener">dozens of partners</a> around the world, and some of them run their own SigningHub, like the ones in Portugal and South Africa.</p>
+<p>I’m still on it. I set the design direction, review the work, and sit between design and development. I’m also leading how we use AI across the company.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h2>If you have documents to sign</h2>
+<p>I work on SigningHub every day and I like it, so I’m not neutral, but I think it’s a really good system. A company needs more than the signature. It has to control who approves first, who can open the document and what kind of signature is used, and it needs proof of what happened afterwards. SigningHub takes care of all that, and you can still use it to sign a single PDF.</p>
+<p>If your company needs something like this, <a href="https://www.linkedin.com/in/jorge-frias-galan" target="_blank" rel="noopener">write to me on LinkedIn</a>. I’ll happily show you around, or find the right person at Ascertia to talk to you.</p>
+<p class="annotation">The new screens on this page are design mockups. The names, documents, signers and AI tools in them are placeholders, and they don’t match the live product one to one.</p>
+      </div></div>
+    </div>
+
+    <div class="container-fluid container-narrow">
+      <div class="row"><div class="col-12">
+        <h3>More on SigningHub</h3>
+        <LinkList newTab items={links} />
+      </div></div>
+    </div>
+
+    <p class="back wrap"><a class="pill pill-lg primary" href="/#work">&larr; Back to all work</a></p>
+</BaseLayout>

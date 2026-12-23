@@ -1,0 +1,14 @@
+order: 1
+name: SigningHub 10
+brand: "#005eff"
+status: Active
+tagline: Signing documents, one thing at a time.
+description:
+  - >-
+    Ascertia's product for signing documents. I led the redesign that turned
+    ten years of features into something that shows you the next step.
+tags: [Product design, UX, Design systems, Web]
+shot: { src: ../../assets/signinghub/dashboard.png, alt: "SigningHub 10 dashboard.", web: true }
+links:
+  - { label: See case study, href: /pages/signinghub-case-study/, primary: true }
+  - { label: Visit website, href: "https://www.signinghub.com" }

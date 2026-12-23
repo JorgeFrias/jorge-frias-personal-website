@@ -23,6 +23,7 @@ Needs Node >= 22.23.4.
 - `src/components/` reusable pieces (header, footer, breadcrumbs, work cards, icons).
 - `src/layouts/BaseLayout.astro` shared `<head>`, header and footer.
 - `src/content/projects/*.yaml` the project cards on the home page, validated by `src/content.config.ts`.
+- `src/content/repos/*.yaml` the open source cards on the home page (`order`, `name`, `description`, `tag` (language or topic), `href`).
 - `src/assets/` images that Astro optimises; `public/` files copied as-is (keeps old URLs working).
 - `scripts/visual-test.cjs` the parity test.
 

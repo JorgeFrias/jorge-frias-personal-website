@@ -1,0 +1,5 @@
+order: 2
+name: Agent Skills
+description: The skills I use with AI coding agents for code reviews, refactoring, security scans, commits and planning.
+tag: AI
+href: https://github.com/JorgeFrias/jorge-agent-skills

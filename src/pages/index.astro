@@ -9,6 +9,7 @@ import banner from '../assets/home/film-sims-banner.jpg';
 import hero from '../assets/home/jorge-frias-portrait.jpg';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const repos = (await getCollection('repos')).sort((a, b) => a.data.order - b.data.order);
 
 const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/home/photography/*.jpeg', { eager: true });
 const photo = (n: string) => imgs[`../assets/home/photography/jorge-frias-${n}.jpeg`].default;
@@ -70,10 +71,12 @@ const jsonLd = {
   home
 >
   <section id="top" class="hero wrap">
-    <h1>Jorge Frías. <span>Product manager, digital product designer, and developer.</span></h1>
-    <p class="mono readout">From Madrid, Spain · Head of Integrations at Ascertia</p>
+    <div>
+      <h1>Jorge Frías. <span>Product manager, digital product designer, and developer.</span></h1>
+      <p class="mono readout">From Madrid, Spain · Head of Integrations at Ascertia</p>
+    </div>
     <figure class="hero-media">
-      <Picture src={hero} formats={['avif', 'webp']} alt="Black and white portrait of Jorge Frías smiling, with a backpack, by the sea next to a carved stone railing." loading="eager" fetchpriority="high" widths={[640, 960, 1280, 1920]} sizes="(min-width:1376px) 1280px, 100vw" />
+      <Picture src={hero} formats={['avif', 'webp']} alt="Black and white portrait of Jorge Frías smiling, with a backpack, by the sea next to a carved stone railing." loading="eager" fetchpriority="high" widths={[320, 480, 640, 960]} sizes="(min-width:900px) 420px, (min-width:600px) 240px, 128px" />
     </figure>
   </section>
 
@@ -115,10 +118,26 @@ const jsonLd = {
     <p class="lede">With AI, much of that is now feasible, and the results are far better. A skill can capture how good work gets done, and Claude follows it in every team that uses it, from product design and management to support and even sales. People still make the calls, and AI makes the good habits the default.</p>
     <p class="lede">I don't think AI means you can let most of your people go and get the same work done. We're not there. What it does is make products and processes possible that weren't before.</p>
     <p class="lede">My own skills are public. They're what I use to build side projects like this website.</p>
-    <p class="cta">
-      <a class="pill" href="https://github.com/JorgeFrias/jorge-agent-skills" target="_blank" rel="noopener"><Icon name="terminal" />My AI skills</a>
-      <a class="pill" href="https://github.com/JorgeFrias" target="_blank" rel="noopener"><Icon name="github" />github.com/JorgeFrias</a>
-    </p>
+    <h3 class="subhead">Open source. <span>Ideas and tools to share.</span></h3>
+    <Carousel as="ul" class="repos" label="Open source projects" prevLabel="Previous open source projects" nextLabel="Next open source projects">
+      <a slot="lead" class="pill" href="https://github.com/JorgeFrias" target="_blank" rel="noopener"><Icon name="github" />github.com/JorgeFrias</a>
+      {repos.map(({ data: r }) => (
+        <li>
+          <a class="repo" href={r.href} target="_blank" rel="noopener">
+            <div class:list={['repo-media', { row: r.images.length > 1 }]} aria-hidden="true">
+              {r.images.map((src) => (
+                <Image src={src} alt="" widths={r.images.length > 1 ? [160, 320] : [400, 585]} sizes={r.images.length > 1 ? '120px' : '(min-width:900px) 280px, 84vw'} />
+              ))}
+            </div>
+            <div class="repo-text">
+              <h4>{r.name}</h4>
+              <p>{r.description}</p>
+              <span class="mono">{r.tag}</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </Carousel>
   </section>
 
   <section id="photography" class="sec wrap">
@@ -148,5 +167,17 @@ const jsonLd = {
         <Image src={banner} width={1000} height={667} alt="" widths={[500, 1000]} sizes="(min-width:900px) 50vw, 100vw" />
       </div>
     </a>
+    <div class="promo soon">
+      <div class="promo-text">
+        <h4>Fuji JPEG Recipe Reader</h4>
+        <p>Open a JPEG from a Fujifilm camera and see the recipe behind it, from the film simulation to the grain and white balance. A PimpMyFuji project.</p>
+        <button class="pill" type="button" disabled>Coming soon</button>
+      </div>
+      <div class="promo-media" aria-hidden="true">
+        <dl class="mono">
+          {[['Film simulation', 'Classic Chrome'], ['Grain effect', 'Weak, small'], ['White balance', 'Daylight'], ['Highlight', '-1'], ['Shadow', '+1'], ['Color', '+2']].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </div>
+    </div>
   </section>
 </BaseLayout>

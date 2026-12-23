@@ -1,11 +1,12 @@
 /* Home page only. Shared rules live in base.css. */
 
 /* hero */
-.hero{margin-top:32px}
-@media(min-width:900px){.hero{margin-top:64px}}
-.hero-media{margin-top:32px;position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--r-img);background:var(--surface)}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
-@media(min-width:900px){.hero-media{margin-top:48px;aspect-ratio:16/9}}
+.hero{margin-top:32px;display:grid;gap:24px}
+/* portrait: a small square above the name on phones, left of the title block and exactly as tall from 600px */
+.hero-media{order:-1;position:relative;width:96px;height:96px;overflow:hidden;border-radius:var(--r-img);background:var(--surface)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 50%;display:block}
+@media(min-width:600px){.hero{grid-template-columns:144px minmax(0,1fr);gap:32px}.hero-media{width:auto;height:auto}}
+@media(min-width:900px){.hero{margin-top:64px;grid-template-columns:230px minmax(0,1fr);gap:48px}}
 
 /* about */
 .about p{max-width:60ch;color:var(--text-dim);margin-top:16px}
@@ -44,21 +45,47 @@
 .work .desc a{color:var(--text);text-decoration:underline;text-underline-offset:.15em}
 /* the whole card opens the primary action, like the presets banner; other links sit above it */
 .work{position:relative}
-.work .primary::before{content:"";position:absolute;inset:0;border-radius:inherit}
+.work .primary::before{content:"";position:absolute;inset:0}
 .work .cta .pill:not(.primary),.work .desc a{position:relative;z-index:1}
 /* cards with a primary action are clickable as a whole */
 .work{transition:background var(--ease)}
 .work:has(.primary):hover{background:var(--surface-2)}
 .work:hover .primary{background:#c8c8c8;border-color:#c8c8c8}
+/* no press scale here: a transform would shrink the ::before click area to the button mid-click */
+.work .primary:active{transform:none;background:#a8a8a8;border-color:#a8a8a8}
 .work .tags{margin-top:16px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.04em}
 .work .cta{margin-top:auto;padding-top:20px;gap:8px}
 .work .pill{min-height:40px;padding:0 16px}
 @media(min-width:900px){.work{width:420px}.work-brand{height:240px}}
 
+/* open source: a compact promo card, picture beside the text, the whole card is the link */
+.repos{list-style:none;margin:0;align-items:stretch}
+.repos li{flex:none;width:min(84vw,400px);scroll-snap-align:start}
+.repo{height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:calc(var(--r-img) + 8px);background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:background var(--ease)}
+.repo-media{contain:size;position:relative;flex:none;height:160px;overflow:hidden;background:radial-gradient(90% 90% at 15% 100%,var(--b1),transparent 75%),radial-gradient(90% 100% at 90% 0%,var(--b3),transparent 80%),var(--b2)}
+.repo-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+/* several screens: a row of phones that runs off the edges */
+.repo-media.row{display:flex;justify-content:center;gap:10px;padding:20px 16px 0}
+.repo-media.row img{position:static;flex:none;width:112px;height:auto;align-self:flex-start;border-radius:12px;border:1px solid var(--line)}
+.repo-media.row img:nth-child(2){margin-top:20px}
+.repo-text{flex:1;display:flex;flex-direction:column;padding:24px}
+.repo:hover{background:var(--surface-2)}
+.repo h4{margin:0;font-size:18px;font-weight:500;line-height:1.25;letter-spacing:-.02em}
+.repo p{margin:8px 0 24px;color:var(--text-dim);font-size:var(--fs-small)}
+.repo .mono{display:flex;align-items:center;justify-content:space-between;margin-top:auto;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em}
+/* same arrow and hover lean as the link pills */
+.repo .mono::after{content:"\2197";font:500 var(--fs-small)/1 var(--sans);color:var(--text)}
+@media(prefers-reduced-motion:no-preference){.repo .mono::after{transition:transform 300ms ease-in-out}.repo:is(:hover,:focus-visible) .mono::after{transform:translate(2px,-2px)}}
+@media(min-width:900px){.repos li{width:720px}.repo{flex-direction:row;min-height:240px}.repo-media{width:280px;height:auto}.repo-text{padding:32px}.repo h4{font-size:22px}}
+
 /* photography: a swipeable strip, like the film stocks catalogue; photos keep their own shape */
 .carousel{margin-top:32px;--inset:max(var(--gutter),calc((100vw - 1376px)/2 + var(--gutter)));margin-inline:calc(50% - 50vw)}
 .car-nav{display:none;justify-content:flex-end;gap:8px;padding-right:var(--inset);margin-bottom:16px}
 /* with arrows shown, they fill the space under the heading */
+/* a lead link sits on the left of that row, and stays on touch screens, where the arrows go */
+.car-nav.has-lead{display:flex;align-items:center;padding-left:var(--inset)}
+.has-lead .pill{margin-right:auto}
+@media not all and (hover:hover) and (pointer:fine){.has-lead button{display:none}}
 @media(hover:hover) and (pointer:fine){.car-nav{display:flex}.carousel{margin-top:0}}
 .car-nav button{width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);color:var(--text);font:inherit;font-size:18px;cursor:pointer;transition:background var(--ease),opacity var(--ease)}
 .car-nav button:hover:not(:disabled){background:var(--surface-2)}
@@ -75,3 +102,15 @@
 /* photography: wide banner for the Capture One film styles */
 .subhead{margin:72px 0 24px;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .subhead span{color:var(--text-dim)}
+
+/* coming soon: a shorter promo card without a link, with a sample recipe on the PimpMyFuji red */
+.soon{margin-top:12px}
+.soon .pill{background:var(--surface-2);color:var(--text-dim);cursor:default;transform:none}
+.soon .pill::after{content:none}
+.soon .promo-media{contain:size;padding:28px 28px 0;overflow:hidden;background:radial-gradient(90% 120% at 80% 110%,#e0401c,transparent 80%),var(--surface-2)}
+.soon dl{min-height:100%;margin:0 auto;max-width:360px;padding:8px 20px;border-radius:14px 14px 0 0;background:var(--bg);border:1px solid var(--line);border-bottom:0}
+.soon dl div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+.soon dl div+div{border-top:1px solid var(--line)}
+.soon dt{color:var(--text-dim)}
+.soon dd{margin:0}
+@media(min-width:900px){.soon{margin-top:16px;height:auto;min-height:220px}.soon .promo-media{height:auto}.soon .promo-text{padding:32px 40px}.soon .promo-text h4{font-size:26px}}

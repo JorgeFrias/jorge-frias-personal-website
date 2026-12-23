@@ -32,6 +32,47 @@
     upd();
   });
 
+  // Click or tap an image to see it large. A click on the large image zooms in to its pixels, and again back out.
+  // shortcut: no next/previous inside the viewer, add it if people want to browse the photos there.
+  var box, big, zoomable = document.querySelectorAll('.photos img, .container-fluid img:not(a img)');
+  function zoom(e) {
+    var r = big.getBoundingClientRect(), w = r.width, x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    if (!box.classList.toggle('zoom')) return;
+    r = big.getBoundingClientRect();
+    if (r.width <= w) return box.close(); // already at full size, nothing to zoom into
+    // keep the clicked point under the pointer
+    box.scrollTo({ left: box.scrollLeft + r.left + x * r.width - e.clientX, top: box.scrollTop + r.top + y * r.height - e.clientY, behavior: 'instant' });
+  }
+  function enlarge(img) {
+    if (!box) {
+      box = document.createElement('dialog');
+      box.className = 'lightbox';
+      box.setAttribute('aria-label', 'Enlarged image');
+      box.innerHTML = '<button type="button" aria-label="Close">&times;</button><div><img alt=""></div>';
+      big = box.querySelector('img');
+      big.addEventListener('load', function () { big.style.backgroundImage = ''; });
+      box.addEventListener('click', function (e) { if (e.target === big) zoom(e); else box.close(); });
+      document.body.appendChild(box);
+    }
+    box.classList.remove('zoom');
+    big.alt = img.alt;
+    var w = img.getAttribute('width'), h = img.getAttribute('height');
+    big.style.setProperty('--w', w + 'px'); big.style.setProperty('--ratio', w / h);
+    // the copy already on the page stands in until the full-size file arrives
+    big.style.backgroundImage = 'url("' + img.currentSrc + '")';
+    big.src = img.src;
+    box.showModal();
+    big.style.cursor = big.offsetWidth < w ? '' : 'zoom-out';
+  }
+  zoomable.forEach(function (img) {
+    img.classList.add('zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Enlarge image: ' + img.alt);
+    img.addEventListener('click', function () { enlarge(img); });
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge(img); } });
+  });
+
   // Reveal sections below the fold as they scroll in. Nothing is hidden without JS or under reduced motion.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
