@@ -6,6 +6,8 @@
 .row{display:flex;flex-wrap:wrap}
 .row>*{flex:0 0 100%;max-width:100%}
 .d-flex{display:flex}
+.row:has(>.col-6){justify-content:space-between}
+.row>.col-6{flex-basis:calc(50% - 12px);max-width:calc(50% - 12px)}
 .align-items-center{align-items:center}
 .align-items-end{align-items:flex-end}
 .justify-content-center{justify-content:center}
@@ -54,8 +56,10 @@ main li+li{margin-top:10px}
 .case-cover{margin-top:32px;aspect-ratio:21/9;border-radius:var(--r-img);overflow:hidden;background:var(--surface) center/cover no-repeat}
 .case-cover.pattern{background-size:600px;background-repeat:repeat;display:grid;place-items:center}
 .case-cover.pattern img{width:min(80%,680px);height:auto}
+.case-cover.screen{display:grid;justify-items:center;align-items:start;padding-top:6%}
+.case-cover.screen img{width:80%;height:auto;border-radius:12px 12px 0 0}
 @media(min-width:900px){.case-hero{margin-top:64px}.case-cover{margin-top:48px}}
-@media(max-width:899px){.case-cover{aspect-ratio:4/3}}
+@media(max-width:899px){.case-cover{aspect-ratio:4/3}.case-cover.screen{aspect-ratio:16/9}}
 
 /* numbered statements */
 .large-list{list-style:none;padding:0;gap:16px;margin-inline:auto}
@@ -86,6 +90,12 @@ main li+li{margin-top:10px}
 .device-corner{border-radius:28px}
 .container-fluid :is(img,video).framed{border:1px solid var(--line)}
 .container-fluid :is(img,video).device-corner.framed{border-radius:28px}
+/* square-cornered app window on a rounded backdrop */
+.stage{padding:8%;border-radius:var(--r-img);background:#b9b9b9}
+.container-fluid .stage img{border-radius:0}
+.stage-row{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:8%}
+.stage-row img{scroll-snap-align:start}
+@media(min-width:768px){.stage-row{grid-auto-columns:minmax(0,1fr);gap:4%;padding:4%}}
 @media(max-width:767px){.with-shot{row-gap:32px}}
 /* cropped App Privacy Report */
 .report{max-width:440px;margin:32px auto 0}

@@ -13,6 +13,7 @@ const cards = [
   { file: 'reliby', eyebrow: 'Case study · Reliby', h: 'Bringing the eyewear store online.', s: 'Research, AR try-on and an app.', img: 'src/assets/projects/portfolio-reliby-heading.png', pos: '50% 50%' },
   { file: 'resume-monster', eyebrow: 'Case study · The Resume Monster', h: 'My job bot was solving the wrong problem.', s: 'So I built this.' },
   { file: 'pocket-pass-manager', eyebrow: 'Case study · Pocket Pass Manager', h: 'A password manager with no server.', s: 'Security and design, offline.' },
+  { file: 'signinghub', eyebrow: 'Case study · SigningHub', h: 'Redesigning SigningHub.', s: 'One thing at a time.' },
   { file: 'film-simulations', eyebrow: 'Free · Open source · Capture One', h: 'Film looks for Capture One.', s: '73 stocks, each on its own layer.', img: 'src/assets/home/film-sims-banner.jpg', pos: '50% 50%' },
 ];
 
